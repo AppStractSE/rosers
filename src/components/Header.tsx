@@ -162,7 +162,7 @@ export default function Header() {
         onCancel={() => setOpen(false)}
         className="bg-ink-950 text-ivory fixed inset-0 h-dvh max-h-none w-full max-w-none flex-col overflow-y-auto open:flex"
       >
-        <div className="masthead grid h-20 shrink-0 grid-cols-[1fr_auto_1fr] items-center md:h-28">
+        <div className="masthead grid h-20 shrink-0 grid-cols-[1fr_auto_1fr] items-center md:h-28 lg:w-1/2">
           <div className="col-start-2">
             <Wordmark onClick={() => setOpen(false)} />
           </div>
@@ -177,7 +177,7 @@ export default function Header() {
           </button>
         </div>
 
-        <div className="masthead grid flex-1 gap-10 py-8 lg:grid-cols-2">
+        <div className="masthead grid flex-1 py-8 lg:w-1/2">
           <nav className="flex flex-col justify-center gap-2">
             {menuItems.map((item, i) => (
               <Link
@@ -189,7 +189,7 @@ export default function Header() {
                 aria-current={pathname === item.href ? "page" : undefined}
                 style={{ animationDelay: i * 55 + "ms" }}
                 className={cn(
-                  "animate-fade-up w-fit py-2 font-serif text-[clamp(2.6rem,6vw,5.75rem)] leading-none font-extralight transition-colors",
+                  "animate-fade-up w-fit py-2 font-serif text-[clamp(2.6rem,min(6vw,9svh),5.75rem)] leading-none font-extralight transition-colors",
                   activeImage === item.href
                     ? "text-gold"
                     : "text-ivory hover:text-gold",
@@ -200,16 +200,17 @@ export default function Header() {
             ))}
           </nav>
           {open && (
-            <div className="relative hidden lg:block">
+            <div className="fixed inset-y-0 right-0 hidden w-1/2 lg:block">
               {menuItems.map(({ href, image }) => (
                 <Image
                   key={href}
                   src={image}
                   alt=""
                   fill
-                  sizes="45vw"
+                  sizes="50vw"
                   className={cn(
                     "ease-luxe object-cover transition-opacity duration-500",
+                    href === "/" && "object-[72%_center]",
                     activeImage === href ? "opacity-100" : "opacity-0",
                   )}
                 />
@@ -217,7 +218,7 @@ export default function Header() {
             </div>
           )}
         </div>
-        <div className="masthead border-brass/15 flex flex-wrap items-end justify-between gap-6 border-t py-6">
+        <div className="masthead border-brass/15 flex flex-wrap items-end justify-between gap-6 border-t py-6 lg:w-1/2">
           <div className="text-ivory/70 space-y-1 font-sans text-xs tracking-wider">
             <a
               href={`mailto:${contact.email}`}

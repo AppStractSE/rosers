@@ -349,29 +349,28 @@
   },
   "Reviews": [
     {
-      "quote": "Genom åren har jag fått den största tillit till bröderna Stig och Bengt från den lilla staden Skara, där de står med båda fötterna på jorden. Tillsammans med Rosers ser jag stora möjligheter till framtida samarbeten.",
-      "name": "Lasse Kronér",
-      "role": "Programledare & entreprenör"
-    },
-    {
-      "quote": "Rosers gör sin del bakom scenen i köket och framför scenen i restaurangen, och jag utför min magi på scenen. Som underhållare uppskattar jag förmågan hos Rosers team att med punktlighet sköta sin del av helheten. Så har jag helt tryggt kunnat sköta min del – det magiska.",
-      "name": "Joe Labero",
-      "role": "Illusionist"
+      "quote": "600 personer skulle serveras en trerättersmiddag med spets vad gäller allt. Vips så var förrätten framme. Vips så var den uppäten och avdukad.",
+      "name": "Stefan Sauk",
+      "role": "Skådespelare",
+      "image": "/photos/canapes.webp"
     },
     {
       "quote": "Med kräsna chefer och förväntansfulla gäster, då det gällde mat och dryck, kändes det mycket tryggt att ha Bengt Roser och hans team att tillgå.",
       "name": "Gunilla Solheim",
-      "role": "Projektledare, Ericsson AB, Volvo Ocean Race"
+      "role": "Projektledare, Ericsson AB, Volvo Ocean Race",
+      "image": "/photos/dish-fish.webp"
     },
     {
-      "quote": "Genom sin generösa och positiva inställning har Rosers intagit en framträdande plats när det gäller att arrangera evenemang av skilda slag – inte bara i Skara utan numera lite varstans i världen.",
-      "name": "Bert Karlsson",
-      "role": "Entreprenör & tv-profil"
+      "quote": "Rosers gör sin del bakom scenen i köket och framför scenen i restaurangen, och jag utför min magi på scenen.",
+      "name": "Joe Labero",
+      "role": "Illusionist",
+      "image": "/photos/chef-plating.webp"
     },
     {
-      "quote": "600 personer skulle serveras en trerättersmiddag med spets vad gäller allt. Vips så var förrätten framme. Vips så var den uppäten och avdukad. Det var så fascinerande att jag var tvungen att smita bakom kulisserna för att se hur de bar sig åt, och mitt i alltihop rörde sig Bengt med ett upphöjt lugn. Imponerande.",
-      "name": "Stefan Sauk",
-      "role": "Skådespelare"
+      "quote": "Genom åren har jag fått den största tillit till bröderna Stig och Bengt från den lilla staden Skara, där de står med båda fötterna på jorden.",
+      "name": "Lasse Kronér",
+      "role": "Programledare & entreprenör",
+      "image": "/photos/chefs-three.webp"
     }
   ]
 }

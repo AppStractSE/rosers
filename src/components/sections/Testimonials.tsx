@@ -1,114 +1,105 @@
 "use client";
 
-import { cn } from "@/lib/cn";
-import { Emblem } from "@/components/ui/Ornament";
-import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 
 interface Review {
   quote: string;
   name: string;
   role: string;
+  image: string;
 }
 
-/** `flush`: no own vertical padding; surrounding dividers set the rhythm. */
-export default function Testimonials({ flush = false }: { flush?: boolean }) {
+export default function Testimonials() {
   const t = useTranslations();
   const reviews = t.raw("Reviews") as Review[];
-  const [emblaRef, embla] = useEmblaCarousel({ loop: true, align: "center" }, [
-    Autoplay({ delay: 9000, stopOnInteraction: true, stopOnMouseEnter: true }),
-  ]);
+  const [emblaRef, embla] = useEmblaCarousel({
+    loop: true,
+    breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
+  });
   const [selected, setSelected] = useState(0);
-
-  const onSelect = useCallback(() => {
-    if (embla) setSelected(embla.selectedScrollSnap());
-  }, [embla]);
 
   useEffect(() => {
     if (!embla) return;
-    embla.on("select", onSelect).on("reInit", onSelect);
+    const onSelect = () => setSelected(embla.selectedScrollSnap());
+    embla.on("select", onSelect);
     return () => {
-      embla.off("select", onSelect).off("reInit", onSelect);
+      embla.off("select", onSelect);
     };
-  }, [embla, onSelect]);
-
-  const pad = (n: number) => String(n).padStart(2, "0");
+  }, [embla]);
 
   return (
     <section
-      aria-roledescription="carousel"
       aria-label={t("Home.testimonials.title")}
-      className={cn(!flush && "py-32 md:py-52")}
+      className="bg-ink-950 relative"
     >
-      <div className="container-luxe">
-        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-          <div>
-            <Emblem />
-            <h2 className="mt-6 max-w-2xl font-serif text-4xl leading-[1.05] font-extralight text-gold md:text-5xl">
-              {t("Home.testimonials.title")}
-            </h2>
-          </div>
-          <div className="flex items-center gap-6">
-            <span className="font-sans text-xs tracking-[0.2em] text-ivory/60 tabular-nums">
-              <span className="text-gold">{pad(selected + 1)}</span> / {pad(reviews.length)}
-            </span>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => embla?.scrollPrev()}
-                aria-label={t("Common.prev")}
-                className="grid size-12 place-items-center text-ivory/90 transition-colors hover:text-gold"
-              >
-                <ArrowLeft className="size-4" strokeWidth={1.25} />
-              </button>
-              <button
-                type="button"
-                onClick={() => embla?.scrollNext()}
-                aria-label={t("Common.next")}
-                className="grid size-12 place-items-center text-ivory/90 transition-colors hover:text-gold"
-              >
-                <ArrowRight className="size-4" strokeWidth={1.25} />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div ref={emblaRef} className="mt-16 overflow-hidden md:mt-20">
+      <div ref={emblaRef} aria-live="polite" className="overflow-hidden">
         <div className="flex touch-pan-y">
           {reviews.map((review, i) => (
             <figure
               key={review.name}
-              aria-roledescription="slide"
-              aria-label={`${i + 1} / ${reviews.length}`}
-              className="min-w-0 shrink-0 grow-0 basis-[88%] px-3 transition-opacity duration-700 md:basis-[70%] md:px-6 lg:basis-[58%]"
-              style={{ opacity: i === selected ? 1 : 0.25 }}
+              aria-hidden={i !== selected}
+              className="grid min-w-0 flex-[0_0_100%] grid-rows-[auto_1fr] md:min-h-[clamp(36rem,54vw,60rem)] md:grid-cols-2 md:grid-rows-1"
             >
-              <span
-                aria-hidden
-                className="block font-serif text-8xl leading-none font-extralight text-brass/60"
-              >
-                “
-              </span>
-              <blockquote className="-mt-6 font-serif text-2xl leading-snug font-light text-gold md:text-3xl xl:text-4xl">
-                {review.quote}
-              </blockquote>
-              <figcaption className="mt-10 flex items-center gap-4">
-                <span>
-                  <span className="block font-sans text-sm tracking-[0.18em] text-gold uppercase">
-                    {review.name}
+              <div className="relative aspect-[5/4] md:aspect-auto">
+                <Image
+                  src={review.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover object-[center_62%]"
+                />
+              </div>
+              <figcaption className="flex flex-col justify-center px-[7vw] pt-12 pb-28 md:px-[6vw] md:pt-20 md:pb-36">
+                <blockquote className="text-gold font-serif text-[clamp(1.75rem,3.05vw,3.5rem)] leading-[1.13] font-extralight tracking-[-0.012em] text-pretty">
+                  <span
+                    aria-hidden
+                    className="text-brass block h-[0.55em] text-[2.6em] leading-none"
+                  >
+                    “
                   </span>
-                  <span className="mt-1 block font-serif text-base text-ivory/60">
-                    {review.role}
-                  </span>
+                  {review.quote}”
+                </blockquote>
+                <span className="text-gold mt-8 font-sans text-[0.7rem] tracking-[0.22em] uppercase md:mt-12">
+                  {review.name}
+                </span>
+                <span className="text-ivory mt-2 text-lg leading-tight font-light">
+                  {review.role}
                 </span>
               </figcaption>
             </figure>
           ))}
         </div>
+      </div>
+      <div className="text-gold absolute inset-x-[7vw] bottom-9 flex items-center gap-6 md:right-[6vw] md:bottom-[10%] md:left-[56%]">
+        <button
+          type="button"
+          onClick={() => embla?.scrollPrev()}
+          aria-label={t("Common.prev")}
+          className="hover:text-brass -ml-2 grid size-12 place-items-center transition-colors"
+        >
+          <ArrowLeft strokeWidth={1} size={30} />
+        </button>
+        <div aria-hidden className="bg-brass/30 h-px flex-1">
+          <div
+            className="bg-gold h-px transition-transform duration-500"
+            style={{
+              width: 100 / reviews.length + "%",
+              transform: "translateX(" + selected * 100 + "%)",
+            }}
+          />
+        </div>
+        <button
+          type="button"
+          onClick={() => embla?.scrollNext()}
+          aria-label={t("Common.next")}
+          className="hover:text-brass -mr-2 grid size-12 place-items-center transition-colors"
+        >
+          <ArrowRight strokeWidth={1} size={30} />
+        </button>
       </div>
     </section>
   );

@@ -349,29 +349,28 @@
   },
   "Reviews": [
     {
-      "quote": "Over the years I have come to place the greatest trust in the brothers Stig and Bengt from the small town of Skara, who keep both feet firmly on the ground. Together with Rosers, I see great opportunities for future collaborations.",
-      "name": "Lasse Kronér",
-      "role": "TV host & entrepreneur"
-    },
-    {
-      "quote": "Rosers does its part behind the scenes in the kitchen and in front of the stage in the restaurant, while I perform my magic on stage. As an entertainer, I appreciate the Rosers team's ability to manage their part of the whole with punctuality. That has let me focus on my part with complete confidence – the magic.",
-      "name": "Joe Labero",
-      "role": "Illusionist"
+      "quote": "600 people were to be served a three-course dinner, top-notch in every respect. Suddenly the starters were served. Suddenly they were eaten and cleared.",
+      "name": "Stefan Sauk",
+      "role": "Actor",
+      "image": "/photos/canapes.webp"
     },
     {
       "quote": "With demanding managers and expectant guests when it came to food and drink, it felt incredibly reassuring to have Bengt Roser and his team on hand.",
       "name": "Gunilla Solheim",
-      "role": "Project Manager, Ericsson AB, Volvo Ocean Race"
+      "role": "Project Manager, Ericsson AB, Volvo Ocean Race",
+      "image": "/photos/dish-fish.webp"
     },
     {
-      "quote": "Through their generous and positive approach, Rosers has taken a prominent role in organising events of all kinds – not only in Skara but now in many parts of the world.",
-      "name": "Bert Karlsson",
-      "role": "Entrepreneur & TV personality"
+      "quote": "Rosers does its part behind the scenes in the kitchen and in front of the stage in the restaurant, while I perform my magic on stage.",
+      "name": "Joe Labero",
+      "role": "Illusionist",
+      "image": "/photos/chef-plating.webp"
     },
     {
-      "quote": "600 people were to be served a three-course dinner, top-notch in every respect. Suddenly the starters were served. Suddenly they were eaten and cleared. It was so fascinating that I had to sneak backstage to see how on earth they did it – and in the middle of it all, Bengt moved with a serene calm. Impressive.",
-      "name": "Stefan Sauk",
-      "role": "Actor"
+      "quote": "Over the years I have come to place the greatest trust in the brothers Stig and Bengt from the small town of Skara, who keep both feet firmly on the ground.",
+      "name": "Lasse Kronér",
+      "role": "TV host & entrepreneur",
+      "image": "/photos/chefs-three.webp"
     }
   ]
 }

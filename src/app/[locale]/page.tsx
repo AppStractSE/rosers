@@ -170,7 +170,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       <div className="pt-28 md:pt-40">
-        <Testimonials flush />
+        <Testimonials />
       </div>
 
       <section

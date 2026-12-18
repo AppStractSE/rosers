@@ -1,0 +1,278 @@
+"use client";
+
+import { cn } from "@/lib/cn";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent,
+} from "react";
+
+const motionQuery = "(prefers-reduced-motion: reduce)";
+function subscribeMotion(cb: () => void) {
+  const mq = window.matchMedia(motionQuery);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
+export interface HistoryItem {
+  year: string;
+  title: string;
+  text: string;
+}
+
+interface Labels {
+  previous: string;
+  next: string;
+  play: string;
+  pause: string;
+}
+
+// Dial geometry, in SVG user units.
+const W = 1200;
+const H = 560;
+const CX = W / 2;
+const CY = 640;
+const R = 540;
+const STEP = 15; // degrees between years
+const AUTOPLAY_MS = 6500;
+
+const ticks = Array.from({ length: 180 }, (_, i) => i * 2);
+
+export default function HistoryDial({
+  items,
+  labels,
+}: {
+  items: HistoryItem[];
+  labels: Labels;
+}) {
+  const [index, setIndex] = useState(0);
+  const reducedMotion = useSyncExternalStore(
+    subscribeMotion,
+    () => window.matchMedia(motionQuery).matches,
+    () => false,
+  );
+  // Autoplay by default, unless the visitor prefers reduced motion.
+  const [userPlaying, setPlaying] = useState<boolean | null>(null);
+  const playing = userPlaying ?? !reducedMotion;
+  const [inView, setInView] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const dragStart = useRef<number | null>(null);
+
+  const count = items.length;
+  const go = (i: number) => setIndex(((i % count) + count) % count);
+  const item = items[index];
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.4 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const running = playing && inView && !hovered;
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      go(index - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      go(index + 1);
+    }
+  };
+
+  return (
+    <div
+      ref={rootRef}
+      onKeyDown={onKeyDown}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="relative"
+    >
+      {/* Dial */}
+      <div
+        className="relative mx-auto max-w-6xl cursor-grab touch-pan-y select-none active:cursor-grabbing"
+        onPointerDown={(e) => {
+          dragStart.current = e.clientX;
+        }}
+        onPointerUp={(e) => {
+          if (dragStart.current === null) return;
+          const dx = e.clientX - dragStart.current;
+          dragStart.current = null;
+          if (Math.abs(dx) > 40) go(dx < 0 ? index + 1 : index - 1);
+        }}
+        onPointerCancel={() => {
+          dragStart.current = null;
+        }}
+      >
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className="relative left-1/2 block w-[240%] max-w-none -translate-x-1/2 overflow-visible md:w-full [mask-image:linear-gradient(to_bottom,black_45%,transparent_92%)]"
+          aria-hidden
+        >
+          <circle
+            cx={CX}
+            cy={CY}
+            r={R}
+            fill="none"
+            stroke="currentColor"
+            strokeOpacity={0.12}
+          />
+          <g
+            style={{
+              transform: `rotate(${-index * STEP}deg)`,
+              transformOrigin: `${CX}px ${CY}px`,
+              transition: "transform 1.1s cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+          >
+            {ticks.map((deg) => (
+              <line
+                key={deg}
+                x1={CX}
+                x2={CX}
+                y1={CY - R}
+                y2={CY - R + (deg % 10 === 0 ? 14 : 8)}
+                stroke="currentColor"
+                strokeOpacity={deg % 10 === 0 ? 0.35 : 0.18}
+                transform={`rotate(${deg} ${CX} ${CY})`}
+              />
+            ))}
+            {items.map((it, i) => (
+              <g
+                key={it.year + i}
+                transform={`rotate(${i * STEP} ${CX} ${CY})`}
+                onClick={() => go(i)}
+                className="cursor-pointer"
+              >
+                <line
+                  x1={CX}
+                  x2={CX}
+                  y1={CY - R}
+                  y2={CY - R + 26}
+                  stroke={i === index ? "var(--color-gold)" : "currentColor"}
+                  strokeOpacity={i === index ? 1 : 0.5}
+                  strokeWidth={1.5}
+                />
+                <text
+                  x={CX}
+                  y={CY - R - 22}
+                  textAnchor="middle"
+                  className={cn(
+                    "font-sans text-[22px] tracking-[0.12em] transition-[fill,opacity] duration-700",
+                    i === index ? "fill-paper" : "fill-paper/45 hover:fill-paper/80",
+                  )}
+                >
+                  {it.year}
+                </text>
+              </g>
+            ))}
+          </g>
+          {/* Fixed pointer */}
+          <circle cx={CX} cy={CY - R} r={7} fill="var(--color-fuchsia)" />
+          <line
+            x1={CX}
+            x2={CX}
+            y1={CY - R}
+            y2={CY - R + 34}
+            stroke="var(--color-fuchsia)"
+            strokeWidth={2}
+          />
+        </svg>
+
+        {/* Active chapter, inside the arc from md up */}
+        <div
+          key={index}
+          aria-live={running ? "off" : "polite"}
+          className="relative -mt-[38%] animate-fade-in px-2 text-center md:absolute md:inset-x-0 md:top-[30%] md:mt-0 md:px-6"
+        >
+          <p className="font-sans text-[0.6875rem] font-medium tracking-[0.24em] text-paper/50 uppercase tabular-nums">
+            {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+          </p>
+          <p className="mt-3 font-sans text-[4.5rem] leading-none font-normal tracking-[0.02em] sm:text-[6rem] lg:text-[7.5rem]">
+            {item.year}
+          </p>
+          <h3 className="headline mt-6 text-lg text-gold md:text-xl">
+            {item.title}
+          </h3>
+          <p className="mx-auto mt-4 max-w-xl font-serif text-xl leading-normal text-paper/75">
+            {item.text}
+          </p>
+        </div>
+      </div>
+
+      {/* Controls */}
+      <div className="mx-auto mt-14 flex max-w-xl flex-col items-center gap-8 md:mt-6">
+        <div className="flex items-center gap-3">
+          <ControlButton label={labels.previous} onClick={() => go(index - 1)}>
+            <ChevronLeft className="size-4" strokeWidth={1.25} />
+          </ControlButton>
+          <ControlButton
+            label={playing ? labels.pause : labels.play}
+            onClick={() => setPlaying(!playing)}
+          >
+            {playing ? (
+              <Pause className="size-3.5" strokeWidth={1.25} />
+            ) : (
+              <Play className="size-3.5" strokeWidth={1.25} />
+            )}
+          </ControlButton>
+          <ControlButton label={labels.next} onClick={() => go(index + 1)}>
+            <ChevronRight className="size-4" strokeWidth={1.25} />
+          </ControlButton>
+        </div>
+        <div className="h-px w-40 bg-paper/15">
+          <div
+            key={`${index}-${playing}`}
+            onAnimationEnd={() => go(index + 1)}
+            className={cn(
+              "dial-progress h-full origin-left bg-gold",
+              playing ? "animate-[dial-progress_linear_both]" : "scale-x-0",
+            )}
+            style={{
+              animationDuration: `${AUTOPLAY_MS}ms`,
+              animationPlayState: running ? "running" : "paused",
+            }}
+          />
+        </div>
+      </div>
+
+      {/* Full history for screen readers */}
+      <ol className="sr-only">
+        {items.map((it, i) => (
+          <li key={it.year + i}>
+            {it.year}: {it.title}. {it.text}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function ControlButton({
+  label,
+  onClick,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className="grid size-11 place-items-center rounded-full border border-paper/25 text-paper/80 transition-colors hover:border-gold hover:text-gold"
+    >
+      {children}
+    </button>
+  );
+}

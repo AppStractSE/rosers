@@ -1,24 +1,21 @@
-import localFont from "next/font/local";
+import { EB_Garamond, Jost } from "next/font/google";
 
-// Garamond Premier Pro ships in optical sizes; each one is mapped to a weight
-// so Tailwind's font-weight utilities pick the right cut.
-export const garamond = localFont({
+// Free stand-ins for the graphic profile's typefaces:
+// Jost for Futura, EB Garamond for Adobe Garamond.
+// To use the licensed fonts, swap these for next/font/local and keep the
+// same CSS variable names.
+export const garamond = EB_Garamond({
+  subsets: ["latin"],
   variable: "--font-garamond",
+  weight: ["400", "500", "700"],
+  style: ["normal", "italic"],
   display: "swap",
-  src: [
-    { path: "../fonts/GaramondPremrPro-LtDisp.otf", weight: "200" },
-    { path: "../fonts/GaramondPremrPro-Disp.otf", weight: "300" },
-    { path: "../fonts/GaramondPremrPro.otf", weight: "400" },
-    { path: "../fonts/GaramondPremrPro-Subh.otf", weight: "500" },
-  ],
 });
 
-export const futura = localFont({
+export const futura = Jost({
+  subsets: ["latin"],
   variable: "--font-futura",
+  weight: ["400", "500", "700"],
+  style: ["normal", "italic"],
   display: "swap",
-  src: [
-    { path: "../fonts/FuturaStd-Light.otf", weight: "300" },
-    { path: "../fonts/FuturaStd-Book.otf", weight: "400" },
-    { path: "../fonts/FuturaStd-Heavy.otf", weight: "700" },
-  ],
 });

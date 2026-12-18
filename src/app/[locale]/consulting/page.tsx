@@ -1,19 +1,16 @@
-import CtaBand from "@/components/sections/CtaBand";
-import FeatureRow from "@/components/sections/FeatureRow";
-import IntroSplit from "@/components/sections/IntroSplit";
-import PageHero from "@/components/sections/PageHero";
+import ContactStrip from "@/components/sections/ContactStrip";
+import { PageIntro, Prose } from "@/components/ui/Typography";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Image from "next/image";
 import { use } from "react";
 
 interface Item {
   title: string;
-  subtitle: string;
   text: string;
-  image: string;
 }
 
 export async function generateMetadata({
@@ -26,7 +23,7 @@ export async function generateMetadata({
     href: "/consulting",
     title: t("meta.title"),
     description: t("meta.description"),
-    image: t("hero.image"),
+    image: "/rosers-consulting.webp",
   });
 }
 
@@ -40,35 +37,40 @@ export default function ConsultingPage({
 
   return (
     <>
-      <PageHero
-        eyebrow={t("hero.eyebrow")}
-        title={t("hero.title")}
-        image={t("hero.image")}
-      />
+      <PageIntro title={t("title")} lead={t("lead")} />
 
-      <IntroSplit
-        eyebrow={t("intro.eyebrow")}
-        title={t("intro.title")}
-        text={t("intro.text")}
-      />
+      <div className="wrap">
+        <div className="relative aspect-4/5 sm:aspect-16/9">
+          <Image
+            src="/rosers-consulting.webp"
+            alt={t("imageAlt")}
+            fill
+            priority
+            sizes="(min-width: 84rem) 80rem, 100vw"
+            className="object-cover"
+          />
+        </div>
+      </div>
 
-      <section className="border-t border-brass/15 bg-ink-850 py-24 md:py-36">
-        <div className="container-luxe space-y-28 md:space-y-40">
-          {items.map((item, i) => (
-            <FeatureRow
-              key={item.title}
-              index={i + 1}
-              eyebrow={item.subtitle}
-              title={item.title}
-              text={item.text}
-              image={item.image}
-              reverse={i % 2 === 1}
-            />
+      <section className="wrap py-24 md:py-36">
+        <Prose
+          text={t("intro")}
+          className="mx-auto max-w-2xl [&>p:first-child]:text-ink md:[&>p:first-child]:text-[1.625rem]"
+        />
+
+        <div className="mt-24 grid gap-14 md:mt-32 md:grid-cols-3 md:gap-12 lg:gap-16">
+          {items.map((item) => (
+            <div key={item.title} className="border-t border-ink pt-8">
+              <h2 className="headline text-xl">{item.title}</h2>
+              <p className="mt-5 font-serif text-[1.25rem] leading-[1.6] text-ink-soft">
+                {item.text}
+              </p>
+            </div>
           ))}
         </div>
       </section>
 
-      <CtaBand image="/food002.webp" />
+      <ContactStrip />
     </>
   );
 }

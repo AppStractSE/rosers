@@ -1,9 +1,11 @@
 import { getPathname } from "@/i18n/navigation";
-import { routing, type Locale, type Pathname } from "@/i18n/routing";
+import { routing, type Locale } from "@/i18n/routing";
 import type { Metadata } from "next";
 import { SITE_URL } from "./site";
 
-export function localizedUrl(locale: Locale, href: Pathname) {
+export type Href = Parameters<typeof getPathname>[0]["href"];
+
+export function localizedUrl(locale: Locale, href: Href) {
   const path = getPathname({ locale, href });
   return `${SITE_URL}${path === `/${locale}/` ? `/${locale}` : path}`;
 }
@@ -13,10 +15,10 @@ export function pageMetadata({
   href,
   title,
   description,
-  image = "/hero-image-homepage.webp",
+  image = "/hero-image-about.webp",
 }: {
   locale: Locale;
-  href: Pathname;
+  href: Href;
   title?: string;
   description: string;
   image?: string;
@@ -41,7 +43,7 @@ export function pageMetadata({
       url,
       ...(title ? { title: `${title} | Rosers` } : {}),
       description,
-      images: [{ url: image, width: 1200, height: 630 }],
+      images: [{ url: image }],
     },
     twitter: {
       card: "summary_large_image",

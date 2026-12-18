@@ -1,11 +1,22 @@
-import { routing, type Pathname } from "@/i18n/routing";
-import { localizedUrl } from "@/lib/metadata";
+import { routing } from "@/i18n/routing";
+import { events } from "@/lib/events";
+import { localizedUrl, type Href } from "@/lib/metadata";
 import type { MetadataRoute } from "next";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const pathnames = Object.keys(routing.pathnames) as Pathname[];
+const pages: Href[] = [
+  "/",
+  "/events",
+  ...events.map((e) => ({
+    pathname: "/events/[slug]" as const,
+    params: { slug: e.slug },
+  })),
+  "/consulting",
+  "/about",
+  "/contact",
+];
 
-  return pathnames.flatMap((href) =>
+export default function sitemap(): MetadataRoute.Sitemap {
+  return pages.flatMap((href) =>
     routing.locales.map((locale) => ({
       url: localizedUrl(locale, href),
       changeFrequency: "monthly" as const,

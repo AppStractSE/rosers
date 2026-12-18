@@ -10,8 +10,8 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#121110",
-  colorScheme: "dark",
+  themeColor: "#fffef2",
+  colorScheme: "light",
 };
 
 export function generateStaticParams() {

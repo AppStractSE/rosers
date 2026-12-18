@@ -7,6 +7,7 @@ export const routing = defineRouting({
   pathnames: {
     "/": "/",
     "/events": { sv: "/evenemang", en: "/events" },
+    "/events/[slug]": { sv: "/evenemang/[slug]", en: "/events/[slug]" },
     "/consulting": { sv: "/konsultering", en: "/consulting" },
     "/about": { sv: "/om-oss", en: "/about" },
     "/contact": { sv: "/kontakt", en: "/contact" },
@@ -15,3 +16,4 @@ export const routing = defineRouting({
 
 export type Locale = (typeof routing.locales)[number];
 export type Pathname = keyof typeof routing.pathnames;
+export type StaticPathname = Exclude<Pathname, `${string}[${string}`>;

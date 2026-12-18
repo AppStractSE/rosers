@@ -145,6 +145,19 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         <Testimonials />
       </div>
 
+      <section
+        id="contact"
+        className="container-luxe my-28 grid items-center gap-16 md:my-40 lg:grid-cols-[2fr_3fr] lg:gap-28"
+      >
+        <div>
+          <Emblem className="mb-8" />
+          <Eyebrow>{cta("eyebrow")}</Eyebrow>
+          <Heading className="mt-6">{cta("title")}</Heading>
+          <p className="mt-6 text-xl">{cta("text")}</p>
+        </div>
+        <ContactForm />
+      </section>
+
       {/* History: the mirror of "who we are", text beside a photo to the edge */}
       <section className="bg-ink-800 grid lg:grid-cols-2">
         <div className="relative aspect-4/5 lg:order-2 lg:aspect-auto lg:min-h-[100svh]">
@@ -170,19 +183,6 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
             {t("history.cta")}
           </ArrowLink>
         </Reveal>
-      </section>
-
-      <section
-        id="contact"
-        className="container-luxe my-28 grid items-center gap-16 md:my-40 lg:grid-cols-[2fr_3fr] lg:gap-28"
-      >
-        <div>
-          <Emblem className="mb-8" />
-          <Eyebrow>{cta("eyebrow")}</Eyebrow>
-          <Heading className="mt-6">{cta("title")}</Heading>
-          <p className="mt-6 text-xl">{cta("text")}</p>
-        </div>
-        <ContactForm />
       </section>
     </>
   );

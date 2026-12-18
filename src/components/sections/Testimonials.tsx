@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/cn";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
@@ -22,6 +23,8 @@ export default function Testimonials() {
   const t = useTranslations();
   const reviews = t.raw("Reviews") as Review[];
   const [active, setActive] = useState(0);
+  const go = (step: number) =>
+    setActive((i) => (i + step + reviews.length) % reviews.length);
 
   return (
     <section
@@ -72,8 +75,26 @@ export default function Testimonials() {
 
         <nav
           aria-label={t("Home.testimonials.title")}
-          className="mt-14 flex flex-wrap gap-x-8 gap-y-4 md:mt-20"
+          className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-20"
         >
+          <div className="order-last -mr-3 ml-auto flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label={t("Common.prev")}
+              className="text-brass hover:text-gold grid size-11 place-items-center transition-colors duration-500"
+            >
+              <ChevronLeft strokeWidth={1} size={22} />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label={t("Common.next")}
+              className="text-brass hover:text-gold grid size-11 place-items-center transition-colors duration-500"
+            >
+              <ChevronRight strokeWidth={1} size={22} />
+            </button>
+          </div>
           {reviews.map((review, i) => (
             <button
               key={review.name}

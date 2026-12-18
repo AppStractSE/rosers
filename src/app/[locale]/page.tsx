@@ -1,7 +1,8 @@
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
 import HomeHero from "@/components/sections/HomeHero";
-import Ornament from "@/components/ui/Ornament";
+import { SwellRule } from "@/components/ui/MenuCard";
+import { Emblem } from "@/components/ui/Ornament";
 import Royalty from "@/components/sections/Royalty";
 import Testimonials from "@/components/sections/Testimonials";
 import { ArrowLink } from "@/components/ui/ButtonLink";
@@ -55,8 +56,6 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
     <>
       <HomeHero />
 
-      <Ornament />
-
       {/* Who we are: photo to the edge, text beside it */}
       <section className="grid lg:grid-cols-2">
         <div className="relative aspect-4/5 lg:aspect-auto lg:min-h-[100svh]">
@@ -69,6 +68,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           />
         </div>
         <Reveal className="flex flex-col justify-center px-6 py-24 sm:px-12 lg:px-20 xl:px-28">
+          <Emblem className="mb-8" />
           <Eyebrow>{t("intro.eyebrow")}</Eyebrow>
           <Heading className="mt-6">{t("intro.title")}</Heading>
           <Prose text={t("intro.text")} className="mt-10" />
@@ -77,14 +77,15 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           </ArrowLink>
         </Reveal>
       </section>
-      <Ornament />
 
 
       {/* Services: two full-height photos side by side */}
-      <section>
-        <Reveal className="container-luxe mb-16 text-center md:mb-24">
+      <section className="pt-28 md:pt-40">
+        <Emblem className="mx-auto mb-8" />
+        <Reveal className="container-luxe mb-16 flex flex-col items-center text-center md:mb-24">
           <Eyebrow>{t("services.eyebrow")}</Eyebrow>
           <Heading className="mx-auto mt-6 max-w-3xl">{t("services.title")}</Heading>
+          <SwellRule className="mt-10" />
         </Reveal>
         <div className="grid md:grid-cols-2">
           {services.map((service) => (
@@ -116,17 +117,17 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <Ornament />
-
-      <Royalty flush />
-
-      <Ornament />
+      <div className="pt-28 md:pt-40">
+        <Royalty flush />
+      </div>
 
       {/* Featured events: edge-to-edge grid */}
-      <section>
-        <Reveal className="container-luxe mb-16 text-center md:mb-24">
+      <section className="pt-28 md:pt-40">
+        <Emblem className="mx-auto mb-8" />
+        <Reveal className="container-luxe mb-16 flex flex-col items-center text-center md:mb-24">
           <Eyebrow>{t("featured.eyebrow")}</Eyebrow>
           <Heading className="mx-auto mt-6 max-w-3xl">{t("featured.title")}</Heading>
+          <SwellRule className="mt-10" />
         </Reveal>
         <div className="grid gap-y-16 md:grid-cols-2 md:gap-y-24">
           {featured.map((event) => (
@@ -158,10 +159,8 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <Ornament />
-
       {/* History: one full-width photo, text below */}
-      <section>
+      <section className="pt-28 md:pt-40">
         <div className="relative h-[70svh] w-full md:h-[90svh]">
           <Image
             src="/skara-stadshotell.webp"
@@ -172,8 +171,10 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           />
         </div>
         <Reveal className="container-luxe flex flex-col items-center pt-16 text-center md:pt-24">
+          <Emblem className="mb-8" />
           <Eyebrow>{t("history.eyebrow")}</Eyebrow>
           <Heading className="mt-6">{t("history.title")}</Heading>
+          <SwellRule className="mt-10" />
           <p className="mt-8 max-w-xl font-serif text-xl leading-relaxed text-ivory">
             {t("history.text")}
           </p>
@@ -183,13 +184,13 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </Reveal>
       </section>
 
-      <Ornament />
+      <div className="pt-28 md:pt-40">
+        <Testimonials flush />
+      </div>
 
-      <Testimonials flush />
-
-      <Ornament />
-
-      <CtaBand flush />
+      <div className="pt-28 md:pt-40">
+        <CtaBand flush />
+      </div>
     </>
   );
 }

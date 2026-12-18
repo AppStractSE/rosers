@@ -1,6 +1,7 @@
 import Reveal from "@/components/Reveal";
 import { cn } from "@/lib/cn";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Emblem } from "@/components/ui/Ornament";
 import { useTranslations } from "next-intl";
 
 /** `flush`: no rule above and no top padding; a divider sits above it instead. */
@@ -15,6 +16,7 @@ export default function CtaBand({ flush = false }: { flush?: boolean }) {
           flush ? "pb-32 md:pb-40" : "py-32 md:py-52",
         )}
       >
+        <Emblem className="mb-8" />
         <p className="eyebrow">{t("eyebrow")}</p>
         <h2 className="mt-6 max-w-4xl font-serif text-4xl leading-[1.05] font-extralight text-gold md:text-6xl">
           {t("title")}

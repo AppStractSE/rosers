@@ -18,13 +18,19 @@ const navItems = [
 ] as const satisfies ReadonlyArray<{ href: Pathname; key: string }>;
 
 function Wordmark({ onClick }: { onClick?: () => void }) {
+  const t = useTranslations("Nav");
   return (
     <Link
       onClick={onClick}
       href="/"
-      className="text-gold block pt-1 font-serif text-[1.65rem] leading-none font-light tracking-[0.055em] uppercase md:text-[2.6rem]"
+      className="text-gold flex flex-col items-center pt-1 leading-none uppercase"
     >
-      Rosers
+      <span className="font-serif text-[1.65rem] font-light tracking-[0.055em] md:text-[2.6rem]">
+        Rosers
+      </span>
+      <span className="text-brass font-sans text-[0.4rem] tracking-[0.21em] whitespace-nowrap md:text-[0.5rem] md:tracking-[0.45em]">
+        {t("tagline")}
+      </span>
     </Link>
   );
 }

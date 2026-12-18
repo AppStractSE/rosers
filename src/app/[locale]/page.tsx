@@ -79,44 +79,31 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </Reveal>
       </section>
 
-      {/* Services: two full-height photos side by side */}
-      <section className="pt-28 md:pt-40">
-        <Emblem className="mx-auto mb-8" />
-        <Reveal className="container-luxe mb-16 flex flex-col items-center text-center md:mb-24">
-          <Eyebrow>{t("services.eyebrow")}</Eyebrow>
-          <Heading className="mx-auto mt-6 max-w-3xl">
-            {t("services.title")}
-          </Heading>
-          <SwellRule className="mt-10" />
-        </Reveal>
-        <div className="grid gap-y-14 md:grid-cols-2">
-          {services.map((service) => (
-            <Link
-              key={service.key}
-              href={service.key === "events" ? "/events" : "/consulting"}
-              className="group block"
-            >
-              <div className="relative aspect-4/5 md:aspect-auto md:h-[min(70vw,85svh)]">
-                <Image
-                  src={service.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="px-6 pt-10 pb-4 text-center sm:px-12">
-                <p className="eyebrow">{service.eyebrow}</p>
-                <h3 className="text-gold group-hover:text-brass mt-4 font-serif text-4xl font-extralight transition-colors md:text-5xl">
-                  {service.title}
-                </h3>
-                <p className="text-ivory mx-auto mt-4 max-w-md font-serif text-lg">
-                  {service.text}
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
+      <section aria-label={t("services.title")} className="grid md:grid-cols-2">
+        {services.map((service) => (
+          <Link
+            key={service.key}
+            href={service.key === "events" ? "/events" : "/consulting"}
+            className="group bg-ink-950 relative isolate flex min-h-[max(31rem,120vw)] items-end justify-center px-6 pt-56 pb-12 text-center focus-visible:-outline-offset-4 md:min-h-[max(33rem,min(70vw,85svh))] lg:px-12 lg:pb-20"
+          >
+            <Image
+              src={service.image}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="-z-10 [mask-image:linear-gradient(to_top,#0001,#0003_11rem,black_23rem)] object-cover"
+            />
+            <div>
+              <p className="eyebrow">{service.eyebrow}</p>
+              <h2 className="text-gold group-hover:text-brass mt-4 font-serif text-[clamp(2.15rem,4vw,4.5rem)] leading-none font-extralight transition-colors">
+                {service.title}
+              </h2>
+              <p className="text-ivory mx-auto mt-4 max-w-md font-serif text-lg leading-snug text-balance lg:text-xl">
+                {service.text}
+              </p>
+            </div>
+          </Link>
+        ))}
       </section>
 
       <div className="pt-28 md:pt-40">

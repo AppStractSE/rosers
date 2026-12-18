@@ -11,11 +11,25 @@ import { useEffect, useRef, useState } from "react";
 import LocaleSwitcher from "./LocaleSwitcher";
 import SocialIcon from "./SocialIcon";
 
-const navItems = [
-  { href: "/events", key: "events" },
-  { href: "/consulting", key: "consulting" },
-  { href: "/about", key: "about" },
-] as const satisfies ReadonlyArray<{ href: Pathname; key: string }>;
+const menuItems = [
+  { href: "/", key: "home", image: "/hero-image-homepage.webp" },
+  { href: "/events", key: "events", image: "/hero-image-global-events.webp" },
+  {
+    href: "/consulting",
+    key: "consulting",
+    image: "/photos/chef-portrait.webp",
+  },
+  { href: "/about", key: "about", image: "/photos/team.webp" },
+  { href: "/contact", key: "contact", image: "/photos/table-setting.webp" },
+] as const satisfies ReadonlyArray<{
+  href: Pathname;
+  key: string;
+  image: string;
+}>;
+
+const navItems = menuItems.filter(
+  ({ key }) => key !== "home" && key !== "contact",
+);
 
 function Wordmark({ onClick }: { onClick?: () => void }) {
   const t = useTranslations("Nav");
@@ -40,6 +54,13 @@ export default function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [preview, setPreview] = useState<Pathname | null>(null);
+  const activeImage =
+    preview ??
+    menuItems.find(
+      ({ href }) => pathname === href || pathname.startsWith(href + "/"),
+    )?.href ??
+    "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -85,7 +106,10 @@ export default function Header() {
           <div className="flex items-center gap-8">
             <button
               type="button"
-              onClick={() => setOpen(true)}
+              onClick={() => {
+                setPreview(null);
+                setOpen(true);
+              }}
               aria-label={t("menu")}
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -155,40 +179,41 @@ export default function Header() {
 
         <div className="masthead grid flex-1 gap-10 py-8 lg:grid-cols-2">
           <nav className="flex flex-col justify-center gap-2">
-            {[
-              { href: "/", key: "home" } as const,
-              ...navItems,
-              { href: "/contact", key: "contact" } as const,
-            ].map((item, i) => (
+            {menuItems.map((item, i) => (
               <Link
                 key={item.href}
+                onMouseEnter={() => setPreview(item.href)}
+                onFocus={() => setPreview(item.href)}
                 onClick={() => setOpen(false)}
                 href={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
                 style={{ animationDelay: i * 55 + "ms" }}
                 className={cn(
-                  "animate-fade-up flex items-baseline gap-5 py-2 font-serif text-[clamp(2.6rem,6vw,5.75rem)] leading-none font-extralight transition-colors",
-                  pathname === item.href
+                  "animate-fade-up w-fit py-2 font-serif text-[clamp(2.6rem,6vw,5.75rem)] leading-none font-extralight transition-colors",
+                  activeImage === item.href
                     ? "text-gold"
                     : "text-ivory hover:text-gold",
                 )}
               >
-                <span className="text-brass font-sans text-[0.625rem] tracking-[0.2em]">
-                  0{i + 1}
-                </span>
                 {t(item.key)}
               </Link>
             ))}
           </nav>
           {open && (
             <div className="relative hidden lg:block">
-              <Image
-                src="/photos/table-setting.webp"
-                alt=""
-                fill
-                sizes="45vw"
-                className="object-cover"
-              />
+              {menuItems.map(({ href, image }) => (
+                <Image
+                  key={href}
+                  src={image}
+                  alt=""
+                  fill
+                  sizes="45vw"
+                  className={cn(
+                    "ease-luxe object-cover transition-opacity duration-500",
+                    activeImage === href ? "opacity-100" : "opacity-0",
+                  )}
+                />
+              ))}
             </div>
           )}
         </div>

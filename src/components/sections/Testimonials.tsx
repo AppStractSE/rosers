@@ -34,7 +34,7 @@ export default function Testimonials() {
   return (
     <section
       aria-label={t("Home.testimonials.title")}
-      className="photo-pair bg-ink-950 relative"
+      className="bg-ink-950 relative"
     >
       <div ref={emblaRef} aria-live="polite" className="overflow-hidden">
         <div className="flex touch-pan-y">
@@ -42,19 +42,19 @@ export default function Testimonials() {
             <figure
               key={review.name}
               aria-hidden={i !== selected}
-              className="grid min-w-0 flex-[0_0_100%] grid-rows-[auto_1fr] md:min-h-[clamp(34rem,45vw,684px)] md:grid-cols-2 md:grid-rows-1"
+              className="grid min-w-0 flex-[0_0_100%] grid-rows-[auto_1fr] md:min-h-[clamp(36rem,54vw,60rem)] md:grid-cols-2 md:grid-rows-1"
             >
-              <div className="relative aspect-[5/4] w-full max-h-[684px] self-center md:aspect-auto md:h-full">
+              <div className="relative aspect-[5/4] md:aspect-auto">
                 <Image
                   src={review.image}
                   alt=""
                   fill
-                  unoptimized
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover object-[center_62%]"
                 />
               </div>
-              <figcaption className="flex flex-col justify-center px-[7vw] pt-12 pb-28 md:px-[min(6vw,6.75rem)] md:pt-14 md:pb-32">
-                <blockquote className="text-gold font-serif text-[clamp(1.625rem,2.85vw,2.875rem)] leading-[1.13] font-extralight tracking-[-0.012em] text-pretty">
+              <figcaption className="flex flex-col justify-center px-[7vw] pt-12 pb-28 md:px-[6vw] md:pt-20 md:pb-36">
+                <blockquote className="text-gold font-serif text-[clamp(1.75rem,3.05vw,3.5rem)] leading-[1.13] font-extralight tracking-[-0.012em] text-pretty">
                   <span
                     aria-hidden
                     className="text-brass block h-[0.55em] text-[2.6em] leading-none"
@@ -74,7 +74,7 @@ export default function Testimonials() {
           ))}
         </div>
       </div>
-      <div className="text-gold absolute inset-x-[7vw] bottom-9 flex items-center gap-6 md:right-[6%] md:bottom-[7%] md:left-[56%]">
+      <div className="text-gold absolute inset-x-[7vw] bottom-9 flex items-center gap-6 md:right-[6vw] md:bottom-[10%] md:left-[56%]">
         <button
           type="button"
           onClick={() => embla?.scrollPrev()}

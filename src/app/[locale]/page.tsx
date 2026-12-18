@@ -57,17 +57,17 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       <HomeHero />
 
       {/* Who we are: photo to the edge, text beside it */}
-      <section id="intro" className="photo-pair grid scroll-mt-[-6rem] lg:grid-cols-2">
-        <div className="relative mx-auto aspect-square max-h-[684px] w-full max-w-[900px] self-center lg:aspect-auto lg:h-full lg:min-h-[32rem]">
+      <section id="intro" className="grid scroll-mt-[-6rem] lg:grid-cols-2">
+        <div className="relative aspect-4/5 lg:aspect-auto lg:min-h-[100svh]">
           <Image
             src="/bengt.webp"
             alt="Bengt Roser"
             fill
-            unoptimized
+            sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover object-[46%_top]"
           />
         </div>
-        <Reveal className="flex flex-col justify-center px-6 py-20 sm:px-12 lg:px-16 lg:py-12 xl:px-24">
+        <Reveal className="flex flex-col justify-center px-6 py-24 sm:px-12 lg:px-20 xl:px-28">
           <Emblem className="mb-8" />
           <Heading>{t("intro.title")}</Heading>
           <Prose text={t("intro.text")} className="mt-10" />
@@ -77,18 +77,18 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </Reveal>
       </section>
 
-      <section aria-label={t("services.title")} className="photo-pair grid md:grid-cols-2">
+      <section aria-label={t("services.title")} className="grid md:grid-cols-2">
         {services.map((service) => (
           <Link
             key={service.key}
             href={service.key === "events" ? "/events" : "/consulting"}
-            className="group bg-ink-950 relative isolate flex min-h-[clamp(30rem,110vw,684px)] items-end justify-center px-6 pt-56 pb-12 text-center focus-visible:-outline-offset-4 md:min-h-[clamp(30rem,46vw,684px)] lg:px-12 lg:pb-20"
+            className="group bg-ink-950 relative isolate flex min-h-[max(31rem,120vw)] items-end justify-center px-6 pt-56 pb-12 text-center focus-visible:-outline-offset-4 md:min-h-[max(33rem,min(70vw,85svh))] lg:px-12 lg:pb-20"
           >
             <Image
               src={service.image}
               alt=""
               fill
-              unoptimized
+              sizes="(min-width: 768px) 50vw, 100vw"
               className="-z-10 [mask-image:linear-gradient(to_top,#0001,#0003_11rem,black_23rem)] object-cover"
             />
             <div>
@@ -109,7 +109,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* Featured events: edge-to-edge grid */}
       <section aria-label={t("featured.title")} className="pt-28 md:pt-40">
-        <div className="photo-pair grid gap-y-16 md:grid-cols-2 md:gap-y-24">
+        <div className="grid gap-y-16 md:grid-cols-2 md:gap-y-24">
           {featured.map((event) => (
             <Link
               key={event.slug}
@@ -119,12 +119,12 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
               }}
               className="group block"
             >
-              <div className="archive-photo">
+              <div className="relative aspect-4/5 md:aspect-auto md:h-[min(48vw,70svh)]">
                 <Image
                   src={event.image}
                   alt={event.title}
                   fill
-                  unoptimized={event.image.endsWith(".webp")} sizes="(min-width: 1800px) 900px, (min-width: 768px) 50vw, 100vw"
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"
                 />
               </div>
@@ -142,14 +142,14 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      {/* History */}
+      {/* History: one full-width photo, text below */}
       <section className="pt-28 md:pt-40">
-        <div className="archive-photo">
+        <div className="relative h-[55svh] w-full md:h-[85svh]">
           <Image
             src="/skara-stadshotell.webp"
             alt="Skara Stadshotell"
             fill
-            unoptimized
+            sizes="100vw"
             className="object-cover"
           />
         </div>

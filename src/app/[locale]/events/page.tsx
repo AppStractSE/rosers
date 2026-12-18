@@ -62,15 +62,15 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
       />
 
       {/* Pillars: three photos edge to edge */}
-      <section className="mx-auto grid max-w-[2700px] md:grid-cols-3">
+      <section className="grid md:grid-cols-3">
         {pillars.map((pillar) => (
           <div key={pillar.title}>
-            <div className="relative aspect-square max-h-[684px]">
+            <div className="relative aspect-4/5 md:aspect-auto md:h-[80svh]">
               <Image
                 src={pillar.image}
                 alt=""
                 fill
-                unoptimized
+                sizes="(min-width: 768px) 33vw, 100vw"
                 className="object-cover"
               />
             </div>
@@ -86,7 +86,7 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
         ))}
       </section>
 
-      {/* Event showcase */}
+      {/* Showcase: each event as one full-width photo */}
       <section className="pt-32 md:pt-52">
         <Reveal className="container-luxe mb-16 text-center md:mb-24">
           <Eyebrow>{t("showcase.eyebrow")}</Eyebrow>
@@ -100,12 +100,12 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
               href={{ pathname: "/events/[slug]", params: { slug: item.slug } }}
               className="group block"
             >
-              <div className="archive-photo">
+              <div className="relative h-[70svh] w-full md:h-[90svh]">
                 <Image
                   src={item.image}
                   alt=""
                   fill
-                  unoptimized={item.image.endsWith(".webp")} sizes="(min-width: 900px) 900px, 100vw"
+                  sizes="100vw"
                   className="object-cover"
                 />
               </div>

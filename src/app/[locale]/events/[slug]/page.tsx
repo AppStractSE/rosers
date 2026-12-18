@@ -66,7 +66,6 @@ export default function EventPage({
         title={item.title}
         image={item.image}
         imageAlt={item.title}
-        archive
         before={
           <Link
             href="/events"
@@ -98,7 +97,7 @@ export default function EventPage({
               src={next.image}
               alt=""
               fill
-              unoptimized={next.image.endsWith(".webp")} sizes="(min-width: 768px) 50vw, 100vw"
+              sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
             />
           </div>

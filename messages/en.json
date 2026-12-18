@@ -72,8 +72,11 @@
   },
   "Royalty": {
     "eyebrow": "Purveyor to the Royal Court of Sweden",
-    "title": "Purveyor to the Royal Court",
-    "text": "Rosers has been appointed Purveyor to the Royal Court of Sweden. The warrant is given to suppliers who have served the Swedish court over many years.",
+    "title": "A distinction of the highest rank",
+    "paragraphs": [
+      "Being appointed Purveyor to the Royal Court is an honour that speaks of quality, tradition and trust. With decades of experience in gastronomy and event catering, we are proud to serve food of the highest standard at royal occasions.",
+      "With carefully chosen ingredients and uncompromising craft we create memorable meals – tradition and innovation together, worthy of the most prestigious occasions."
+    ],
     "imageAlt": "The Swedish coat of arms – Purveyor to the Royal Court"
   },
   "Cta": {

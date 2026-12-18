@@ -72,8 +72,11 @@
   },
   "Royalty": {
     "eyebrow": "Kunglig hovleverantör",
-    "title": "Kunglig hovleverantör",
-    "text": "Rosers är utsedd till Kunglig Hovleverantör. Utmärkelsen ges till leverantörer som under lång tid har levererat till det svenska hovet.",
+    "title": "En utmärkelse av högsta rang",
+    "paragraphs": [
+      "Att bli utsedd till Kunglig Hovleverantör är en ära som vittnar om kvalitet, tradition och förtroende. Med årtionden av erfarenhet inom gastronomi och eventcatering är vi stolta över att få leverera matupplevelser av högsta klass till kungliga sammanhang.",
+      "Genom noggrant utvalda råvaror och ett kompromisslöst hantverk skapar vi minnesvärda måltider – en kombination av tradition och innovation, värdig de mest prestigefyllda tillställningarna."
+    ],
     "imageAlt": "Riksvapnet – Kunglig hovleverantör"
   },
   "Cta": {

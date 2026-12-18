@@ -55,6 +55,10 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
     <>
       <HomeHero />
 
+      <div className="py-28 md:py-40">
+        <Royalty flush />
+      </div>
+
       {/* Who we are: photo to the edge, text beside it */}
       <section id="intro" className="bg-ink-800 grid scroll-mt-[-6rem] lg:grid-cols-2">
         <div className="relative aspect-4/5 lg:aspect-auto lg:min-h-[100svh]">
@@ -101,10 +105,6 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           </Link>
         ))}
       </section>
-
-      <div className="pt-28 md:pt-40">
-        <Royalty flush />
-      </div>
 
       {/* Featured events: edge-to-edge grid */}
       <section aria-label={t("featured.title")} className="pt-28 md:pt-40">

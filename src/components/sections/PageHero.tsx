@@ -9,6 +9,8 @@ interface Props {
   imageAlt?: string;
   imagePosition?: string;
   before?: ReactNode;
+  /** Keep a photo too small for the full width at a width where it is crisp. */
+  contained?: boolean;
   className?: string;
 }
 
@@ -20,6 +22,7 @@ export default function PageHero({
   imageAlt = "",
   imagePosition = "center",
   before,
+  contained = false,
   className,
 }: Props) {
   return (
@@ -31,17 +34,33 @@ export default function PageHero({
           {title}
         </h1>
       </div>
-      <div className="relative h-[70svh] min-h-[420px] w-full md:h-[85svh]">
-        <Image
-          src={image}
-          alt={imageAlt}
-          fill
-          preload
-          sizes="100vw"
-          style={{ objectPosition: imagePosition }}
-          className="object-cover"
-        />
-      </div>
+      {contained ? (
+        <div className="container-luxe">
+          <div className="relative mx-auto aspect-4/3 max-w-3xl">
+            <Image
+              src={image}
+              alt={imageAlt}
+              fill
+              preload
+              sizes="(min-width: 768px) 48rem, 100vw"
+              style={{ objectPosition: imagePosition }}
+              className="object-cover"
+            />
+          </div>
+        </div>
+      ) : (
+        <div className="relative h-[70svh] min-h-[420px] w-full md:h-[85svh]">
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            preload
+            sizes="100vw"
+            style={{ objectPosition: imagePosition }}
+            className="object-cover"
+          />
+        </div>
+      )}
     </section>
   );
 }

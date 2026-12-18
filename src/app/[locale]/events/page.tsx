@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import { use } from "react";
+import { FULL_RES_EVENT_PHOTOS } from "@/lib/images";
 
 interface Pillar {
   title: string;
@@ -39,13 +40,6 @@ export async function generateMetadata({
     image: t("hero.image"),
   });
 }
-
-/** Event photos large enough (3000px and more) to run the full width. */
-const FULL_RES = new Set([
-  "/saab-gripen.webp",
-  "/Vinter_OS_Sydkorea.jpeg",
-  "/kockums-hms-visby.webp",
-]);
 
 export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
   const { locale } = use(params);
@@ -109,7 +103,7 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
               href={{ pathname: "/events/[slug]", params: { slug: item.slug } }}
               className="group block"
             >
-              {FULL_RES.has(item.image) ? (
+              {FULL_RES_EVENT_PHOTOS.has(item.image) ? (
                 <div className="relative h-[70svh] w-full md:h-[90svh]">
                   <Image
                     src={item.image}

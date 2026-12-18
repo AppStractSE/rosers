@@ -13,6 +13,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { use } from "react";
+import { FULL_RES_EVENT_PHOTOS } from "@/lib/images";
 
 interface EventItem {
   slug: string;
@@ -66,6 +67,7 @@ export default function EventPage({
         title={item.title}
         image={item.image}
         imageAlt={item.title}
+        contained={!FULL_RES_EVENT_PHOTOS.has(item.image)}
         before={
           <Link
             href="/events"
@@ -106,7 +108,7 @@ export default function EventPage({
             <p className="mt-6 font-serif text-4xl leading-[1.05] font-extralight text-gold transition-colors group-hover:text-brass md:text-6xl">
               {next.title}
             </p>
-            <p className="mt-4 font-serif text-xl text-ivory/60">{next.subtitle}</p>
+            <p className="mt-4 font-serif text-xl text-brass">{next.subtitle}</p>
             <ArrowRight
               aria-hidden
               strokeWidth={1}

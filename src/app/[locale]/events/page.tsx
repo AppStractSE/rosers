@@ -111,7 +111,7 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
               </div>
               <div className="container-luxe pt-8 text-center">
                 <p className="eyebrow">{item.subtitle}</p>
-                <h3 className="mt-3 font-serif text-3xl font-light text-gold transition-colors group-hover:text-ivory md:text-4xl">
+                <h3 className="mt-3 font-serif text-3xl font-light text-gold transition-colors group-hover:text-brass md:text-4xl">
                   {item.title}
                 </h3>
               </div>

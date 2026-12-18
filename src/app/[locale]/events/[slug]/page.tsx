@@ -103,7 +103,7 @@ export default function EventPage({
           </div>
           <div className="md:col-span-5 md:col-start-8">
             <p className="eyebrow">{t("nextEvent")}</p>
-            <p className="mt-6 font-serif text-4xl leading-[1.05] font-extralight text-gold transition-colors group-hover:text-ivory md:text-6xl">
+            <p className="mt-6 font-serif text-4xl leading-[1.05] font-extralight text-gold transition-colors group-hover:text-brass md:text-6xl">
               {next.title}
             </p>
             <p className="mt-4 font-serif text-xl text-ivory/60">{next.subtitle}</p>

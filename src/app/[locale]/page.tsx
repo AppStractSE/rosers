@@ -99,7 +99,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
               </div>
               <div className="px-6 pt-10 pb-4 text-center sm:px-12">
                 <p className="eyebrow">{service.eyebrow}</p>
-                <h3 className="mt-4 font-serif text-4xl font-extralight text-gold transition-colors group-hover:text-ivory md:text-5xl">
+                <h3 className="mt-4 font-serif text-4xl font-extralight text-gold transition-colors group-hover:text-brass md:text-5xl">
                   {service.title}
                 </h3>
                 <p className="mx-auto mt-4 max-w-md font-serif text-lg text-ivory">
@@ -139,7 +139,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
               </div>
               <div className="px-6 pt-8 text-center sm:px-12">
                 <p className="eyebrow">{event.subtitle}</p>
-                <h3 className="mt-3 font-serif text-3xl font-light text-gold transition-colors group-hover:text-ivory md:text-4xl">
+                <h3 className="mt-3 font-serif text-3xl font-light text-gold transition-colors group-hover:text-brass md:text-4xl">
                   {event.title}
                 </h3>
               </div>

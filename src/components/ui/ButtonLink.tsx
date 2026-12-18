@@ -12,7 +12,7 @@ interface Props {
 
 /** Clean text link with a thin rule underneath: the site's only button style. */
 export const linkClass =
-  "inline-block border-b border-gold/50 pb-2 font-sans text-xs tracking-[0.24em] text-gold uppercase transition-colors duration-500 ease-luxe hover:border-ivory hover:text-ivory";
+  "inline-block border-b border-gold/50 pb-2 font-sans text-xs tracking-[0.24em] text-gold uppercase transition-colors duration-500 ease-luxe hover:border-brass hover:text-brass";
 
 export function ButtonLink({ href, children, className }: Props) {
   return (

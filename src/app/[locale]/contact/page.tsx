@@ -47,7 +47,7 @@ export default function ContactPage({ params }: PageProps<"/[locale]/contact">) 
                 <dd className="mt-3">
                   <a
                     href={`mailto:${contact.email}`}
-                    className="font-serif text-2xl text-gold transition-colors hover:text-ivory"
+                    className="font-serif text-2xl text-gold transition-colors hover:text-brass"
                   >
                     {contact.email}
                   </a>
@@ -58,7 +58,7 @@ export default function ContactPage({ params }: PageProps<"/[locale]/contact">) 
                 <dd className="mt-3">
                   <a
                     href={contact.phoneHref}
-                    className="font-serif text-2xl text-gold transition-colors hover:text-ivory"
+                    className="font-serif text-2xl text-gold transition-colors hover:text-brass"
                   >
                     {contact.phone}
                   </a>

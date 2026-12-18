@@ -1,5 +1,5 @@
 import Reveal from "@/components/Reveal";
-import CtaBand from "@/components/sections/CtaBand";
+import ContactForm from "@/components/ContactForm";
 import HomeHero from "@/components/sections/HomeHero";
 import { SwellRule } from "@/components/ui/MenuCard";
 import { Emblem } from "@/components/ui/Ornament";
@@ -47,6 +47,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = use(params);
   setRequestLocale(locale);
   const t = useTranslations("Home");
+  const cta = useTranslations("Cta");
   const events = useTranslations("Events");
 
   const services = t.raw("services.items") as Service[];
@@ -57,14 +58,14 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       <HomeHero />
 
       {/* Who we are: photo to the edge, text beside it */}
-      <section className="grid lg:grid-cols-2">
+      <section id="intro" className="grid scroll-mt-[-6rem] lg:grid-cols-2">
         <div className="relative aspect-4/5 lg:aspect-auto lg:min-h-[100svh]">
           <Image
             src="/photos/bengt-portrait.webp"
             alt="Bengt Roser"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
+            className="object-cover object-[center_30%]"
           />
         </div>
         <Reveal className="flex flex-col justify-center px-6 py-24 sm:px-12 lg:px-20 xl:px-28">
@@ -78,23 +79,24 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </Reveal>
       </section>
 
-
       {/* Services: two full-height photos side by side */}
       <section className="pt-28 md:pt-40">
         <Emblem className="mx-auto mb-8" />
         <Reveal className="container-luxe mb-16 flex flex-col items-center text-center md:mb-24">
           <Eyebrow>{t("services.eyebrow")}</Eyebrow>
-          <Heading className="mx-auto mt-6 max-w-3xl">{t("services.title")}</Heading>
+          <Heading className="mx-auto mt-6 max-w-3xl">
+            {t("services.title")}
+          </Heading>
           <SwellRule className="mt-10" />
         </Reveal>
-        <div className="grid md:grid-cols-2">
+        <div className="grid gap-y-14 md:grid-cols-2">
           {services.map((service) => (
             <Link
               key={service.key}
               href={service.key === "events" ? "/events" : "/consulting"}
               className="group block"
             >
-              <div className="relative aspect-4/5 md:aspect-auto md:h-[90svh]">
+              <div className="relative aspect-4/5 md:aspect-auto md:h-[min(70vw,85svh)]">
                 <Image
                   src={service.image}
                   alt=""
@@ -105,10 +107,10 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
               </div>
               <div className="px-6 pt-10 pb-4 text-center sm:px-12">
                 <p className="eyebrow">{service.eyebrow}</p>
-                <h3 className="mt-4 font-serif text-4xl font-extralight text-gold transition-colors group-hover:text-brass md:text-5xl">
+                <h3 className="text-gold group-hover:text-brass mt-4 font-serif text-4xl font-extralight transition-colors md:text-5xl">
                   {service.title}
                 </h3>
-                <p className="mx-auto mt-4 max-w-md font-serif text-lg text-ivory">
+                <p className="text-ivory mx-auto mt-4 max-w-md font-serif text-lg">
                   {service.text}
                 </p>
               </div>
@@ -126,17 +128,22 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         <Emblem className="mx-auto mb-8" />
         <Reveal className="container-luxe mb-16 flex flex-col items-center text-center md:mb-24">
           <Eyebrow>{t("featured.eyebrow")}</Eyebrow>
-          <Heading className="mx-auto mt-6 max-w-3xl">{t("featured.title")}</Heading>
+          <Heading className="mx-auto mt-6 max-w-3xl">
+            {t("featured.title")}
+          </Heading>
           <SwellRule className="mt-10" />
         </Reveal>
         <div className="grid gap-y-16 md:grid-cols-2 md:gap-y-24">
           {featured.map((event) => (
             <Link
               key={event.slug}
-              href={{ pathname: "/events/[slug]", params: { slug: event.slug } }}
+              href={{
+                pathname: "/events/[slug]",
+                params: { slug: event.slug },
+              }}
               className="group block"
             >
-              <div className="relative aspect-4/5 md:aspect-auto md:h-[80svh]">
+              <div className="relative aspect-4/5 md:aspect-auto md:h-[min(48vw,70svh)]">
                 <Image
                   src={event.image}
                   alt={event.title}
@@ -147,7 +154,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
               </div>
               <div className="px-6 pt-8 text-center sm:px-12">
                 <p className="eyebrow">{event.subtitle}</p>
-                <h3 className="mt-3 font-serif text-3xl font-light text-gold transition-colors group-hover:text-brass md:text-4xl">
+                <h3 className="text-gold group-hover:text-brass mt-3 font-serif text-3xl font-light transition-colors md:text-4xl">
                   {event.title}
                 </h3>
               </div>
@@ -161,7 +168,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* History: one full-width photo, text below */}
       <section className="pt-28 md:pt-40">
-        <div className="relative h-[70svh] w-full md:h-[90svh]">
+        <div className="relative h-[55svh] w-full md:h-[85svh]">
           <Image
             src="/skara-stadshotell.webp"
             alt="Skara Stadshotell"
@@ -175,10 +182,13 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           <Eyebrow>{t("history.eyebrow")}</Eyebrow>
           <Heading className="mt-6">{t("history.title")}</Heading>
           <SwellRule className="mt-10" />
-          <p className="mt-8 max-w-xl font-serif text-xl leading-relaxed text-ivory">
+          <p className="text-ivory mt-8 max-w-xl font-serif text-xl leading-relaxed">
             {t("history.text")}
           </p>
-          <ArrowLink href={{ pathname: "/about", hash: "history" }} className="mt-12">
+          <ArrowLink
+            href={{ pathname: "/about", hash: "history" }}
+            className="mt-12"
+          >
             {t("history.cta")}
           </ArrowLink>
         </Reveal>
@@ -188,9 +198,18 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         <Testimonials flush />
       </div>
 
-      <div className="pt-28 md:pt-40">
-        <CtaBand flush />
-      </div>
+      <section
+        id="contact"
+        className="container-luxe my-28 grid items-center gap-16 md:my-40 lg:grid-cols-[2fr_3fr] lg:gap-28"
+      >
+        <div>
+          <Emblem className="mb-8" />
+          <Eyebrow>{cta("eyebrow")}</Eyebrow>
+          <Heading className="mt-6">{cta("title")}</Heading>
+          <p className="mt-6 text-xl">{cta("text")}</p>
+        </div>
+        <ContactForm />
+      </section>
     </>
   );
 }

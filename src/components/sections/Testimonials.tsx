@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/cn";
-import { Eyebrow } from "@/components/ui/Typography";
+import { Emblem } from "@/components/ui/Ornament";
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -46,7 +46,7 @@ export default function Testimonials({ flush = false }: { flush?: boolean }) {
       <div className="container-luxe">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <Eyebrow>{t("Home.testimonials.eyebrow")}</Eyebrow>
+            <Emblem />
             <h2 className="mt-6 max-w-2xl font-serif text-4xl leading-[1.05] font-extralight text-gold md:text-5xl">
               {t("Home.testimonials.title")}
             </h2>

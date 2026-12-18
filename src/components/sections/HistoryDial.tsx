@@ -216,7 +216,7 @@ export default function HistoryDial({
           aria-live={running ? "off" : "polite"}
           className="relative -mt-[38%] animate-fade-up px-2 text-center md:absolute md:inset-x-0 md:top-[30%] md:mt-0 md:px-6"
         >
-          <p className="font-sans text-[0.6875rem] font-medium tracking-[0.24em] text-brass uppercase tabular-nums">
+          <p className="font-sans text-[0.6875rem] font-normal tracking-[0.24em] text-brass uppercase tabular-nums">
             {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
           </p>
           <p className="mt-3 font-serif text-[5rem] leading-none font-extralight text-gold sm:text-[6.5rem] lg:text-[8rem]">

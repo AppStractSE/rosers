@@ -30,7 +30,7 @@ export default function Footer() {
               height={56}
               className="mb-8 size-14 opacity-90"
             />
-            <p className="font-serif text-6xl font-extralight tracking-[0.22em] text-gold uppercase md:text-7xl">
+            <p className="font-serif text-6xl font-extralight tracking-[0.055em] text-gold uppercase md:text-7xl">
               Rosers
             </p>
             <p className="mt-5 max-w-sm font-serif text-xl leading-relaxed text-ivory/60">

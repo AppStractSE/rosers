@@ -27,7 +27,7 @@ export default function PageHero({
       <div className="container-luxe pt-32 pb-12 text-center md:pt-40 md:pb-16">
         {before}
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mx-auto mt-5 max-w-3xl font-serif text-3xl leading-tight font-light text-gold md:text-5xl">
+        <h1 className="mx-auto mt-5 max-w-3xl font-serif text-5xl leading-[1.04] font-extralight text-gold md:text-7xl">
           {title}
         </h1>
       </div>
@@ -36,7 +36,7 @@ export default function PageHero({
           src={image}
           alt={imageAlt}
           fill
-          priority
+          preload
           sizes="100vw"
           style={{ objectPosition: imagePosition }}
           className="object-cover"

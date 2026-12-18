@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Event & Gastronomi",
-    "description": "Kunglig hovleverantör. Catering och evenemang för sex till 40 000 gäster, i Sverige och utomlands."
+    "description": "Kunglig hovleverantör. Catering och evenemang för sex till 40 000 gäster, i Sverige och utomlands."
   },
   "Nav": {
     "home": "Hem",
@@ -24,7 +24,7 @@
   "Home": {
     "hero": {
       "lead": "Gastronomi för kungliga tillfällen.",
-      "text": "Catering och evenemang för sex till 40 000 gäster, i Sverige och utomlands.",
+      "text": "Catering och evenemang för sex till 40 000 gäster, i Sverige och utomlands.",
       "cta": "Kontakta oss",
       "eyebrow": "Kunglig hovleverantör"
     },
@@ -42,7 +42,7 @@
           "key": "events",
           "eyebrow": "Event & catering",
           "title": "Rosers Evenemang",
-          "text": "Catering och evenemang för upp till 40 000 gäster, i Sverige och utomlands.",
+          "text": "Catering och evenemang för upp till 40 000 gäster, i Sverige och utomlands.",
           "image": "/rosers-global-events.webp"
         },
         {
@@ -94,7 +94,7 @@
     },
     "intro": {
       "eyebrow": "Från Skara till Shanghai",
-      "title": "Upp till 40 000 gäster",
+      "title": "Upp till 40 000 gäster",
       "text": "Vi tar hand om hela måltiden: meny, råvaror, kök, personal och servering. Ofta på platser som inte är byggda för mat, som hangarer, tält och historiska byggnader utan vatten och el."
     },
     "pillars": [
@@ -270,7 +270,7 @@
         {
           "year": "I dag",
           "title": "Kunglig hovleverantör",
-          "text": "Catering och evenemang för sex till 40 000 gäster.",
+          "text": "Catering och evenemang för sex till 40 000 gäster.",
           "image": "/event003.webp"
         }
       ],

@@ -1,7 +1,6 @@
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import HomeHero from "@/components/sections/HomeHero";
-import { SwellRule } from "@/components/ui/MenuCard";
 import { Emblem } from "@/components/ui/Ornament";
 import Royalty from "@/components/sections/Royalty";
 import Testimonials from "@/components/sections/Testimonials";
@@ -140,33 +139,6 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         <div className="mt-20 text-center md:mt-28">
           <ArrowLink href="/events">{t("featured.cta")}</ArrowLink>
         </div>
-      </section>
-
-      {/* History: one full-width photo, text below */}
-      <section className="pt-28 md:pt-40">
-        <div className="relative h-[55svh] w-full md:h-[85svh]">
-          <Image
-            src="/skara-stadshotell.webp"
-            alt="Skara Stadshotell"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-        <Reveal className="container-luxe flex flex-col items-center pt-16 text-center md:pt-24">
-          <Emblem className="mb-8" />
-          <Heading>{t("history.title")}</Heading>
-          <SwellRule className="mt-10" />
-          <p className="text-ivory mt-8 max-w-xl font-serif text-xl leading-relaxed">
-            {t("history.text")}
-          </p>
-          <ArrowLink
-            href={{ pathname: "/about", hash: "history" }}
-            className="mt-12"
-          >
-            {t("history.cta")}
-          </ArrowLink>
-        </Reveal>
       </section>
 
       <div className="pt-28 md:pt-40">

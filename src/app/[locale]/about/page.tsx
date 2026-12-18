@@ -46,7 +46,6 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
   return (
     <>
       <PageHero
-        eyebrow={t("hero.eyebrow")}
         title={t("hero.title")}
         image={t("hero.image")}
       />

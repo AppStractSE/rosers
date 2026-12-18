@@ -25,7 +25,7 @@
 
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --animate-fade-up: fade-up 1.2s var(--ease-luxe) both;
+  --animate-fade-up: fade-up 0.85s var(--ease-luxe) both;
   --animate-fade-in: fade-in 2.4s var(--ease-luxe) both;
   --animate-scroll-line: scroll-line 2.4s var(--ease-luxe) infinite;
 
@@ -38,7 +38,7 @@
   @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(14px);
     }
     to {
       opacity: 1;
@@ -120,29 +120,16 @@
   }
 }
 
-/* Scroll reveal (see Reveal.tsx): elements are only hidden after mount,
-   so the page stays fully readable without JavaScript. */
-[data-reveal] {
-  transition:
-    opacity 1.1s var(--ease-luxe),
-    transform 1.1s var(--ease-luxe);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-[data-reveal="hidden"] {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: none;
+/* Animate on entry without leaving offscreen text invisible. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="shown"]:not(:focus-within) {
+    animation: fade-up 850ms var(--ease-luxe) var(--reveal-delay, 0ms) backwards;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  [data-reveal] {
-    transform: none !important;
-    transition: opacity 0.4s linear;
   }
 
   *:not(.dial-progress),
@@ -217,7 +204,8 @@
   }
 
   .hero {
-    grid-template-rows: 1fr auto;
+    min-height: 100svh;
+    grid-template-rows: 1fr;
   }
 
   .hero-copy {
@@ -226,7 +214,7 @@
   }
 
   .hero h1 {
-    font-size: clamp(2.5rem, 3.65vw, 4rem);
+    font-size: clamp(2.65rem, 4.1vw, 4.5rem);
     line-height: 1.06;
     max-width: 13em;
   }
@@ -248,14 +236,15 @@
 
   @media (max-aspect-ratio: 1/1), (max-width: 767px) {
     .hero {
-      grid-template-rows: auto 1fr auto;
+      grid-template-rows: auto auto;
+      min-height: auto;
     }
 
     .hero-photo {
       position: relative;
       inset: auto;
-      height: min(72vw, 49svh);
-      margin: 3.5rem -5vw -1rem;
+      height: min(82vw, 54svh);
+      margin: 3.5rem -5vw -1.5rem;
       mask-image: linear-gradient(
         to bottom,
         transparent,
@@ -264,15 +253,18 @@
       );
     }
 
+    .hero-photo img {
+      object-position: 63% center;
+    }
+
     .hero-copy {
       align-self: center;
-      padding: 2rem 0 5svh;
+      padding: 2rem 0 clamp(3.5rem, 8svh, 6rem);
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 9vw, 3rem);
-      max-width: 8em;
+      font-size: clamp(2.125rem, 10vw, 3.25rem);
+      max-width: 9em;
     }
   }
 }
-

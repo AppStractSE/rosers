@@ -41,7 +41,6 @@ export default function ConsultingPage({
   return (
     <>
       <PageHero
-        eyebrow={t("hero.eyebrow")}
         title={t("hero.title")}
         image={t("hero.image")}
       />

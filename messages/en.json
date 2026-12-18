@@ -54,7 +54,6 @@
       ]
     },
     "featured": {
-      "eyebrow": "Selected work",
       "title": "Selected events",
       "cta": "View all events"
     },
@@ -70,11 +69,10 @@
     }
   },
   "Royalty": {
-    "eyebrow": "Purveyor to the Royal Court of Sweden",
-    "title": "A distinction of the highest rank",
+    "title": "Purveyor to the Royal Court of Sweden",
     "paragraphs": [
-      "Being appointed Purveyor to the Royal Court is an honour that speaks of quality, tradition and trust. With decades of experience in gastronomy and event catering, we are proud to serve food of the highest standard at royal occasions.",
-      "With carefully chosen ingredients and uncompromising craft we create memorable meals – tradition and innovation together, worthy of the most prestigious occasions."
+      "Rosers has provided catering and service to the Swedish Royal Court for many years.",
+      "Our work includes the wedding of Prince Carl Philip and Princess Sofia in 2015."
     ],
     "imageAlt": "The Swedish coat of arms – Purveyor to the Royal Court"
   },
@@ -326,6 +324,9 @@
         "required": "Please write a message",
         "minLength": "Message must be at least 10 characters",
         "maxLength": "Message must be at most 500 characters"
+      },
+      "BusinessName": {
+        "maxLength": "Enter up to 100 characters."
       }
     },
     "submit": "Send message",
@@ -334,7 +335,8 @@
       "title": "Thank you for your message",
       "description": "We have received it, {name}, and will be in touch shortly."
     },
-    "error": "Something went wrong while sending your message. Please try again, or email us directly."
+    "error": "Something went wrong while sending your message. Please try again, or email us directly.",
+    "messageHint": "Date, location and number of guests, if known."
   },
   "Footer": {
     "tagline": "Event & Gastronomy since 1966.",

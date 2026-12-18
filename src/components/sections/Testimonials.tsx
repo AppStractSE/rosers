@@ -40,61 +40,67 @@ export default function Testimonials() {
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
             className={cn(
-              "ease-luxe object-cover transition-opacity duration-[1600ms]",
+              "ease-luxe object-cover transition-opacity duration-700",
               i === active ? "opacity-100" : "opacity-0",
             )}
           />
         ))}
       </div>
 
-      <div className="flex flex-col justify-center px-6 py-24 sm:px-12 lg:px-20 xl:px-28">
+      <div className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-20 lg:py-20 xl:px-28">
         {/* Every quote shares one grid cell, so the block keeps the height of
             the longest quote and nothing below it moves when they change. */}
-        <div className="grid" aria-live="polite">
-          {reviews.map((review, i) => (
-            <figure
-              key={review.name}
-              aria-hidden={i !== active}
-              className={cn(
-                "ease-luxe col-start-1 row-start-1 self-end transition-opacity duration-[1600ms]",
-                i === active ? "opacity-100" : "pointer-events-none opacity-0",
-              )}
-            >
-              <blockquote className="text-gold font-serif text-[clamp(1.75rem,2.9vw,3.25rem)] leading-[1.14] font-extralight tracking-[-0.012em] text-pretty">
-                “{review.quote}”
-              </blockquote>
-              <figcaption className="mt-10">
-                <span className="eyebrow block">{review.name}</span>
-                <span className="text-ivory mt-3 block font-serif text-lg">
-                  {review.role}
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
-        <nav
-          aria-label={t("Home.testimonials.title")}
-          className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-20"
-        >
-          <div className="order-last -mr-3 ml-auto flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              aria-label={t("Common.prev")}
-              className="text-brass hover:text-gold grid size-11 place-items-center transition-colors duration-500"
-            >
-              <ChevronLeft strokeWidth={1} size={22} />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              aria-label={t("Common.next")}
-              className="text-brass hover:text-gold grid size-11 place-items-center transition-colors duration-500"
-            >
-              <ChevronRight strokeWidth={1} size={22} />
-            </button>
+        <div className="relative">
+          <div className="grid" aria-live="polite">
+            {reviews.map((review, i) => (
+              <figure
+                key={review.name}
+                aria-hidden={i !== active}
+                className={cn(
+                  "ease-luxe col-start-1 row-start-1 self-end transition-opacity duration-700",
+                  i === active
+                    ? "opacity-100"
+                    : "pointer-events-none opacity-0",
+                )}
+              >
+                <blockquote className="text-gold font-serif text-[clamp(1.75rem,2.9vw,3.25rem)] leading-[1.14] font-extralight tracking-[-0.012em] text-pretty">
+                  “{review.quote}”
+                </blockquote>
+                <figcaption className="mt-7 pr-20 md:mt-10">
+                  <span className="eyebrow block">{review.name}</span>
+                  <span className="text-ivory mt-3 block font-serif text-lg">
+                    {review.role}
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
+
+          <nav
+            aria-label={t("Home.testimonials.title")}
+            className="absolute right-0 bottom-0 flex items-center"
+          >
+            <div className="-mr-3 flex items-center">
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                aria-label={t("Common.prev")}
+                className="text-brass hover:text-gold grid size-11 place-items-center transition-colors duration-500"
+              >
+                <ChevronLeft strokeWidth={1} size={22} />
+              </button>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                aria-label={t("Common.next")}
+                className="text-brass hover:text-gold grid size-11 place-items-center transition-colors duration-500"
+              >
+                <ChevronRight strokeWidth={1} size={22} />
+              </button>
+            </div>
+          </nav>
+        </div>
+        <div className="mt-10 hidden flex-wrap items-center gap-x-6 gap-y-2 min-[1400px]:flex sm:flex lg:hidden">
           {reviews.map((review, i) => (
             <button
               key={review.name}
@@ -102,7 +108,7 @@ export default function Testimonials() {
               onClick={() => setActive(i)}
               aria-current={i === active}
               className={cn(
-                "after:ease-luxe after:bg-gold relative pb-2 font-sans text-[0.625rem] tracking-[0.28em] uppercase transition-colors duration-700 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:transition-transform after:duration-[1200ms]",
+                "after:ease-luxe after:bg-gold relative py-3 font-sans text-[0.6875rem] tracking-[0.14em] uppercase transition-colors duration-700 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:transition-transform after:duration-500",
                 i === active
                   ? "text-gold after:scale-x-100"
                   : "text-brass hover:text-gold after:scale-x-0",
@@ -111,7 +117,7 @@ export default function Testimonials() {
               {review.name}
             </button>
           ))}
-        </nav>
+        </div>
       </div>
     </section>
   );

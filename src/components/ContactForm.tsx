@@ -37,11 +37,11 @@ function Field({
     <div className={cn("group relative", className)}>
       <label
         htmlFor={id}
-        className="flex items-baseline justify-between font-sans text-[0.625rem] tracking-[0.24em] text-brass uppercase transition-colors group-focus-within:text-gold"
+        className="text-gold group-focus-within:text-ivory flex items-baseline justify-between font-sans text-[0.75rem] tracking-[0.16em] uppercase transition-colors"
       >
         {label}
         {optional && (
-          <span className="tracking-[0.1em] text-brass normal-case">
+          <span className="text-brass tracking-[0.1em] normal-case">
             {optional}
           </span>
         )}
@@ -62,7 +62,7 @@ function Field({
 }
 
 const inputClass =
-  "mt-2 w-full border-0 border-b border-brass-deep bg-transparent px-0 py-3 font-serif text-xl text-ivory placeholder:text-brass transition-colors focus:border-gold focus:outline-none aria-[invalid=true]:border-[#e8907a]/70";
+  "mt-1 w-full border-0 border-b border-brass-deep bg-transparent px-0 py-2 font-serif text-xl text-ivory placeholder:text-brass transition-colors focus:border-gold focus:shadow-[0_1px_0_var(--color-gold)] focus:outline-none aria-[invalid=true]:border-[#e8907a]/70";
 
 export default function ContactForm() {
   const t = useTranslations("ContactForm");
@@ -108,20 +108,23 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex min-h-[28rem] flex-col items-start justify-center">
-        <span className="grid size-14 place-items-center rounded-full border border-gold text-gold">
+      <div
+        role="status"
+        className="flex min-h-[28rem] flex-col items-start justify-center"
+      >
+        <span className="border-gold text-gold grid size-14 place-items-center rounded-full border">
           <Check className="size-6" strokeWidth={1.25} />
         </span>
-        <h3 className="mt-8 font-serif text-4xl font-extralight text-gold">
+        <h3 className="text-gold mt-8 font-serif text-4xl font-extralight">
           {t("messageSent.title")}
         </h3>
-        <p className="mt-4 font-serif text-xl text-ivory">
+        <p className="text-ivory mt-4 font-serif text-xl">
           {t("messageSent.description", { name })}
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-10 font-sans text-xs tracking-[0.24em] text-brass uppercase underline-offset-8 hover:text-gold hover:underline"
+          className="text-brass hover:text-gold mt-10 font-sans text-xs tracking-[0.24em] uppercase underline-offset-8 hover:underline"
         >
           {t("close")}
         </button>
@@ -133,7 +136,7 @@ export default function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="grid gap-x-8 gap-y-10 sm:grid-cols-2"
+      className="grid gap-x-8 gap-y-6 sm:grid-cols-2 md:gap-y-9"
     >
       <Field id="FullName" label={t("fields.FullName")} error={errors.FullName}>
         <input
@@ -170,12 +173,17 @@ export default function ContactForm() {
         id="BusinessName"
         label={t("fields.BusinessName")}
         optional={t("optional")}
+        error={errors.BusinessName}
       >
         <input
           id="BusinessName"
           autoComplete="organization"
+          aria-invalid={!!errors.BusinessName}
+          aria-describedby={describedBy("BusinessName")}
           className={inputClass}
-          {...register("BusinessName", { maxLength: 100 })}
+          {...register("BusinessName", {
+            maxLength: { value: 100, message: v("BusinessName.maxLength") },
+          })}
         />
       </Field>
       <Field
@@ -194,7 +202,10 @@ export default function ContactForm() {
           {...register("PhoneNumber", {
             setValueAs: (value: string) => value.replace(/[\s\-()]/g, ""),
             required: v("PhoneNumber.required"),
-            pattern: { value: /^\+?[0-9]+$/, message: v("PhoneNumber.pattern") },
+            pattern: {
+              value: /^\+?[0-9]+$/,
+              message: v("PhoneNumber.pattern"),
+            },
             minLength: { value: 10, message: v("PhoneNumber.minLength") },
             maxLength: { value: 15, message: v("PhoneNumber.maxLength") },
           })}
@@ -208,11 +219,15 @@ export default function ContactForm() {
       >
         <textarea
           id="Message"
-          rows={5}
+          rows={4}
+          placeholder={t("messageHint")}
           maxLength={500}
           aria-invalid={!!errors.Message}
           aria-describedby={describedBy("Message")}
-          className={cn(inputClass, "resize-none")}
+          className={cn(
+            inputClass,
+            "resize-y placeholder:text-lg placeholder:font-light",
+          )}
           {...register("Message", {
             required: v("Message.required"),
             minLength: { value: 10, message: v("Message.minLength") },
@@ -225,7 +240,10 @@ export default function ContactForm() {
         {status === "error" && (
           <p role="alert" className="font-serif text-lg text-[#e8907a]">
             {t("error")}{" "}
-            <a href={`mailto:${contact.email}`} className="underline underline-offset-4">
+            <a
+              href={`mailto:${contact.email}`}
+              className="underline underline-offset-4"
+            >
               {contact.email}
             </a>
           </p>
@@ -233,7 +251,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className={cn(linkClass, "w-fit disabled:opacity-60")}
+          className={cn(linkClass, "w-fit font-bold disabled:opacity-60")}
         >
           {isSubmitting ? t("sending") : t("submit")}
         </button>

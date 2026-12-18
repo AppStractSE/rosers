@@ -12,7 +12,7 @@ export function Emblem({ className }: { className?: string }) {
     <Reveal className={cn("w-fit", className)}>
       <div
         aria-hidden
-        className="group relative size-16 transition-[filter,opacity,scale] duration-[1600ms] ease-luxe in-data-[reveal=hidden]:scale-90 in-data-[reveal=hidden]:opacity-0 in-data-[reveal=hidden]:blur-md md:size-20"
+        className="group relative size-14 md:size-20"
       >
         <Image
           src="/rosers_logo.svg"
@@ -22,7 +22,7 @@ export function Emblem({ className }: { className?: string }) {
           className="size-full"
         />
         {/* Paused until scrolled to, so the glint is seen. */}
-        <span className="emblem-glint emblem-glint--reveal absolute inset-0 in-data-[reveal=hidden]:[animation-play-state:paused]" />
+        <span className="emblem-glint emblem-glint--reveal absolute inset-0 in-data-[reveal=waiting]:[animation-play-state:paused]" />
         <span className="emblem-glint emblem-glint--hover absolute inset-0" />
       </div>
     </Reveal>

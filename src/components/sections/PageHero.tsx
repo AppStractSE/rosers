@@ -3,7 +3,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 interface Props {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   image: string;
   imageAlt?: string;
@@ -27,10 +27,10 @@ export default function PageHero({
 }: Props) {
   return (
     <section className={cn(className)}>
-      <div className="container-luxe pt-32 pb-12 text-center md:pt-40 md:pb-16">
+      <div className="container-luxe pt-28 pb-9 text-center md:pt-40 md:pb-16">
         {before}
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mx-auto mt-5 max-w-3xl font-serif text-5xl leading-[1.04] font-extralight text-gold md:text-7xl">
+        {eyebrow && <p className="eyebrow mb-5">{eyebrow}</p>}
+        <h1 className="mx-auto max-w-3xl font-serif text-5xl leading-[1.04] font-extralight text-gold md:text-7xl">
           {title}
         </h1>
       </div>
@@ -49,7 +49,7 @@ export default function PageHero({
           </div>
         </div>
       ) : (
-        <div className="relative h-[70svh] min-h-[420px] w-full md:h-[85svh]">
+        <div className="relative h-[min(100vw,58svh)] w-full md:h-[80svh]">
           <Image
             src={image}
             alt={imageAlt}

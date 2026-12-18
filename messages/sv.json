@@ -54,7 +54,6 @@
       ]
     },
     "featured": {
-      "eyebrow": "I urval",
       "title": "Evenemang i urval",
       "cta": "Se alla evenemang"
     },
@@ -70,11 +69,10 @@
     }
   },
   "Royalty": {
-    "eyebrow": "Kunglig hovleverantör",
-    "title": "En utmärkelse av högsta rang",
+    "title": "Kunglig hovleverantör",
     "paragraphs": [
-      "Att bli utsedd till Kunglig Hovleverantör är en ära som vittnar om kvalitet, tradition och förtroende. Med årtionden av erfarenhet inom gastronomi och eventcatering är vi stolta över att få leverera matupplevelser av högsta klass till kungliga sammanhang.",
-      "Genom noggrant utvalda råvaror och ett kompromisslöst hantverk skapar vi minnesvärda måltider – en kombination av tradition och innovation, värdig de mest prestigefyllda tillställningarna."
+      "Rosers har under många år levererat mat och service till det svenska hovet.",
+      "Bland uppdragen finns prins Carl Philips och prinsessan Sofias bröllop 2015."
     ],
     "imageAlt": "Riksvapnet – Kunglig hovleverantör"
   },
@@ -326,6 +324,9 @@
         "required": "Skriv ett meddelande",
         "minLength": "Meddelandet måste vara minst 10 tecken",
         "maxLength": "Meddelandet får vara högst 500 tecken"
+      },
+      "BusinessName": {
+        "maxLength": "Ange högst 100 tecken."
       }
     },
     "submit": "Skicka meddelande",
@@ -334,7 +335,8 @@
       "title": "Tack för ditt meddelande",
       "description": "Vi har tagit emot det, {name}, och återkommer inom kort."
     },
-    "error": "Något gick fel när meddelandet skulle skickas. Försök igen, eller mejla oss direkt."
+    "error": "Något gick fel när meddelandet skulle skickas. Försök igen, eller mejla oss direkt.",
+    "messageHint": "Gärna datum, plats och antal gäster."
   },
   "Footer": {
     "tagline": "Event & Gastronomi sedan 1966.",

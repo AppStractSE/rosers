@@ -13,8 +13,8 @@ interface Props {
 /** Title on the left, sticky on large screens; body copy on the right. */
 export default function IntroSplit({ eyebrow, title, text, children, id }: Props) {
   return (
-    <section id={id} className="container-luxe py-32 md:py-52">
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+    <section id={id} className="container-luxe py-16 md:py-32">
+      <div className="grid gap-7 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
           <Eyebrow>{eyebrow}</Eyebrow>
           <Heading className="mt-6">{title}</Heading>

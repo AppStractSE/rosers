@@ -20,8 +20,8 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-brass/15 bg-ink-950">
-      <div className="container-luxe pt-20 pb-10 md:pt-28">
-        <div className="grid gap-14 lg:grid-cols-12">
+      <div className="container-luxe pt-14 pb-10 md:pt-28">
+        <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Image
               src="/rosers_logo.svg"
@@ -33,7 +33,7 @@ export default function Footer() {
             <p className="font-serif text-6xl font-extralight tracking-[0.055em] text-gold uppercase md:text-7xl">
               Rosers
             </p>
-            <p className="mt-5 max-w-sm font-serif text-xl leading-relaxed text-ivory/60">
+            <p className="mt-5 max-w-sm font-serif text-xl leading-relaxed text-ivory">
               {t("tagline")}
             </p>
           </div>

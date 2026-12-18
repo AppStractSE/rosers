@@ -17,11 +17,7 @@ interface Props {
   id?: string;
 }
 
-/**
- * Fades and lifts its children into view the first time they are scrolled to.
- * Content is server-rendered visible; only elements that start below the fold
- * are hidden after mount, so nothing depends on JavaScript to be readable.
- */
+/** Animate only elements that enter the viewport after hydration. */
 export default function Reveal({
   children,
   as: Tag = "div",
@@ -35,7 +31,12 @@ export default function Reveal({
     const el = ref.current;
     if (!el || el.getBoundingClientRect().top < window.innerHeight) return;
 
-    el.dataset.reveal = "hidden";
+    if (
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    el.dataset.reveal = "waiting";
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -43,10 +44,13 @@ export default function Reveal({
           observer.disconnect();
         }
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.05 },
+      { rootMargin: "0px 0px 2% 0px" },
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      el.dataset.reveal = "";
+    };
   }, []);
 
   return (

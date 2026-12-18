@@ -51,7 +51,6 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
   return (
     <>
       <PageHero
-        eyebrow={t("hero.eyebrow")}
         title={t("hero.title")}
         image={t("hero.image")}
       />

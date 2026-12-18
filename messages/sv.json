@@ -50,7 +50,7 @@
           "eyebrow": "Senior köksbrigad",
           "title": "Rosers Konsultering",
           "text": "En senior köksbrigad som hjälper hotell och restauranger med meny, kök och logistik.",
-          "image": "/photos/menu-planning.webp"
+          "image": "/rosers-consulting.webp"
         }
       ]
     },
@@ -106,7 +106,7 @@
       {
         "title": "Hantverk",
         "text": "Menyer som tas fram för varje tillfälle, från smörgåsar till iskonst.",
-        "image": "/photos/canapes.webp"
+        "image": "/food005.webp"
       },
       {
         "title": "Utomlands",
@@ -181,7 +181,7 @@
     "hero": {
       "eyebrow": "Rosers Konsultering",
       "title": "Konsultering",
-      "image": "/photos/chef-portrait.webp"
+      "image": "/hero-rosers-consulting.webp"
     },
     "intro": {
       "eyebrow": "En senior köksbrigad",
@@ -193,19 +193,19 @@
         "title": "Kök och meny",
         "subtitle": "Genomgång",
         "text": "Vi går igenom kök, meny och arbetssätt tillsammans med er och föreslår förbättringar.",
-        "image": "/photos/menu-planning.webp"
+        "image": "/event003.webp"
       },
       {
         "title": "Personal",
         "subtitle": "Utbildning",
         "text": "Utbildning och handledning av kökspersonal, från rutiner till nya rätter.",
-        "image": "/photos/chef-plating.webp"
+        "image": "/staff001.webp"
       },
       {
         "title": "Logistik",
         "subtitle": "Inköp och lager",
         "text": "Lager, inköp och leveranskedjor. Det som avgör om ett kök klarar en fullsatt fredagskväll.",
-        "image": "/event003.webp"
+        "image": "/event005.webp"
       }
     ]
   },
@@ -217,7 +217,7 @@
     "hero": {
       "eyebrow": "Om oss",
       "title": "Om oss",
-      "image": "/photos/team.webp"
+      "image": "/hero-image-who-we-are.webp"
     },
     "intro": {
       "eyebrow": "Vilka vi är",
@@ -229,13 +229,13 @@
         "title": "Teamet",
         "subtitle": "Fast team och specialister",
         "text": "Vi sätter ihop teamet efter uppdraget, med fasta medarbetare och externa specialister som vi har arbetat med länge.",
-        "image": "/photos/chefs-three.webp"
+        "image": "/event009.webp"
       },
       {
         "title": "Arton minuter",
         "subtitle": "Lika noga i stort som smått",
         "text": "Det är lika viktigt för oss att tio smörgåsar blir fantastiska som att servera 600 portioner torskrygg, ångande och perfekt upplagda, på 18 minuter.",
-        "image": "/photos/dish-fish.webp"
+        "image": "/food004.webp"
       }
     ],
     "history": {
@@ -352,25 +352,25 @@
       "quote": "600 personer skulle serveras en trerättersmiddag med spets vad gäller allt. Vips så var förrätten framme. Vips så var den uppäten och avdukad.",
       "name": "Stefan Sauk",
       "role": "Skådespelare",
-      "image": "/photos/canapes.webp"
+      "image": "/food006.webp"
     },
     {
       "quote": "Med kräsna chefer och förväntansfulla gäster, då det gällde mat och dryck, kändes det mycket tryggt att ha Bengt Roser och hans team att tillgå.",
       "name": "Gunilla Solheim",
       "role": "Projektledare, Ericsson AB, Volvo Ocean Race",
-      "image": "/photos/dish-fish.webp"
+      "image": "/royal-serving.webp"
     },
     {
       "quote": "Rosers gör sin del bakom scenen i köket och framför scenen i restaurangen, och jag utför min magi på scenen.",
       "name": "Joe Labero",
       "role": "Illusionist",
-      "image": "/photos/chef-plating.webp"
+      "image": "/hero-image-what-we-do.webp"
     },
     {
       "quote": "Genom åren har jag fått den största tillit till bröderna Stig och Bengt från den lilla staden Skara, där de står med båda fötterna på jorden.",
       "name": "Lasse Kronér",
       "role": "Programledare & entreprenör",
-      "image": "/photos/chefs-three.webp"
+      "image": "/hero-image-concept.webp"
     }
   ]
 }

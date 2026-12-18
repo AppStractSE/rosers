@@ -17,10 +17,10 @@ const menuItems = [
   {
     href: "/consulting",
     key: "consulting",
-    image: "/photos/chef-portrait.webp",
+    image: "/hero-rosers-consulting.webp",
   },
-  { href: "/about", key: "about", image: "/photos/team.webp" },
-  { href: "/contact", key: "contact", image: "/photos/table-setting.webp" },
+  { href: "/about", key: "about", image: "/bengt.webp" },
+  { href: "/contact", key: "contact", image: "/hero-image-contact.webp" },
 ] as const satisfies ReadonlyArray<{
   href: Pathname;
   key: string;

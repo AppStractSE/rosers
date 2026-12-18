@@ -60,11 +60,11 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       <section id="intro" className="grid scroll-mt-[-6rem] lg:grid-cols-2">
         <div className="relative aspect-4/5 lg:aspect-auto lg:min-h-[100svh]">
           <Image
-            src="/photos/bengt-portrait.webp"
+            src="/bengt.webp"
             alt="Bengt Roser"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-[center_30%]"
+            className="object-cover object-[46%_top]"
           />
         </div>
         <Reveal className="flex flex-col justify-center px-6 py-24 sm:px-12 lg:px-20 xl:px-28">

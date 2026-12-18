@@ -34,7 +34,7 @@ export default function ContactPage({ params }: PageProps<"/[locale]/contact">) 
       <PageHero
         eyebrow={t("eyebrow")}
         title={t("title")}
-        image="/photos/table-setting.webp"
+        image="/hero-image-contact.webp"
       />
 
       <section className="container-luxe py-32 md:py-52">

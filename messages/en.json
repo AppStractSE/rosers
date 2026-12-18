@@ -50,7 +50,7 @@
           "eyebrow": "Senior kitchen brigade",
           "title": "Rosers Consulting",
           "text": "A senior kitchen brigade that helps hotels and restaurants with menus, kitchens and logistics.",
-          "image": "/photos/menu-planning.webp"
+          "image": "/rosers-consulting.webp"
         }
       ]
     },
@@ -106,7 +106,7 @@
       {
         "title": "Craft",
         "text": "Menus made for each occasion, from sandwiches to ice sculpture.",
-        "image": "/photos/canapes.webp"
+        "image": "/food005.webp"
       },
       {
         "title": "Abroad",
@@ -181,7 +181,7 @@
     "hero": {
       "eyebrow": "Rosers Consulting",
       "title": "Consulting",
-      "image": "/photos/chef-portrait.webp"
+      "image": "/hero-rosers-consulting.webp"
     },
     "intro": {
       "eyebrow": "A senior kitchen brigade",
@@ -193,19 +193,19 @@
         "title": "Kitchen and menu",
         "subtitle": "Review",
         "text": "We review your kitchen, menu and way of working with you and suggest improvements.",
-        "image": "/photos/menu-planning.webp"
+        "image": "/event003.webp"
       },
       {
         "title": "Staff",
         "subtitle": "Training",
         "text": "Training and mentoring for kitchen staff, from routines to new dishes.",
-        "image": "/photos/chef-plating.webp"
+        "image": "/staff001.webp"
       },
       {
         "title": "Logistics",
         "subtitle": "Purchasing and stock",
         "text": "Stock, purchasing and supply chains. What decides whether a kitchen copes with a full Friday night.",
-        "image": "/event003.webp"
+        "image": "/event005.webp"
       }
     ]
   },
@@ -217,7 +217,7 @@
     "hero": {
       "eyebrow": "About us",
       "title": "About",
-      "image": "/photos/team.webp"
+      "image": "/hero-image-who-we-are.webp"
     },
     "intro": {
       "eyebrow": "Who we are",
@@ -229,13 +229,13 @@
         "title": "The team",
         "subtitle": "Permanent team and specialists",
         "text": "We put the team together for each assignment, with permanent staff and outside specialists we have worked with for a long time.",
-        "image": "/photos/chefs-three.webp"
+        "image": "/event009.webp"
       },
       {
         "title": "Eighteen minutes",
         "subtitle": "As careful with small as with large",
         "text": "It matters just as much to us that ten sandwiches turn out amazing as it does to serve 600 portions of cod loin, steaming and perfectly plated, in 18 minutes.",
-        "image": "/photos/dish-fish.webp"
+        "image": "/food004.webp"
       }
     ],
     "history": {
@@ -352,25 +352,25 @@
       "quote": "600 people were to be served a three-course dinner, top-notch in every respect. Suddenly the starters were served. Suddenly they were eaten and cleared.",
       "name": "Stefan Sauk",
       "role": "Actor",
-      "image": "/photos/canapes.webp"
+      "image": "/food006.webp"
     },
     {
       "quote": "With demanding managers and expectant guests when it came to food and drink, it felt incredibly reassuring to have Bengt Roser and his team on hand.",
       "name": "Gunilla Solheim",
       "role": "Project Manager, Ericsson AB, Volvo Ocean Race",
-      "image": "/photos/dish-fish.webp"
+      "image": "/royal-serving.webp"
     },
     {
       "quote": "Rosers does its part behind the scenes in the kitchen and in front of the stage in the restaurant, while I perform my magic on stage.",
       "name": "Joe Labero",
       "role": "Illusionist",
-      "image": "/photos/chef-plating.webp"
+      "image": "/hero-image-what-we-do.webp"
     },
     {
       "quote": "Over the years I have come to place the greatest trust in the brothers Stig and Bengt from the small town of Skara, who keep both feet firmly on the ground.",
       "name": "Lasse Kronér",
       "role": "TV host & entrepreneur",
-      "image": "/photos/chefs-three.webp"
+      "image": "/hero-image-concept.webp"
     }
   ]
 }

@@ -221,14 +221,14 @@
   }
 
   .hero-copy {
-    align-self: center;
-    padding: 8rem 0 3rem 2vw;
+    align-self: end;
+    padding: 8rem 0 clamp(3rem, 8svh, 6rem);
   }
 
   .hero h1 {
-    font-size: clamp(3.75rem, 7.1vw, 9.5rem);
-    line-height: 0.99;
-    max-width: 7em;
+    font-size: clamp(2.5rem, 3.65vw, 4rem);
+    line-height: 1.06;
+    max-width: 13em;
   }
 
   /* Fade the edges of the photograph into the page, keeping the subject clear. */
@@ -236,13 +236,8 @@
     position: absolute;
     inset: 0;
     mask-image:
-      radial-gradient(
-        ellipse 52% 39% at 22% 51%,
-        #0004 27%,
-        #0006 46%,
-        black 100%
-      ),
-      linear-gradient(to bottom, #0004, black 25% 80%, #0006);
+      linear-gradient(to bottom, #0005, black 23% 45%, #0007 76%, #0003),
+      radial-gradient(ellipse 52% 32% at 15% 74%, #0006, black);
     mask-composite: intersect;
   }
 
@@ -259,23 +254,24 @@
     .hero-photo {
       position: relative;
       inset: auto;
-      height: min(69vw, 48svh);
-      margin: 3.5rem -5vw -2rem;
+      height: min(72vw, 49svh);
+      margin: 3.5rem -5vw -1rem;
       mask-image: linear-gradient(
         to bottom,
         transparent,
-        black 23% 60%,
+        black 20% 62%,
         transparent 95%
       );
     }
 
     .hero-copy {
       align-self: center;
-      padding: 1rem 0 5svh;
+      padding: 2rem 0 5svh;
     }
 
     .hero h1 {
-      font-size: min(13.2vw, 5rem);
+      font-size: clamp(2rem, 9vw, 3rem);
+      max-width: 8em;
     }
   }
 }

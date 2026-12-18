@@ -18,7 +18,6 @@ import { use } from "react";
 
 interface Service {
   key: "events" | "consulting";
-  eyebrow: string;
   title: string;
   text: string;
   image: string;
@@ -70,8 +69,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
         <Reveal className="flex flex-col justify-center px-6 py-24 sm:px-12 lg:px-20 xl:px-28">
           <Emblem className="mb-8" />
-          <Eyebrow>{t("intro.eyebrow")}</Eyebrow>
-          <Heading className="mt-6">{t("intro.title")}</Heading>
+          <Heading>{t("intro.title")}</Heading>
           <Prose text={t("intro.text")} className="mt-10" />
           <ArrowLink href="/about" className="mt-12 self-start">
             {t("intro.cta")}
@@ -94,8 +92,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
               className="-z-10 [mask-image:linear-gradient(to_top,#0001,#0003_11rem,black_23rem)] object-cover"
             />
             <div>
-              <p className="eyebrow">{service.eyebrow}</p>
-              <h2 className="text-gold group-hover:text-brass mt-4 font-serif text-[clamp(2.15rem,4vw,4.5rem)] leading-none font-extralight transition-colors">
+              <h2 className="text-gold group-hover:text-brass font-serif text-[clamp(2.15rem,4vw,4.5rem)] leading-none font-extralight transition-colors">
                 {service.title}
               </h2>
               <p className="text-ivory mx-auto mt-4 max-w-md font-serif text-lg leading-snug text-balance lg:text-xl">
@@ -133,7 +130,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
               </div>
               <div className="px-6 pt-8 text-center sm:px-12">
                 <p className="eyebrow">{event.subtitle}</p>
-                <h3 className="text-gold group-hover:text-brass mt-3 font-serif text-3xl font-light transition-colors md:text-4xl">
+                <h3 className="text-gold group-hover:text-brass mt-2 font-serif text-2xl font-light transition-colors md:text-3xl">
                   {event.title}
                 </h3>
               </div>
@@ -158,8 +155,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
         <Reveal className="container-luxe flex flex-col items-center pt-16 text-center md:pt-24">
           <Emblem className="mb-8" />
-          <Eyebrow>{t("history.eyebrow")}</Eyebrow>
-          <Heading className="mt-6">{t("history.title")}</Heading>
+          <Heading>{t("history.title")}</Heading>
           <SwellRule className="mt-10" />
           <p className="text-ivory mt-8 max-w-xl font-serif text-xl leading-relaxed">
             {t("history.text")}

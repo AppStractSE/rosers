@@ -89,11 +89,11 @@ export default function Header() {
               aria-label={t("menu")}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="text-gold hover:text-brass -ml-2 flex items-center gap-3 justify-self-start p-2 font-sans text-[0.6875rem] font-bold tracking-[0.2em] uppercase transition-colors duration-300"
+              className="group text-gold hover:text-brass -ml-2 flex items-center gap-3 justify-self-start p-2 font-sans text-[0.6875rem] font-bold tracking-[0.2em] uppercase transition-colors duration-300"
             >
-              <span aria-hidden className="flex w-8 flex-col gap-1.5">
+              <span aria-hidden className="flex w-6 flex-col gap-1.5">
                 <span className="h-px w-full bg-current" />
-                <span className="h-px w-full bg-current" />
+                <span className="h-px w-2/3 bg-current transition-all duration-500 group-hover:w-full" />
               </span>
               <span className="xs:inline hidden">{t("menu")}</span>
             </button>

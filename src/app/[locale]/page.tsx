@@ -127,7 +127,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
                   className="object-cover"
                 />
               </div>
-              <div className="px-6 pt-8 text-center sm:px-12">
+              <div className="px-6 pt-8 text-left sm:px-12">
                 <p className="eyebrow">{event.subtitle}</p>
                 <h3 className="text-gold group-hover:text-brass mt-2 font-serif text-2xl font-light transition-colors md:text-3xl">
                   {event.title}

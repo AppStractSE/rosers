@@ -12,7 +12,7 @@ export default function HomeHero() {
           alt=""
           fill
           preload
-          sizes="100vw"
+          sizes="(max-aspect-ratio: 1/1) 126vw, max(100vw, 175svh)"
           className="animate-fade-in object-cover"
         />
       </div>

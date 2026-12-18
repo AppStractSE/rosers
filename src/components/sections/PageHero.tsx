@@ -6,6 +6,7 @@ interface Props {
   eyebrow: string;
   title: string;
   image: string;
+  archive?: boolean;
   imageAlt?: string;
   imagePosition?: string;
   before?: ReactNode;
@@ -17,6 +18,7 @@ export default function PageHero({
   eyebrow,
   title,
   image,
+  archive = false,
   imageAlt = "",
   imagePosition = "center",
   before,
@@ -31,13 +33,13 @@ export default function PageHero({
           {title}
         </h1>
       </div>
-      <div className="relative h-[70svh] min-h-[420px] w-full md:h-[85svh]">
+      <div className={archive ? "archive-photo" : "relative mx-auto h-[min(74vw,68svh,690px)] max-w-[1705px]"}>
         <Image
           src={image}
           alt={imageAlt}
           fill
           preload
-          sizes="100vw"
+          unoptimized={image.endsWith(".webp")} sizes={archive ? "(min-width: 900px) 900px, 100vw" : "100vw"}
           style={{ objectPosition: imagePosition }}
           className="object-cover"
         />

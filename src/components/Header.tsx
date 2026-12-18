@@ -19,8 +19,8 @@ const menuItems = [
     key: "consulting",
     image: "/hero-rosers-consulting.webp",
   },
-  { href: "/about", key: "about", image: "/bengt.webp" },
-  { href: "/contact", key: "contact", image: "/hero-image-contact.webp" },
+  { href: "/about", key: "about", image: "/hero-image-our-history.webp" },
+  { href: "/contact", key: "contact", image: "/hero-image-concept.webp" },
 ] as const satisfies ReadonlyArray<{
   href: Pathname;
   key: string;
@@ -207,7 +207,7 @@ export default function Header() {
                   src={image}
                   alt=""
                   fill
-                  sizes="50vw"
+                  unoptimized
                   className={cn(
                     "ease-luxe object-cover transition-opacity duration-500",
                     href === "/" && "object-[72%_center]",

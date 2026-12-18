@@ -99,9 +99,9 @@ export default function HistoryDial({
       onMouseLeave={() => setHovered(false)}
       className="relative"
     >
-      {/* Photo for the active year, full width, crossfading */}
+      {/* Photo for the active year */}
       {items.some((it) => it.image) && (
-        <div className="relative left-1/2 mb-20 h-[60svh] w-screen -translate-x-1/2 md:mb-28 md:h-[85svh]">
+        <div className="archive-photo mb-20 md:mb-28">
           {items.map((it, i) =>
             it.image ? (
               <Image
@@ -109,7 +109,7 @@ export default function HistoryDial({
                 src={it.image}
                 alt={i === index ? it.title : ""}
                 fill
-                sizes="100vw"
+                unoptimized
                 className={cn(
                   "object-cover transition-opacity duration-1000 ease-luxe",
                   i === index ? "opacity-100" : "opacity-0",

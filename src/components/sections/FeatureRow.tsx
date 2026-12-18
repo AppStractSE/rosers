@@ -37,12 +37,12 @@ export default function FeatureRow({
           reverse && "md:order-2 md:col-start-7",
         )}
       >
-        <div className="group relative aspect-4/5 overflow-hidden bg-ink-800">
+        <div className="group relative aspect-square max-h-[684px] overflow-hidden bg-ink-800">
           <Image
             src={image}
             alt={title}
             fill
-            sizes="(min-width: 768px) 50vw, 100vw"
+            unoptimized
             className="object-cover"
           />
         </div>

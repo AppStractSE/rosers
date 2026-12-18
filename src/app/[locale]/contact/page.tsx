@@ -20,7 +20,7 @@ export async function generateMetadata({
     href: "/contact",
     title: t("meta.title"),
     description: t("meta.description"),
-    image: "/hero-image-contact.webp",
+    image: "/hero-image-concept.webp",
   });
 }
 
@@ -34,7 +34,7 @@ export default function ContactPage({ params }: PageProps<"/[locale]/contact">) 
       <PageHero
         eyebrow={t("eyebrow")}
         title={t("title")}
-        image="/hero-image-contact.webp"
+        image="/hero-image-concept.webp"
       />
 
       <section className="container-luxe py-32 md:py-52">

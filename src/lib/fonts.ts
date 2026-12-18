@@ -1,18 +1,24 @@
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import localFont from "next/font/local";
 
-// Free stand-ins for the graphic profile's Garamond and Futura. To use the
-// licensed fonts, swap these for next/font/local with the same variables.
-export const garamond = Cormorant_Garamond({
-  subsets: ["latin"],
+// Garamond Premier Pro ships in optical sizes; each one is mapped to a weight
+// so Tailwind's font-weight utilities pick the right cut.
+export const garamond = localFont({
   variable: "--font-garamond",
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
   display: "swap",
+  src: [
+    { path: "../fonts/GaramondPremrPro-LtDisp.otf", weight: "200" },
+    { path: "../fonts/GaramondPremrPro-Disp.otf", weight: "300" },
+    { path: "../fonts/GaramondPremrPro.otf", weight: "400" },
+    { path: "../fonts/GaramondPremrPro-Subh.otf", weight: "500" },
+  ],
 });
 
-export const futura = Jost({
-  subsets: ["latin"],
+export const futura = localFont({
   variable: "--font-futura",
-  weight: ["300", "400", "500", "700"],
   display: "swap",
+  src: [
+    { path: "../fonts/FuturaStd-Light.otf", weight: "300" },
+    { path: "../fonts/FuturaStd-Book.otf", weight: "400" },
+    { path: "../fonts/FuturaStd-Heavy.otf", weight: "700" },
+  ],
 });

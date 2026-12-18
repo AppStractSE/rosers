@@ -40,6 +40,13 @@ export async function generateMetadata({
   });
 }
 
+/** Event photos large enough (3000px and more) to run the full width. */
+const FULL_RES = new Set([
+  "/saab-gripen.webp",
+  "/Vinter_OS_Sydkorea.jpeg",
+  "/kockums-hms-visby.webp",
+]);
+
 export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
   const { locale } = use(params);
   setRequestLocale(locale);
@@ -86,7 +93,9 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
         ))}
       </section>
 
-      {/* Showcase: each event as one full-width photo */}
+      {/* Showcase: each event as one photo, to the edges only when the
+          photo is sharp enough for it; the 900px press photos stay at a
+          width where they are still crisp. */}
       <section className="pt-32 md:pt-52">
         <Reveal className="container-luxe mb-16 text-center md:mb-24">
           <Eyebrow>{t("showcase.eyebrow")}</Eyebrow>
@@ -100,15 +109,29 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
               href={{ pathname: "/events/[slug]", params: { slug: item.slug } }}
               className="group block"
             >
-              <div className="relative h-[70svh] w-full md:h-[90svh]">
-                <Image
-                  src={item.image}
-                  alt=""
-                  fill
-                  sizes="100vw"
-                  className="object-cover"
-                />
-              </div>
+              {FULL_RES.has(item.image) ? (
+                <div className="relative h-[70svh] w-full md:h-[90svh]">
+                  <Image
+                    src={item.image}
+                    alt=""
+                    fill
+                    sizes="100vw"
+                    className="object-cover"
+                  />
+                </div>
+              ) : (
+                <div className="container-luxe">
+                  <div className="relative mx-auto aspect-4/3 max-w-3xl">
+                    <Image
+                      src={item.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 48rem, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+              )}
               <div className="container-luxe pt-8 text-center">
                 <p className="eyebrow">{item.subtitle}</p>
                 <h3 className="mt-3 font-serif text-3xl font-light text-gold transition-colors group-hover:text-brass md:text-4xl">

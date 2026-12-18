@@ -1,13 +1,15 @@
 import Reveal from "@/components/Reveal";
+import { cn } from "@/lib/cn";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
 /** The royal warrant as a single, centred piece. */
-export default function Royalty() {
+/** `flush`: no own padding or background; surrounding dividers set the rhythm. */
+export default function Royalty({ flush = false }: { flush?: boolean }) {
   const t = useTranslations("Royalty");
 
   return (
-    <section className="bg-ink-950 py-32 md:py-52">
+    <section className={cn(!flush && "bg-ink-950 py-32 md:py-52")}>
       <Reveal className="container-luxe flex flex-col items-center text-center">
         <Image
           src="/riksvapnet.webp"

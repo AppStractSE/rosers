@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/cn";
 import { Eyebrow } from "@/components/ui/Typography";
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
@@ -13,7 +14,8 @@ interface Review {
   role: string;
 }
 
-export default function Testimonials() {
+/** `flush`: no own vertical padding; surrounding dividers set the rhythm. */
+export default function Testimonials({ flush = false }: { flush?: boolean }) {
   const t = useTranslations();
   const reviews = t.raw("Reviews") as Review[];
   const [emblaRef, embla] = useEmblaCarousel({ loop: true, align: "center" }, [
@@ -39,7 +41,7 @@ export default function Testimonials() {
     <section
       aria-roledescription="carousel"
       aria-label={t("Home.testimonials.title")}
-      className="py-32 md:py-52"
+      className={cn(!flush && "py-32 md:py-52")}
     >
       <div className="container-luxe">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">

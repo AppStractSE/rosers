@@ -1,13 +1,20 @@
 import Reveal from "@/components/Reveal";
+import { cn } from "@/lib/cn";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { useTranslations } from "next-intl";
 
-export default function CtaBand() {
+/** `flush`: no rule above and no top padding; a divider sits above it instead. */
+export default function CtaBand({ flush = false }: { flush?: boolean }) {
   const t = useTranslations("Cta");
 
   return (
-    <section className="border-t border-brass/15">
-      <Reveal className="container-luxe flex flex-col items-center py-32 text-center md:py-52">
+    <section className={cn(!flush && "border-t border-brass/15")}>
+      <Reveal
+        className={cn(
+          "container-luxe flex flex-col items-center text-center",
+          flush ? "pb-32 md:pb-40" : "py-32 md:py-52",
+        )}
+      >
         <p className="eyebrow">{t("eyebrow")}</p>
         <h2 className="mt-6 max-w-4xl font-serif text-4xl leading-[1.05] font-extralight text-gold md:text-6xl">
           {t("title")}

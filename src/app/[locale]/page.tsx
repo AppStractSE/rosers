@@ -55,6 +55,8 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
     <>
       <HomeHero />
 
+      <Ornament />
+
       {/* Who we are: photo to the edge, text beside it */}
       <section className="grid lg:grid-cols-2">
         <div className="relative aspect-4/5 lg:aspect-auto lg:min-h-[100svh]">
@@ -75,11 +77,11 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           </ArrowLink>
         </Reveal>
       </section>
-      <Ornament className="container-luxe pt-24 md:pt-36" />
+      <Ornament />
 
 
       {/* Services: two full-height photos side by side */}
-      <section className="pt-32 md:pt-52">
+      <section>
         <Reveal className="container-luxe mb-16 text-center md:mb-24">
           <Eyebrow>{t("services.eyebrow")}</Eyebrow>
           <Heading className="mx-auto mt-6 max-w-3xl">{t("services.title")}</Heading>
@@ -114,12 +116,14 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <Ornament className="container-luxe py-24 md:py-36" />
+      <Ornament />
 
-      <Royalty />
+      <Royalty flush />
+
+      <Ornament />
 
       {/* Featured events: edge-to-edge grid */}
-      <section className="pt-32 md:pt-52">
+      <section>
         <Reveal className="container-luxe mb-16 text-center md:mb-24">
           <Eyebrow>{t("featured.eyebrow")}</Eyebrow>
           <Heading className="mx-auto mt-6 max-w-3xl">{t("featured.title")}</Heading>
@@ -154,8 +158,10 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
+      <Ornament />
+
       {/* History: one full-width photo, text below */}
-      <section className="pt-32 md:pt-52">
+      <section>
         <div className="relative h-[70svh] w-full md:h-[90svh]">
           <Image
             src="/skara-stadshotell.webp"
@@ -177,11 +183,13 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </Reveal>
       </section>
 
-      <Ornament className="container-luxe pt-24 md:pt-36" />
+      <Ornament />
 
-      <Testimonials />
+      <Testimonials flush />
 
-      <CtaBand />
+      <Ornament />
+
+      <CtaBand flush />
     </>
   );
 }

@@ -19,13 +19,13 @@ export default function LocaleSwitcher({ className }: { className?: string }) {
     <div
       role="group"
       aria-label={t("language")}
-      className={cn("flex items-center gap-1 font-sans text-xs", className)}
+      className={cn("flex items-center gap-1 font-sans text-[0.6875rem] font-medium", className)}
     >
       {routing.locales.map((lang, i) => (
         <span key={lang} className="flex items-center gap-1">
           {i > 0 && (
             <span aria-hidden className="text-ivory/30">
-              /
+              |
             </span>
           )}
           <button

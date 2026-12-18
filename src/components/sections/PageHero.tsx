@@ -1,46 +1,46 @@
+import { cn } from "@/lib/cn";
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 interface Props {
   eyebrow: string;
   title: string;
   image: string;
+  imageAlt?: string;
   imagePosition?: string;
+  before?: ReactNode;
+  className?: string;
 }
 
+/** Small title above a clean, full-width photo. No text on the image. */
 export default function PageHero({
   eyebrow,
   title,
   image,
+  imageAlt = "",
   imagePosition = "center",
+  before,
+  className,
 }: Props) {
   return (
-    <section className="relative flex h-[72svh] min-h-[520px] items-end overflow-hidden">
-      <Image
-        src={image}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        style={{ objectPosition: imagePosition }}
-        className="object-cover"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-linear-to-t from-ink-900 via-ink-900/30 to-ink-950/30"
-      />
-      <div className="container-luxe relative pb-16 md:pb-24">
-        <p
-          className="eyebrow animate-fade-up flex items-center gap-4"
-          style={{ animationDelay: "150ms" }}
-        >
-          {eyebrow}
-        </p>
-        <h1
-          className="animate-fade-up mt-6 max-w-4xl font-serif text-5xl leading-[1.02] font-extralight tracking-[-0.015em] text-gold sm:text-6xl md:text-7xl xl:text-8xl"
-          style={{ animationDelay: "300ms" }}
-        >
+    <section className={cn(className)}>
+      <div className="container-luxe pt-32 pb-12 text-center md:pt-40 md:pb-16">
+        {before}
+        <p className="eyebrow">{eyebrow}</p>
+        <h1 className="mx-auto mt-5 max-w-3xl font-serif text-3xl leading-tight font-light text-gold md:text-5xl">
           {title}
         </h1>
+      </div>
+      <div className="relative h-[70svh] min-h-[420px] w-full md:h-[85svh]">
+        <Image
+          src={image}
+          alt={imageAlt}
+          fill
+          priority
+          sizes="100vw"
+          style={{ objectPosition: imagePosition }}
+          className="object-cover"
+        />
       </div>
     </section>
   );

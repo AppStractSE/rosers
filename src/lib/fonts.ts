@@ -13,6 +13,6 @@ export const garamond = Cormorant_Garamond({
 export const futura = Jost({
   subsets: ["latin"],
   variable: "--font-futura",
-  weight: ["300", "400", "700"],
+  weight: ["300", "400", "500", "700"],
   display: "swap",
 });

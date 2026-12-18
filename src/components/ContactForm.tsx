@@ -114,7 +114,7 @@ export default function ContactForm() {
         <h3 className="mt-8 font-serif text-4xl font-extralight text-gold">
           {t("messageSent.title")}
         </h3>
-        <p className="mt-4 font-serif text-xl text-ivory/75">
+        <p className="mt-4 font-serif text-xl text-ivory">
           {t("messageSent.description", { name })}
         </p>
         <button

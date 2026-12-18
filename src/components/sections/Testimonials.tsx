@@ -58,7 +58,7 @@ export default function Testimonials() {
                 type="button"
                 onClick={() => embla?.scrollPrev()}
                 aria-label={t("Common.prev")}
-                className="grid size-12 place-items-center text-ivory/70 transition-colors hover:text-gold"
+                className="grid size-12 place-items-center text-ivory/90 transition-colors hover:text-gold"
               >
                 <ArrowLeft className="size-4" strokeWidth={1.25} />
               </button>
@@ -66,7 +66,7 @@ export default function Testimonials() {
                 type="button"
                 onClick={() => embla?.scrollNext()}
                 aria-label={t("Common.next")}
-                className="grid size-12 place-items-center text-ivory/70 transition-colors hover:text-gold"
+                className="grid size-12 place-items-center text-ivory/90 transition-colors hover:text-gold"
               >
                 <ArrowRight className="size-4" strokeWidth={1.25} />
               </button>
@@ -91,7 +91,7 @@ export default function Testimonials() {
               >
                 “
               </span>
-              <blockquote className="-mt-6 font-serif text-2xl leading-snug font-light text-ivory md:text-3xl xl:text-4xl">
+              <blockquote className="-mt-6 font-serif text-2xl leading-snug font-light text-gold md:text-3xl xl:text-4xl">
                 {review.quote}
               </blockquote>
               <figcaption className="mt-10 flex items-center gap-4">

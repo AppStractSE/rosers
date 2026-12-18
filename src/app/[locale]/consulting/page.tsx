@@ -68,7 +68,7 @@ export default function ConsultingPage({
         </div>
       </section>
 
-      <CtaBand image="/food002.webp" />
+      <CtaBand />
     </>
   );
 }

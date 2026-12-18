@@ -15,8 +15,8 @@
   --color-ink-600: #34302b;
 
   /* Brand golds */
-  --color-gold: #f5cea4;
-  --color-ivory: #ece0d0;
+  --color-gold: #c2a07a;
+  --color-ivory: #c6c7c8;
   --color-brass: #af8f6e;
   --color-brass-deep: #8b7257;
 
@@ -106,7 +106,7 @@
   }
 
   .eyebrow {
-    @apply font-sans text-[0.6875rem] font-normal tracking-[0.32em] text-brass uppercase;
+    @apply font-sans text-[0.6875rem] font-normal tracking-[0.32em] text-gold uppercase;
   }
 
   .hairline {

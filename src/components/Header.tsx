@@ -19,10 +19,10 @@ const navItems = [
 function Wordmark({ tagline }: { tagline: string }) {
   return (
     <Link href="/" className="group flex flex-col items-center leading-none">
-      <span className="font-serif text-[1.65rem] font-light tracking-[0.28em] text-gold uppercase md:text-[2rem]">
+      <span className="font-serif text-[1.5rem] leading-none font-light tracking-[0.3em] text-gold uppercase md:text-[1.75rem]">
         Rosers
       </span>
-      <span className="mt-1.5 font-sans text-[0.5rem] tracking-[0.42em] text-brass uppercase md:text-[0.5625rem]">
+      <span className="mt-1 font-sans text-[0.4375rem] leading-none tracking-[0.5em] text-brass uppercase md:text-[0.5rem]">
         {tagline}
       </span>
     </Link>
@@ -75,68 +75,44 @@ export default function Header() {
         {!scrolled && (
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b from-ink-950/70 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-linear-to-b from-ink-950/60 to-transparent"
           />
         )}
         <div
           className={cn(
             "container-luxe grid grid-cols-[1fr_auto_1fr] items-center transition-[height] duration-700 ease-luxe",
-            scrolled ? "h-18" : "h-22 md:h-26",
+            scrolled ? "h-14 md:h-16" : "h-18 md:h-20",
           )}
         >
-          <nav
-            aria-label={t("menu")}
-            className="hidden items-center gap-9 lg:flex"
+          {/* Left: menu */}
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="group -ml-2 flex items-center gap-3 justify-self-start p-2 font-sans text-[0.6875rem] font-medium tracking-[0.26em] text-ivory uppercase transition-colors duration-300 hover:text-gold"
           >
-            {navItems.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "relative py-2 font-sans text-[0.6875rem] tracking-[0.26em] uppercase transition-colors duration-300",
-                    active ? "text-gold" : "text-ivory/80 hover:text-gold",
-                  )}
-                >
-                  {t(item.key)}
-                  <span
-                    className={cn(
-                      "absolute inset-x-0 -bottom-0.5 h-px bg-gold transition-transform duration-500 ease-luxe",
-                      active ? "scale-x-100" : "scale-x-0",
-                    )}
-                  />
-                </Link>
-              );
-            })}
-          </nav>
+            <span aria-hidden className="flex w-6 flex-col gap-1.5">
+              <span className="h-px w-full bg-current" />
+              <span className="h-px w-2/3 bg-current transition-all duration-500 group-hover:w-full" />
+            </span>
+            <span className="hidden xs:inline">{t("menu")}</span>
+          </button>
 
+          {/* Centre: wordmark */}
           <div className="col-start-2">
             <Wordmark tagline={t("tagline")} />
           </div>
 
+          {/* Right: contact, then SV | EN */}
           <div className="col-start-3 flex items-center justify-end gap-6">
-            <LocaleSwitcher className="hidden lg:flex" />
             <Link
               href="/contact"
-              className="hidden py-2 font-sans text-[0.6875rem] tracking-[0.26em] text-gold uppercase transition-colors duration-300 hover:text-ivory lg:inline-block"
+              className="hidden py-2 font-sans text-[0.6875rem] font-medium tracking-[0.26em] text-gold uppercase transition-colors duration-300 hover:text-ivory sm:inline-block"
             >
               {t("contact")}
             </Link>
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              className="group -mr-2 flex items-center gap-3 p-2 font-sans text-[0.6875rem] tracking-[0.26em] text-ivory uppercase lg:hidden"
-            >
-              <span className="hidden xs:inline">{t("menu")}</span>
-              <span aria-hidden className="flex w-6 flex-col gap-1.5">
-                <span className="h-px w-full bg-current" />
-                <span className="h-px w-2/3 bg-current transition-all duration-500 group-hover:w-full" />
-              </span>
-            </button>
+            <LocaleSwitcher className="-mr-1" />
           </div>
         </div>
       </header>
@@ -149,21 +125,21 @@ export default function Header() {
         aria-label={t("menu")}
         inert={!open}
         className={cn(
-          "fixed inset-0 z-55 flex flex-col bg-ink-950 transition-[opacity,visibility] duration-700 ease-luxe lg:hidden",
+          "fixed inset-0 z-55 flex flex-col bg-ink-950 transition-[opacity,visibility] duration-700 ease-luxe",
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
-        <div className="container-luxe grid h-22 grid-cols-[1fr_auto_1fr] items-center">
+        <div className="container-luxe grid h-18 md:h-20 grid-cols-[1fr_auto_1fr] items-center">
           <div className="col-start-2">
             <Wordmark tagline={t("tagline")} />
           </div>
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="col-start-3 -mr-2 flex items-center justify-self-end gap-3 p-2 font-sans text-[0.6875rem] tracking-[0.26em] text-ivory uppercase"
+            className="col-start-1 row-start-1 -ml-2 flex items-center justify-self-start hover:text-gold gap-3 p-2 font-sans text-[0.6875rem] font-medium tracking-[0.26em] text-ivory uppercase"
           >
-            <span className="hidden xs:inline">{t("close")}</span>
             <X aria-hidden className="size-5" strokeWidth={1} />
+            <span className="hidden xs:inline">{t("close")}</span>
           </button>
         </div>
 

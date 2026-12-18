@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Event & Gastronomy",
-    "description": "Rosers creates unforgettable dining experiences for every occasion – from intimate dinners for six to events with 40,000 guests. Purveyor to the Royal Court of Sweden with over 50 years of experience."
+    "description": "Purveyor to the Royal Court of Sweden since 1966. Catering and events for six to 40,000 guests, in Sweden and abroad."
   },
   "Nav": {
     "home": "Home",
@@ -29,143 +29,143 @@
     "intro": {
       "eyebrow": "Who we are",
       "title": "We are Rosers",
-      "text": "We are more than a culinary team – we are pioneers of unforgettable dining experiences. With a heritage spanning over 50 years, we are driven by a passion for culinary excellence. Led by our founder Bengt Roser, we create moments that go beyond taste and turn ordinary gatherings into extraordinary experiences.",
-      "cta": "More about us"
+      "text": "The Roser family took over Skara Stadshotell in 1966. That is where Bengt Roser started cooking for others. Today we do catering and events in Sweden and abroad, with a permanent team and chosen specialists for each assignment.",
+      "cta": "About us"
     },
     "services": {
       "eyebrow": "What we do",
-      "title": "Two ways to work with Rosers",
+      "title": "Events and consulting",
       "items": [
         {
           "key": "events",
           "eyebrow": "Events & catering",
           "title": "Rosers Events",
-          "text": "Large-scale and exclusive events with up to 40,000 guests – in Sweden and around the world.",
+          "text": "Catering and events for up to 40,000 guests, in Sweden and abroad.",
           "image": "/rosers-global-events.webp"
         },
         {
           "key": "consulting",
           "eyebrow": "Senior kitchen brigade",
           "title": "Rosers Consulting",
-          "text": "Decades of experience helping hotels and restaurants develop and streamline their operations.",
+          "text": "A senior kitchen brigade that helps hotels and restaurants with menus, kitchens and logistics.",
           "image": "/rosers-consulting.webp"
         }
       ]
     },
     "featured": {
       "eyebrow": "Selected work",
-      "title": "Events we have had the honour of shaping",
+      "title": "Selected events",
       "cta": "All events"
     },
     "history": {
       "eyebrow": "Our history",
-      "title": "Half a century of culinary expertise",
-      "text": "The Roser family took over the City Hotel of Skara in 1966. From there grew a business that today delivers tailor-made dining experiences – from private dinners to the Swedish pavilion at the Shanghai World Expo.",
-      "cta": "Follow the journey"
+      "title": "Since 1966",
+      "text": "From Skara Stadshotell to the Swedish pavilion at the World Expo in Shanghai.",
+      "cta": "Our history"
     },
     "testimonials": {
       "eyebrow": "Voices on Rosers",
-      "title": "What our guests and partners say"
+      "title": "What people say"
     }
   },
   "Royalty": {
     "eyebrow": "Purveyor to the Royal Court of Sweden",
-    "title": "A distinction of the highest order",
-    "text": "Being appointed Purveyor to the Royal Court of Sweden is an honour that testifies to quality, tradition and trust. With decades of experience in gastronomy and event catering, we are proud to deliver dining experiences of the highest class in royal settings.\n\nThrough carefully selected ingredients and uncompromising craftsmanship, we create memorable meals – a combination of tradition and innovation, worthy of the most prestigious occasions.",
+    "title": "Purveyor to the Royal Court",
+    "text": "Rosers has been appointed Purveyor to the Royal Court of Sweden. The warrant is given to suppliers who have served the Swedish court over many years.",
     "imageAlt": "The Swedish coat of arms – Purveyor to the Royal Court"
   },
   "Cta": {
-    "eyebrow": "The next chapter",
-    "title": "Let us create something unique for your next event",
-    "text": "Tell us about your event, your business or your idea – and we will get back to you personally.",
+    "eyebrow": "Contact",
+    "title": "Tell us about your event",
+    "text": "We reply in person, usually the same day.",
     "button": "Get in touch"
   },
   "Events": {
     "meta": {
       "title": "Events",
-      "description": "Rosers organises large-scale and exclusive events with up to 40,000 guests – from royal weddings to the Volvo Ocean Race and the Winter Olympics."
+      "description": "A selection of Rosers assignments: royal weddings, the Volvo Ocean Race, the Winter Olympics, the launch of HMS Visby and the World Expo in Shanghai."
     },
     "hero": {
       "eyebrow": "Rosers Events",
-      "title": "World-class events, from Skara to Shanghai",
+      "title": "Events",
       "image": "/hero-image-global-events.webp"
     },
     "intro": {
-      "eyebrow": "International presence",
-      "title": "Food that brings people together",
-      "text": "Food is an art form that, at its best, creates strong bonds between people around the table. We specialise in large-scale and sophisticated events with up to 40,000 attendees. With international clients and an established network, we have built a reputable operation centred on catering and events.\n\nWhat makes Rosers unique is hard to describe to someone who has not experienced it. So let us show you instead – through real events where we have had the privilege of creating memorable moments."
+      "eyebrow": "From Skara to Shanghai",
+      "title": "Up to 40,000 guests",
+      "text": "We take care of the whole meal: menu, ingredients, kitchen, staff and service. Often in places never built for food, such as hangars, tents and historic buildings without water or power."
     },
     "pillars": [
       {
-        "title": "Exclusive events",
-        "text": "From intimate gatherings to grand spectacles. Every detail is meticulously planned and executed, so that guests leave with a truly memorable moment.",
+        "title": "Large events",
+        "text": "Gala dinners, trade fairs and pavilions, planned in detail.",
         "image": "/rosers-global-events.webp"
       },
       {
-        "title": "Artistic expression",
-        "text": "Food and art go hand in hand. Our chefs combine flavours and techniques into dishes that delight both palate and eye – from ice sculptures to bespoke menus.",
+        "title": "Craft",
+        "text": "Menus made for each occasion, from sandwiches to ice sculpture.",
         "image": "/event002.webp"
       },
       {
-        "title": "Global reach",
-        "text": "Corporate gatherings, charity galas and cultural celebrations – we bring people from all over the world together around exceptional gastronomy.",
+        "title": "Abroad",
+        "text": "Assignments in Asia, Europe and at ports around the world.",
         "image": "/event001.webp"
       }
     ],
     "showcase": {
-      "eyebrow": "Our previous events",
-      "title": "A selection of our work",
-      "text": "A selection of the events we have had the honour of making our mark on."
+      "eyebrow": "Assignments",
+      "title": "Selected events",
+      "text": "Some of the events we have been responsible for."
     },
     "items": [
       {
         "slug": "carl-philip-sofia",
         "title": "Prince Carl Philip & Princess Sofia",
-        "subtitle": "A fairytale wedding",
+        "subtitle": "Royal wedding, 2015",
         "image": "/prince-carl-philip-and-princess-sofia.webp",
-        "description": "Rosers had the honour of being part of the royal wedding of Prince Carl Philip and Princess Sofia. We helped create a memorable day filled with elegance and precision, where every detail was carefully planned and executed. Our team worked closely with the couple to ensure every guest enjoyed an unforgettable experience."
+        "description": "Rosers was part of the wedding of Prince Carl Philip and Princess Sofia.\n\nWe worked closely with the couple during the preparations, so that every detail was right."
       },
       {
         "slug": "volvo-ocean-race",
         "title": "Volvo Ocean Race",
-        "subtitle": "From port to port",
+        "subtitle": "The Swedish and French pavilions",
         "image": "/volvo-ocean-race.webp",
-        "description": "Rosers was entrusted with food and beverages for both the Swedish and French pavilions at every stopover of the Volvo Ocean Race. One of the most demanding aspects was the logistics, with staff and equipment moving from port to port. At each stop, local staff were recruited and we worked with local suppliers for ingredients.\n\nThe pavilions offered both simpler dishes and exclusive menus, with a focus on flexibility and quality. The Swedish pavilion was particularly noted for showcasing Swedish cuisine, with classics such as meatballs and pickled herring."
+        "description": "We ran food and drink in the Swedish and French pavilions at every stopover. Staff and equipment moved from port to port, and at each stop we hired local staff and bought from local suppliers.\n\nThe pavilions served everything from simple dishes to exclusive menus. The Swedish pavilion became known for its classics, such as meatballs and pickled herring."
       },
       {
         "slug": "victoria-daniel",
         "title": "Crown Princess Victoria & Prince Daniel",
-        "subtitle": "Royal gala dinner",
+        "subtitle": "The Government's gala dinner, 2010",
         "image": "/princess-victoria-and-prince-daniel.webp",
-        "description": "The Swedish Government hosted a prestigious gala dinner at the Eric Ericson Hall in Stockholm to celebrate the upcoming wedding of Crown Princess Victoria and Daniel Westling. Rosers was entrusted with the evening, and the historic hall – once a church – was transformed into an elegant setting.\n\nThe table featured Swedish glass art from Orrefors and Kosta Boda, porcelain from Rörstrand and silver cutlery from Mema GAB. The menu, created by head chef Håkan Thörnström, included ashed scallop carpaccio and herb-baked turbot, paired with wines such as Schloss Johannisberger Rheingau and Chablis Grand Cru.\n\nBehind the scenes, careful planning and rehearsal ensured a seamless flow, with staff attending to every guest's special requests."
+        "description": "Ahead of the wedding of Crown Princess Victoria and Daniel Westling, the Swedish Government held a gala dinner in the Eric Ericson Hall, formerly Skeppsholm Church. Rosers was in charge of the evening.\n\nThe tables were laid with glass from Orrefors and Kosta Boda, porcelain from Rörstrand and silver from Mema GAB. Head chef Håkan Thörnström served ashed scallop carpaccio and herb-baked turbot, with Schloss Johannisberger Rheingau and Chablis Grand Cru.\n\nEverything was rehearsed in advance, so the staff could give the evening to the guests."
       },
       {
         "slug": "saab-gripen",
         "title": "SAAB & the Swedish Air Force",
-        "subtitle": "Swedish flavours meet technical innovation",
+        "subtitle": "Gripen Centre, Farnborough and Le Bourget",
         "image": "/saab-gripen.webp",
-        "description": "Rosers has long been a recurring partner to SAAB and the Swedish Air Force, with events that have put Sweden on the international stage.\n\nAt the inauguration of the Gripen Centre at F7 Såtenäs, we arranged an exclusive lunch for the King and Queen and nearly a thousand guests, served in one of the wing's hangars and featuring Swedish delicacies.\n\nAt international air shows such as Farnborough and Le Bourget, we handled catering in the Swedish companies' pavilions – from exclusive dinners to relaxed lunches – becoming an important part of Sweden's presentation to international partners."
+        "description": "At the opening of the Gripen Centre at F7 Såtenäs, we served lunch for the King and Queen and nearly a thousand guests in one of the wing's hangars.\n\nAt the Farnborough and Le Bourget air shows we have run the catering in the Swedish companies' pavilions, from dinners to lunches."
       },
       {
         "slug": "pyeongchang-2018",
         "title": "Winter Olympics in South Korea",
-        "subtitle": "Swedish culture on the world stage",
+        "subtitle": "Sweden Arena, Pyeongchang 2018",
         "image": "/Vinter_OS_Sydkorea.jpeg",
-        "description": "During the 2018 Winter Olympics in Pyeongchang, Rosers contributed to the Swedish presence at Sweden Arena in the Nations Village, alongside Team USA and House of Switzerland. The arena welcomed over 23,000 visitors, including 5,000 specially invited guests.\n\nWe created an authentic Swedish dining experience of around 6,000 portions – meatballs with lingonberries, cinnamon buns, princess cake and Swedish coffee – in a setting that celebrated Swedish heritage, while guests followed medal ceremonies and Olympic broadcasts on giant screens."
+        "description": "At Sweden Arena in the Nations Village, next to Team USA and House of Switzerland, we welcomed more than 23,000 visitors during the Games. 5,000 of them were invited guests.\n\nThe menu was Swedish classics: meatballs with lingonberries, cinnamon buns, princess cake and coffee. Around 6,000 portions."
       },
       {
         "slug": "hms-visby",
         "title": "Kockums, Karlskrona",
-        "subtitle": "The launch of HMS Visby",
+        "subtitle": "The launch of HMS Visby, 2000",
         "image": "/kockums-hms-visby.webp",
-        "description": "On 8 June 2000, HMS Visby, the world's first stealth corvette, was christened by King Carl XVI Gustaf at the Kockums shipyard in Karlskrona. Bengt Roser's team handled the lunches during the NAVY 2000 naval exhibition and the ceremonial launch dinner for 474 guests in the Repslagarbanan – a historic building without water or electricity, where the kitchen was set up in a tent. They also cooked on board HMS Carlskrona for 175 international guests.\n\n\"It was new and different,\" says Bengt of the assignment, which began a long collaboration with Kockums at further launches of corvettes and submarines."
+        "description": "On 8 June 2000, King Carl XVI Gustaf christened HMS Visby, the world's first stealth corvette. We served the launch dinner for 474 guests in Repslagarbanan. The building had no water or power, so the kitchen was set up in a tent.\n\nDuring the NAVY 2000 naval exhibition we also cooked on board HMS Carlskrona for 175 international guests.\n\n“It was new and different,” says Bengt. It began a long collaboration with Kockums."
       },
       {
         "slug": "expo-2010-shanghai",
         "title": "Shanghai World Expo",
         "subtitle": "Expo 2010",
         "image": "/shanghai-world-expo.webp",
-        "description": "Rosers ran the restaurant in the Swedish pavilion at Expo 2010, serving 29,500 guests. The menus highlighted classic Swedish flavours such as reindeer stew and cured salmon, blended with modern international touches for a global audience. The assignment demanded precision and flexibility to meet the needs of a diverse international crowd."
+        "description": "At Expo 2010 we ran the restaurant in the Swedish pavilion and served 29,500 guests.\n\nThe menu was built on Swedish flavours such as sautéed reindeer and cured salmon."
       }
     ],
     "back": "All events",
@@ -174,35 +174,35 @@
   "Consulting": {
     "meta": {
       "title": "Consulting",
-      "description": "Rosers' senior kitchen brigade helps hotels, restaurants and chains streamline and develop their operations – from menu to logistics."
+      "description": "A senior kitchen brigade that helps hotels, restaurants and chains with menus, kitchens and logistics."
     },
     "hero": {
       "eyebrow": "Rosers Consulting",
-      "title": "From good to better",
+      "title": "Consulting",
       "image": "/hero-rosers-consulting.webp"
     },
     "intro": {
       "eyebrow": "A senior kitchen brigade",
-      "title": "Experience shared with the next generation",
-      "text": "The kitchen brigade is a classic structure in the restaurant world. We have taken the concept further with a senior kitchen and logistics brigade that shares its collective experience as consultants – working with hotels, restaurants and chains that want to streamline and develop their operations.\n\nOur team's experience spans decades, from boutique restaurants to large-scale kitchens. We don't just cook – we shape experiences, innovate and push boundaries."
+      "title": "Experience from kitchens of every size",
+      "text": "We have brought together a senior brigade of chefs and logisticians with decades in the trade, from small restaurants to large kitchens. Today we work as consultants for hotels, restaurants and chains that want to develop their business."
     },
     "items": [
       {
-        "title": "Expertise in action",
-        "subtitle": "Innovation in your kitchen",
-        "text": "Our consultants work closely with you to identify areas for improvement and implement solutions tailored to your operation.",
+        "title": "Kitchen and menu",
+        "subtitle": "Review",
+        "text": "We review your kitchen, menu and way of working with you and suggest improvements.",
         "image": "/staff002.webp"
       },
       {
-        "title": "Tailored solutions",
-        "subtitle": "Personal support",
-        "text": "Looking to streamline operations or develop your menu? We provide personal guidance all the way – from staff training to menu development.",
+        "title": "Staff",
+        "subtitle": "Training",
+        "text": "Training and mentoring for kitchen staff, from routines to new dishes.",
         "image": "/staff001.webp"
       },
       {
-        "title": "Logistical support",
-        "subtitle": "Efficiency through experience",
-        "text": "Our expertise reaches beyond the kitchen: inventory management, supply chain optimisation and efficient systems that lift the entire operation.",
+        "title": "Logistics",
+        "subtitle": "Purchasing and stock",
+        "text": "Stock, purchasing and supply chains. What decides whether a kitchen copes with a full Friday night.",
         "image": "/event003.webp"
       }
     ]
@@ -210,65 +210,65 @@
   "About": {
     "meta": {
       "title": "About",
-      "description": "Rosers has its roots in a restaurant family with over 50 years of experience. Meet the team, see what we do and follow our journey from the City Hotel of Skara to the world stage."
+      "description": "Rosers has run hotels, restaurants, catering and events since 1966. From Skara Stadshotell to the World Expo in Shanghai."
     },
     "hero": {
       "eyebrow": "About us",
-      "title": "A passion for flavour and perfection",
+      "title": "About",
       "image": "/hero-image-about.webp"
     },
     "intro": {
       "eyebrow": "Who we are",
-      "title": "A restaurant family with over 50 years in the business",
-      "text": "Rosers has its roots in a restaurant family that has run hotels, restaurants, catering and events with passion and the highest quality for over 50 years. We carry that foundation into a new era, where we have refined our expertise into an even clearer concept.\n\nFrom royal weddings to the Shanghai World Expo – we have the experience and dedication to make every meal special."
+      "title": "A restaurant family from Skara",
+      "text": "The Roser family has run hotels, restaurants, catering and events for more than fifty years. Today the business is gathered in Rosers Event & Gastronomy.\n\nEach assignment is staffed by a permanent team and chosen specialists, from a dinner for six to an event with tens of thousands of guests."
     },
     "team": [
       {
-        "title": "The team behind the success",
-        "subtitle": "Precision, creativity and passion",
-        "text": "We are a flexible team where every project is staffed with carefully selected experts – permanent staff and external specialists alike – to meet our high standards. Every event gets a tailored approach, where a passion for cooking meets creativity and precision.",
+        "title": "The team",
+        "subtitle": "Permanent team and specialists",
+        "text": "We put the team together for each assignment, with permanent staff and outside specialists we have worked with for a long time.",
         "image": "/event009.webp"
       },
       {
-        "title": "A well-oiled machine",
-        "subtitle": "Quality in every serving",
+        "title": "Eighteen minutes",
+        "subtitle": "As careful with small as with large",
         "text": "It matters just as much to us that ten sandwiches turn out amazing as it does to serve 600 portions of cod loin, steaming and perfectly plated, in 18 minutes.",
         "image": "/food004.webp"
       }
     ],
     "history": {
       "eyebrow": "Our history",
-      "title": "The journey that shaped us",
-      "text": "Since the 1970s, Bengt Roser has built a catering business that has set the standard for quality and customer experience.",
+      "title": "History",
+      "text": "From Skara Stadshotell to the World Expo in Shanghai.",
       "items": [
         {
           "year": "1966",
           "title": "The City Hotel of Skara",
-          "text": "The Roser family takes over the City Hotel of Skara and runs it successfully until 2020. The hotel becomes a focal point for local and international events.",
+          "text": "The Roser family takes over Skara Stadshotell and runs it until 2020.",
           "image": "/skara-stadshotell.webp"
         },
         {
           "year": "1970s",
-          "title": "From idea to reality",
-          "text": "Bengt Roser starts his first catering company and quickly builds a strong reputation among businesses and private clients alike.",
+          "title": "The first catering company",
+          "text": "Bengt Roser starts his first catering company.",
           "image": "/bengt001.webp"
         },
         {
           "year": "2000",
-          "title": "A name to be reckoned with",
-          "text": "Rosers grows with assignments such as the launch of HMS Visby and becomes a go-to name for high-class catering, in Sweden and abroad.",
+          "title": "HMS Visby",
+          "text": "The launch dinner at the Kockums shipyard begins a long collaboration with the naval industry.",
           "image": "/bengt002.webp"
         },
         {
           "year": "2010",
-          "title": "The world stage",
-          "text": "Rosers runs the restaurant in the Swedish pavilion at the Shanghai World Expo, serving 29,500 guests.",
+          "title": "Expo 2010",
+          "text": "Rosers runs the restaurant in the Swedish pavilion in Shanghai and serves 29,500 guests.",
           "image": "/shanghai-world-expo.webp"
         },
         {
           "year": "Today",
           "title": "Purveyor to the Royal Court",
-          "text": "With over 50 years of experience, we create tailor-made dining experiences – from private dinners to events with 40,000 guests.",
+          "text": "Catering and events for six to 40,000 guests.",
           "image": "/event003.webp"
         }
       ],
@@ -283,11 +283,11 @@
   "Contact": {
     "meta": {
       "title": "Contact",
-      "description": "Contact Rosers about your next event, catering or consulting assignment. We will get back to you personally."
+      "description": "Contact Rosers about events, catering or consulting."
     },
     "eyebrow": "Contact",
-    "title": "Get in touch with us",
-    "text": "Tell us about your event, your business or your idea. Fill in the form, or reach out directly – we will get back to you as soon as we can.",
+    "title": "Contact",
+    "text": "Tell us about your event. We reply in person, usually the same day.",
     "email": "Email",
     "phone": "Phone",
     "follow": "Follow us"
@@ -333,7 +333,7 @@
     "error": "Something went wrong while sending your message. Please try again, or email us directly."
   },
   "Footer": {
-    "tagline": "Unforgettable dining experiences for every occasion – since 1966.",
+    "tagline": "Event & Gastronomy since 1966.",
     "explore": "Explore",
     "contact": "Contact",
     "follow": "Follow us",
@@ -342,7 +342,7 @@
   },
   "NotFound": {
     "title": "Page not found",
-    "text": "The page you are looking for no longer exists, or has moved.",
+    "text": "The page has moved or no longer exists.",
     "cta": "Back to home"
   },
   "Reviews": [

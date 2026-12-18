@@ -61,77 +61,68 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
         text={t("intro.text")}
       />
 
-      {/* Pillars */}
-      <section className="container-luxe pb-32 md:pb-52">
-        <div className="grid gap-12 md:grid-cols-3 md:gap-6 lg:gap-10">
-          {pillars.map((pillar, i) => (
-            <Reveal key={pillar.title} delay={i * 120} className="group">
-              <div className="relative aspect-4/5 overflow-hidden bg-ink-800">
-                <Image
-                  src={pillar.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 33vw, 100vw"
-                  className="object-cover transition-transform duration-[1.8s] ease-luxe group-hover:scale-105"
-                />
-              </div>
-              <p className="mt-6 font-serif text-xl font-extralight text-brass">
-                0{i + 1}
-              </p>
-              <h3 className="mt-2 font-serif text-3xl font-extralight text-gold">
+      {/* Pillars: three photos edge to edge */}
+      <section className="grid md:grid-cols-3">
+        {pillars.map((pillar) => (
+          <div key={pillar.title}>
+            <div className="relative aspect-4/5 md:aspect-auto md:h-[80svh]">
+              <Image
+                src={pillar.image}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="px-6 pt-10 pb-16 text-center sm:px-10">
+              <h3 className="font-serif text-3xl font-extralight text-gold">
                 {pillar.title}
               </h3>
-              <p className="mt-4 font-serif text-lg leading-relaxed text-ivory/70">
+              <p className="mx-auto mt-4 max-w-sm font-serif text-lg leading-relaxed text-ivory">
                 {pillar.text}
               </p>
-            </Reveal>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* Showcase: each event as one full-width photo */}
+      <section className="pt-32 md:pt-52">
+        <Reveal className="container-luxe mb-16 text-center md:mb-24">
+          <Eyebrow>{t("showcase.eyebrow")}</Eyebrow>
+          <Heading className="mx-auto mt-6 max-w-3xl">{t("showcase.title")}</Heading>
+        </Reveal>
+
+        <div className="space-y-24 md:space-y-36">
+          {items.map((item) => (
+            <Link
+              key={item.slug}
+              href={{ pathname: "/events/[slug]", params: { slug: item.slug } }}
+              className="group block"
+            >
+              <div className="relative h-[70svh] w-full md:h-[90svh]">
+                <Image
+                  src={item.image}
+                  alt=""
+                  fill
+                  sizes="100vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="container-luxe pt-8 text-center">
+                <p className="eyebrow">{item.subtitle}</p>
+                <h3 className="mt-3 font-serif text-3xl font-light text-gold transition-colors group-hover:text-ivory md:text-4xl">
+                  {item.title}
+                </h3>
+              </div>
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* Showcase */}
-      <section className="border-t border-brass/15 bg-ink-850 py-32 md:py-52">
-        <div className="container-luxe">
-          <Reveal className="grid gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <Eyebrow>{t("showcase.eyebrow")}</Eyebrow>
-              <Heading className="mt-6">{t("showcase.title")}</Heading>
-            </div>
-            <p className="font-serif text-xl leading-relaxed text-ivory/70 lg:col-span-5 lg:col-start-8 lg:self-end">
-              {t("showcase.text")}
-            </p>
-          </Reveal>
+      <div className="h-32 md:h-52" />
 
-          <div className="mt-24 space-y-32 md:mt-36 md:space-y-48">
-            {items.map((item) => (
-              <Reveal key={item.slug}>
-                <Link
-                  href={{ pathname: "/events/[slug]", params: { slug: item.slug } }}
-                  className="group block"
-                >
-                  <div className="relative aspect-4/5 overflow-hidden bg-ink-800 sm:aspect-16/9">
-                    <Image
-                      src={item.image}
-                      alt=""
-                      fill
-                      sizes="(min-width: 90rem) 84rem, 100vw"
-                      className="object-cover transition-opacity duration-700 group-hover:opacity-90"
-                    />
-                  </div>
-                  <div className="mt-8 text-center">
-                    <p className="eyebrow">{item.subtitle}</p>
-                    <h3 className="mt-3 font-serif text-3xl font-light text-gold transition-colors group-hover:text-ivory md:text-4xl">
-                      {item.title}
-                    </h3>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <CtaBand image="/event006.webp" />
+      <CtaBand />
     </>
   );
 }

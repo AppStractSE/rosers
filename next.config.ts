@@ -23,6 +23,8 @@ const legacyRedirects: Array<[string, string]> = [
 ];
 
 const nextConfig: NextConfig = {
+  // Serve every photo at full quality; other values are coerced to 100.
+  images: { qualities: [100] },
   async redirects() {
     return [
       ...legacyRedirects.map(([source, destination]) => ({

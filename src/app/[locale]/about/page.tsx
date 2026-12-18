@@ -80,7 +80,7 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
           <Reveal className="max-w-3xl">
             <Eyebrow>{t("history.eyebrow")}</Eyebrow>
             <Heading className="mt-6">{t("history.title")}</Heading>
-            <p className="mt-8 font-serif text-xl leading-relaxed text-ivory/70">
+            <p className="mt-8 font-serif text-xl leading-relaxed text-ivory/90">
               {t("history.text")}
             </p>
           </Reveal>
@@ -101,7 +101,7 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
 
       <Royalty />
 
-      <CtaBand image="/food006.webp" />
+      <CtaBand />
     </>
   );
 }

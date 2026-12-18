@@ -73,7 +73,7 @@ export default function ContactPage({ params }: PageProps<"/[locale]/contact">) 
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-serif text-2xl text-ivory/80 transition-colors hover:text-gold"
+                      className="font-serif text-2xl text-ivory transition-colors hover:text-gold"
                     >
                       {s.name}
                     </a>

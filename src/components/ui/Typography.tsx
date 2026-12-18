@@ -55,7 +55,7 @@ export function Prose({
   return (
     <div
       className={cn(
-        "max-w-xl space-y-6 font-serif text-lg leading-relaxed text-ivory/75 md:text-xl",
+        "max-w-xl space-y-6 font-serif text-lg leading-relaxed text-ivory md:text-xl",
         className,
       )}
     >

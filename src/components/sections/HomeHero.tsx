@@ -6,7 +6,7 @@ export default function HomeHero() {
   const t = useTranslations("Home.hero");
 
   return (
-    <section className="relative flex min-h-[640px] h-svh items-end overflow-hidden">
+    <section className="relative flex h-svh min-h-[620px] items-end overflow-hidden">
       <Image
         src="/hero-image-homepage.webp"
         alt=""
@@ -15,27 +15,26 @@ export default function HomeHero() {
         sizes="100vw"
         className="object-cover object-[60%_center]"
       />
+      {/* Only a soft fade at the foot, so the title reads; the photo stays clean. */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-linear-to-t from-ink-900/90 via-ink-900/20 to-ink-950/30"
+        className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-ink-950/80 to-transparent"
       />
 
-      <div className="container-luxe relative pb-20 md:pb-28">
-        <p className="eyebrow animate-fade-up" style={{ animationDelay: "200ms" }}>
-          {t("eyebrow")}
-        </p>
+      <div className="container-luxe relative pb-14 md:pb-20">
         <h1
-          className="animate-fade-up mt-6 font-serif text-6xl leading-none font-extralight tracking-[0.12em] text-gold uppercase sm:text-7xl md:text-8xl xl:text-[8.5rem]"
-          style={{ animationDelay: "350ms" }}
+          className="animate-fade-up font-serif text-5xl leading-none font-light tracking-[0.2em] text-gold uppercase sm:text-6xl md:text-7xl"
+          style={{ animationDelay: "200ms" }}
         >
           Rosers
         </h1>
-        <ButtonLink
-          href="/contact"
-          className="animate-fade-up mt-12"
+        <div
+          className="animate-fade-up mt-8 flex flex-col gap-6 border-t border-gold/25 pt-6 sm:flex-row sm:items-center sm:justify-between"
+          style={{ animationDelay: "400ms" }}
         >
-          {t("primaryCta")}
-        </ButtonLink>
+          <p className="eyebrow">{t("eyebrow")}</p>
+          <ButtonLink href="/contact">{t("primaryCta")}</ButtonLink>
+        </div>
       </div>
     </section>
   );

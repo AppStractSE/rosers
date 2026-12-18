@@ -12,7 +12,7 @@ export default function NotFound() {
       <h1 className="mt-6 font-serif text-4xl font-extralight text-gold md:text-6xl">
         {t("title")}
       </h1>
-      <p className="mt-6 max-w-lg font-serif text-xl text-ivory/70">
+      <p className="mt-6 max-w-lg font-serif text-xl text-ivory/90">
         {t("text")}
       </p>
       <ButtonLink href="/" className="mt-12">

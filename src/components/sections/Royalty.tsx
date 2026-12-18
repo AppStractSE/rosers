@@ -1,32 +1,29 @@
 import Reveal from "@/components/Reveal";
-import { Eyebrow, Heading, Prose } from "@/components/ui/Typography";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
+/** The royal warrant as a single, centred piece. */
 export default function Royalty() {
   const t = useTranslations("Royalty");
 
   return (
-    <section className="relative overflow-hidden bg-ink-850 py-32 md:py-52">
-      <div className="container-luxe relative grid items-center gap-16 lg:grid-cols-12">
-        <Reveal className="mx-auto w-full max-w-xs sm:max-w-sm lg:col-span-5 lg:max-w-md">
-          <div className="relative">
-            <Image
-              src="/riksvapnet.webp"
-              alt={t("imageAlt")}
-              width={960}
-              height={960}
-              sizes="(min-width: 1024px) 28rem, 20rem"
-              className="relative h-auto w-full"
-            />
-          </div>
-        </Reveal>
-        <Reveal delay={150} className="lg:col-span-6 lg:col-start-7">
-          <Eyebrow>{t("eyebrow")}</Eyebrow>
-          <Heading className="mt-6">{t("title")}</Heading>
-          <Prose text={t("text")} className="mt-10" />
-        </Reveal>
-      </div>
+    <section className="bg-ink-950 py-32 md:py-52">
+      <Reveal className="container-luxe flex flex-col items-center text-center">
+        <Image
+          src="/riksvapnet.webp"
+          alt={t("imageAlt")}
+          width={960}
+          height={960}
+          sizes="(min-width: 768px) 30rem, 18rem"
+          className="h-auto w-72 md:w-[30rem]"
+        />
+        <h2 className="mt-16 font-serif text-5xl leading-[1.05] font-extralight text-gold md:text-7xl">
+          {t("title")}
+        </h2>
+        <p className="mt-8 max-w-2xl font-serif text-xl leading-relaxed text-ivory/90 md:text-2xl">
+          {t("text")}
+        </p>
+      </Reveal>
     </section>
   );
 }

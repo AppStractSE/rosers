@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/cn";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import {
   useEffect,
@@ -21,6 +22,7 @@ export interface HistoryItem {
   year: string;
   title: string;
   text: string;
+  image?: string;
 }
 
 interface Labels {
@@ -97,6 +99,27 @@ export default function HistoryDial({
       onMouseLeave={() => setHovered(false)}
       className="relative"
     >
+      {/* Photo for the active year, full width, crossfading */}
+      {items.some((it) => it.image) && (
+        <div className="relative left-1/2 mb-20 h-[60svh] w-screen -translate-x-1/2 md:mb-28 md:h-[85svh]">
+          {items.map((it, i) =>
+            it.image ? (
+              <Image
+                key={it.year + i}
+                src={it.image}
+                alt={i === index ? it.title : ""}
+                fill
+                sizes="100vw"
+                className={cn(
+                  "object-cover transition-opacity duration-1000 ease-luxe",
+                  i === index ? "opacity-100" : "opacity-0",
+                )}
+              />
+            ) : null,
+          )}
+        </div>
+      )}
+
       {/* Dial */}
       <div
         className="relative mx-auto max-w-6xl cursor-grab touch-pan-y select-none active:cursor-grabbing"
@@ -199,10 +222,10 @@ export default function HistoryDial({
           <p className="mt-3 font-serif text-[5rem] leading-none font-extralight text-gold sm:text-[6.5rem] lg:text-[8rem]">
             {item.year}
           </p>
-          <h3 className="mt-5 font-serif text-2xl font-light text-ivory md:text-3xl">
+          <h3 className="mt-5 font-serif text-2xl font-light text-gold md:text-3xl">
             {item.title}
           </h3>
-          <p className="mx-auto mt-4 max-w-xl font-serif text-xl leading-relaxed text-ivory/75">
+          <p className="mx-auto mt-4 max-w-xl font-serif text-xl leading-relaxed text-ivory">
             {item.text}
           </p>
         </div>
@@ -270,7 +293,7 @@ function ControlButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="grid size-11 place-items-center text-ivory/70 transition-colors hover:text-gold"
+      className="grid size-11 place-items-center text-ivory/90 transition-colors hover:text-gold"
     >
       {children}
     </button>

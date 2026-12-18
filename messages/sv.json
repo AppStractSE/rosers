@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Event & Gastronomi",
-    "description": "Rosers skapar oförglömliga matupplevelser för alla tillfällen – från intima middagar för sex personer till evenemang med 40 000 gäster. Kunglig hovleverantör med över 50 års erfarenhet."
+    "description": "Kunglig hovleverantör sedan 1966. Catering och evenemang för sex till 40 000 gäster, i Sverige och utomlands."
   },
   "Nav": {
     "home": "Hem",
@@ -29,143 +29,143 @@
     "intro": {
       "eyebrow": "Vilka vi är",
       "title": "Vi är Rosers",
-      "text": "Vi är mer än ett kulinariskt team – vi är pionjärer inom oförglömliga matupplevelser. Med ett arv som sträcker sig över 50 år drivs vi av passion för kulinarisk excellens. Under ledning av grundaren Bengt Roser skapar vi stunder som går bortom smaken och förvandlar vanliga sammankomster till extraordinära upplevelser.",
-      "cta": "Läs mer om oss"
+      "text": "Familjen Roser tog över Skara Stadshotell 1966. Där började Bengt Roser laga mat för andra. I dag gör vi catering och evenemang i Sverige och utomlands, med ett fast team och utvalda specialister för varje uppdrag.",
+      "cta": "Om oss"
     },
     "services": {
       "eyebrow": "Det vi gör",
-      "title": "Två sätt att arbeta med Rosers",
+      "title": "Evenemang och konsultering",
       "items": [
         {
           "key": "events",
           "eyebrow": "Event & catering",
           "title": "Rosers Evenemang",
-          "text": "Storskaliga och exklusiva evenemang med upp till 40 000 gäster – i Sverige och världen över.",
+          "text": "Catering och evenemang för upp till 40 000 gäster, i Sverige och utomlands.",
           "image": "/rosers-global-events.webp"
         },
         {
           "key": "consulting",
           "eyebrow": "Senior köksbrigad",
           "title": "Rosers Konsultering",
-          "text": "Decennier av erfarenhet som hjälper hotell och restauranger att utveckla och effektivisera sin verksamhet.",
+          "text": "En senior köksbrigad som hjälper hotell och restauranger med meny, kök och logistik.",
           "image": "/rosers-consulting.webp"
         }
       ]
     },
     "featured": {
       "eyebrow": "I urval",
-      "title": "Evenemang vi har haft äran att forma",
+      "title": "Evenemang i urval",
       "cta": "Alla evenemang"
     },
     "history": {
       "eyebrow": "Vår historia",
-      "title": "Ett halvt sekel av kulinarisk expertis",
-      "text": "Familjen Roser tog över Skara Stadshotell 1966. Därifrån växte en verksamhet som i dag levererar skräddarsydda matupplevelser – från privata middagar till den svenska paviljongen på världsutställningen i Shanghai.",
-      "cta": "Följ resan"
+      "title": "Sedan 1966",
+      "text": "Från Skara Stadshotell till den svenska paviljongen på världsutställningen i Shanghai.",
+      "cta": "Vår historia"
     },
     "testimonials": {
       "eyebrow": "Röster om Rosers",
-      "title": "Vad våra gäster och partners säger"
+      "title": "Röster om Rosers"
     }
   },
   "Royalty": {
     "eyebrow": "Kunglig hovleverantör",
-    "title": "En utmärkelse av högsta rang",
-    "text": "Att bli utsedd till Kunglig Hovleverantör är en ära som vittnar om kvalitet, tradition och förtroende. Med årtionden av erfarenhet inom gastronomi och eventcatering är vi stolta över att leverera matupplevelser av högsta klass i kungliga sammanhang.\n\nGenom noggrant utvalda råvaror och ett kompromisslöst hantverk skapar vi minnesvärda måltider – en kombination av tradition och innovation, värdig de mest prestigefyllda tillställningarna.",
+    "title": "Kunglig hovleverantör",
+    "text": "Rosers är utsedd till Kunglig Hovleverantör. Utmärkelsen ges till leverantörer som under lång tid har levererat till det svenska hovet.",
     "imageAlt": "Riksvapnet – Kunglig hovleverantör"
   },
   "Cta": {
-    "eyebrow": "Nästa kapitel",
-    "title": "Låt oss skapa något unikt för ditt nästa evenemang",
-    "text": "Berätta om ditt evenemang, din verksamhet eller din idé – så återkommer vi personligen.",
+    "eyebrow": "Kontakt",
+    "title": "Berätta om ert evenemang",
+    "text": "Vi svarar personligen, oftast samma dag.",
     "button": "Kontakta oss"
   },
   "Events": {
     "meta": {
       "title": "Evenemang",
-      "description": "Rosers arrangerar storskaliga och exklusiva evenemang med upp till 40 000 gäster – från kungliga bröllop till Volvo Ocean Race och vinter-OS."
+      "description": "Ett urval av Rosers uppdrag: kungliga bröllop, Volvo Ocean Race, vinter-OS, sjösättningen av HMS Visby och världsutställningen i Shanghai."
     },
     "hero": {
       "eyebrow": "Rosers Evenemang",
-      "title": "Evenemang i världsklass, från Skara till Shanghai",
+      "title": "Evenemang",
       "image": "/hero-image-global-events.webp"
     },
     "intro": {
-      "eyebrow": "Internationell närvaro",
-      "title": "Mat som skapar band mellan människor",
-      "text": "Mat är en konst som i bästa fall skapar starka band mellan människor runt bordet. Vi specialiserar oss på storskaliga och avancerade evenemang med upp till 40 000 deltagare. Med internationella kunder och ett etablerat nätverk har vi byggt en välrenommerad verksamhet där catering och evenemang står i centrum.\n\nVad som gör Rosers unikt är svårt att beskriva för den som inte har upplevt det. Så låt oss i stället visa – genom verkliga evenemang där vi har fått skapa minnesvärda ögonblick."
+      "eyebrow": "Från Skara till Shanghai",
+      "title": "Upp till 40 000 gäster",
+      "text": "Vi tar hand om hela måltiden: meny, råvaror, kök, personal och servering. Ofta på platser som inte är byggda för mat, som hangarer, tält och historiska byggnader utan vatten och el."
     },
     "pillars": [
       {
-        "title": "Exklusiva evenemang",
-        "text": "Från intima sammankomster till storskaliga spektakel. Varje detalj planeras och genomförs noggrant, så att gästerna får ett verkligt minnesvärt ögonblick.",
+        "title": "Stora evenemang",
+        "text": "Galamiddagar, mässor och paviljonger, planerade i detalj.",
         "image": "/rosers-global-events.webp"
       },
       {
-        "title": "Konstnärligt uttryck",
-        "text": "Mat och konst går hand i hand. Våra kockar kombinerar smaker och tekniker till rätter som gläder både gom och öga – från iskonst till skräddarsydda menyer.",
+        "title": "Hantverk",
+        "text": "Menyer som tas fram för varje tillfälle, från smörgåsar till iskonst.",
         "image": "/event002.webp"
       },
       {
-        "title": "Global närvaro",
-        "text": "Företagsmöten, välgörenhetsgalor och kulturella firanden – vi samlar människor från hela världen kring exceptionell gastronomi.",
+        "title": "Utomlands",
+        "text": "Uppdrag i Asien, Europa och på hamnstopp världen över.",
         "image": "/event001.webp"
       }
     ],
     "showcase": {
-      "eyebrow": "Våra tidigare evenemang",
-      "title": "Ett axplock av uppdragen",
-      "text": "Ett urval av de evenemang vi har fått äran att sätta vår prägel på."
+      "eyebrow": "Uppdrag",
+      "title": "Evenemang i urval",
+      "text": "Några av de evenemang vi har haft ansvar för."
     },
     "items": [
       {
         "slug": "carl-philip-sofia",
         "title": "Prins Carl Philip & prinsessan Sofia",
-        "subtitle": "Ett sagolikt bröllop",
+        "subtitle": "Kungligt bröllop, 2015",
         "image": "/prince-carl-philip-and-princess-sofia.webp",
-        "description": "Rosers hade äran att vara en del av det kungliga bröllopet mellan prins Carl Philip och prinsessan Sofia. Vi bidrog till att skapa en minnesvärd dag fylld av elegans och precision, där varje detalj var noga planerad och utförd. Vårt team arbetade tätt tillsammans med brudparet för att säkerställa att varje gäst fick en oförglömlig upplevelse."
+        "description": "Rosers var en del av bröllopet mellan prins Carl Philip och prinsessan Sofia.\n\nVi arbetade nära brudparet under förberedelserna, så att varje detalj blev rätt."
       },
       {
         "slug": "volvo-ocean-race",
         "title": "Volvo Ocean Race",
-        "subtitle": "Från hamn till hamn",
+        "subtitle": "Svenska och franska paviljongen",
         "image": "/volvo-ocean-race.webp",
-        "description": "Rosers anförtroddes mat och dryck i både den svenska och den franska paviljongen vid alla hamnstopp under Volvo Ocean Race. En av de mest krävande delarna var logistiken, där personal och material flyttades från hamn till hamn. Vid varje stopp rekryterades lokal personal, och vi samarbetade med lokala leverantörer för råvaror.\n\nPaviljongerna erbjöd både enklare rätter och exklusiva menyer, med fokus på flexibilitet och kvalitet. Den svenska paviljongen uppmärksammades särskilt för sitt lyft av svensk gastronomi, med klassiker som köttbullar och sill."
+        "description": "Vi ansvarade för mat och dryck i den svenska och den franska paviljongen vid alla hamnstopp. Personal och utrustning flyttades från hamn till hamn, och vid varje stopp anställde vi lokal personal och handlade av lokala leverantörer.\n\nPaviljongerna serverade allt från enkla rätter till exklusiva menyer. Den svenska paviljongen blev känd för sina klassiker, som köttbullar och sill."
       },
       {
         "slug": "victoria-daniel",
         "title": "Kronprinsessan Victoria & prins Daniel",
-        "subtitle": "Kunglig galamiddag",
+        "subtitle": "Regeringens galamiddag, 2010",
         "image": "/princess-victoria-and-prince-daniel.webp",
-        "description": "Regeringen arrangerade en prestigefylld galamiddag i Eric Ericsonhallen i Stockholm för att fira det kommande bröllopet mellan kronprinsessan Victoria och Daniel Westling. Rosers fick förtroendet att ansvara för kvällen, och den historiska hallen – tidigare Skeppsholmskyrkan – förvandlades till en elegant miljö.\n\nDukningen bjöd på svensk glaskonst från Orrefors och Kosta Boda, porslin från Rörstrand och silverbestick från Mema GAB. Menyn, skapad av köksmästare Håkan Thörnström, innehöll bland annat askad pilgrimsmusslecarpaccio och örtbakad piggvar, tillsammans med viner som Schloss Johannisberger Rheingau och Chablis Grand Cru.\n\nBakom kulisserna säkerställde noggrann planering och repetition ett smidigt flöde, där personalen tog hand om varje gästs särskilda önskemål."
+        "description": "Inför bröllopet mellan kronprinsessan Victoria och Daniel Westling höll regeringen en galamiddag i Eric Ericsonhallen, tidigare Skeppsholmskyrkan. Rosers ansvarade för kvällen.\n\nBorden dukades med glas från Orrefors och Kosta Boda, porslin från Rörstrand och silverbestick från Mema GAB. Köksmästare Håkan Thörnström serverade askad pilgrimsmusslecarpaccio och örtbakad piggvar, med Schloss Johannisberger Rheingau och Chablis Grand Cru.\n\nAllt var repeterat i förväg, så att personalen kunde ägna kvällen åt gästerna."
       },
       {
         "slug": "saab-gripen",
         "title": "SAAB & Flygvapnet",
-        "subtitle": "Svenska smaker möter teknisk innovation",
+        "subtitle": "Gripencentrum, Farnborough och Le Bourget",
         "image": "/saab-gripen.webp",
-        "description": "Rosers har länge varit en återkommande samarbetspartner till SAAB och Flygvapnet, med evenemang som satt Sverige på den internationella scenen.\n\nVid invigningen av Gripencentrum på F7 Såtenäs arrangerade vi en exklusiv lunch för kungaparet och närmare tusen gäster, serverad i en av flottiljens hangarer och bestående av svenska delikatesser.\n\nVid internationella flygutställningar som Farnborough och Le Bourget ansvarade vi för cateringen i de svenska företagens paviljonger – från exklusiva middagar till avslappnade luncher – och blev en viktig del av Sveriges presentation inför internationella samarbetspartners."
+        "description": "Vid invigningen av Gripencentrum på F7 Såtenäs serverade vi lunch för kungaparet och närmare tusen gäster, i en av flottiljens hangarer.\n\nPå flygutställningarna i Farnborough och Le Bourget har vi skött cateringen i de svenska företagens paviljonger, från middagar till luncher."
       },
       {
         "slug": "pyeongchang-2018",
         "title": "Vinter-OS i Sydkorea",
-        "subtitle": "Svensk kultur på världsscenen",
+        "subtitle": "Sweden Arena, Pyeongchang 2018",
         "image": "/Vinter_OS_Sydkorea.jpeg",
-        "description": "Under vinter-OS 2018 i Pyeongchang bidrog Rosers till den svenska närvaron i Sweden Arena i Nations Village, tillsammans med aktörer som Team USA och House of Switzerland. Arenan välkomnade över 23 000 besökare, varav 5 000 särskilt inbjudna gäster.\n\nVi skapade en autentisk svensk matupplevelse med omkring 6 000 portioner – köttbullar med lingon, kanelbullar, prinsesstårta och svenskt kaffe – i en miljö som lyfte fram Sveriges kulturarv, medan gästerna följde medaljfiranden och olympiska sändningar på storbildsskärmar."
+        "description": "I Sweden Arena i Nations Village, granne med Team USA och House of Switzerland, tog vi emot över 23 000 besökare under spelen. 5 000 av dem var inbjudna gäster.\n\nMenyn var svenska klassiker: köttbullar med lingon, kanelbullar, prinsesstårta och kaffe. Omkring 6 000 portioner."
       },
       {
         "slug": "hms-visby",
         "title": "Kockums, Karlskrona",
-        "subtitle": "HMS Visby sjösätts",
+        "subtitle": "Sjösättningen av HMS Visby, 2000",
         "image": "/kockums-hms-visby.webp",
-        "description": "Den 8 juni 2000 döptes HMS Visby, världens första korvett med smygteknik, av kung Carl XVI Gustaf på Kockums varv i Karlskrona. Bengt Rosers team ansvarade för luncherna under marinutställningen NAVY 2000 och den högtidliga sjösättningsmiddagen för 474 gäster i Repslagarbanan – en historisk byggnad utan vatten och el, där köket byggdes upp i ett tält. De lagade även mat ombord på HMS Carlskrona för 175 internationella gäster.\n\n”Det var nytt och annorlunda”, säger Bengt om uppdraget, som blev starten på ett långt samarbete med Kockums vid fler sjösättningar av korvetter och ubåtar."
+        "description": "Den 8 juni 2000 döpte kung Carl XVI Gustaf HMS Visby, världens första korvett med smygteknik. Vi serverade sjösättningsmiddagen för 474 gäster i Repslagarbanan. Byggnaden saknade vatten och el, så köket byggdes upp i ett tält.\n\nUnder marinutställningen NAVY 2000 lagade vi också mat ombord på HMS Carlskrona för 175 internationella gäster.\n\n”Det var nytt och annorlunda”, säger Bengt. Det blev början på ett långt samarbete med Kockums."
       },
       {
         "slug": "expo-2010-shanghai",
         "title": "Världsutställningen i Shanghai",
         "subtitle": "Expo 2010",
         "image": "/shanghai-world-expo.webp",
-        "description": "Rosers drev restaurangen i den svenska paviljongen under Expo 2010 och serverade 29 500 gäster. Menyerna lyfte fram klassiska svenska smaker som renskav och gravad lax, blandat med moderna internationella inslag för en global publik. Uppdraget krävde precision och flexibilitet för att möta behoven hos en mångfald av internationella gäster."
+        "description": "Under Expo 2010 drev vi restaurangen i den svenska paviljongen och serverade 29 500 gäster.\n\nMenyn byggde på svenska smaker som renskav och gravad lax."
       }
     ],
     "back": "Alla evenemang",
@@ -174,35 +174,35 @@
   "Consulting": {
     "meta": {
       "title": "Konsultering",
-      "description": "Rosers seniora köksbrigad hjälper hotell, restauranger och kedjor att effektivisera och utveckla sin verksamhet – från meny till logistik."
+      "description": "En senior köksbrigad som hjälper hotell, restauranger och kedjor med meny, kök och logistik."
     },
     "hero": {
       "eyebrow": "Rosers Konsultering",
-      "title": "Från bra till bättre",
+      "title": "Konsultering",
       "image": "/hero-rosers-consulting.webp"
     },
     "intro": {
       "eyebrow": "En senior köksbrigad",
-      "title": "Erfarenhet som delas med nästa generation",
-      "text": "Köksbrigaden är en klassisk struktur i restaurangvärlden. Vi har tagit konceptet vidare med en senior köks- och logistikbrigad som delar sin samlade erfarenhet som konsulter – tillsammans med hotell, restauranger och kedjor som vill effektivisera och utveckla sin verksamhet.\n\nVårt teams erfarenhet spänner över decennier, från boutiquerestauranger till storkök. Vi lagar inte bara mat – vi formar upplevelser, förnyar och flyttar gränser."
+      "title": "Erfarenhet från kök i alla storlekar",
+      "text": "Vi har samlat en senior brigad av kockar och logistiker med decennier i yrket, från små restauranger till storkök. I dag arbetar vi som konsulter för hotell, restauranger och kedjor som vill utveckla sin verksamhet."
     },
     "items": [
       {
-        "title": "Expertis i praktiken",
-        "subtitle": "Innovation i ditt kök",
-        "text": "Våra konsulter arbetar tätt tillsammans med dig för att hitta förbättringsområden och införa lösningar som är anpassade efter just din verksamhet.",
+        "title": "Kök och meny",
+        "subtitle": "Genomgång",
+        "text": "Vi går igenom kök, meny och arbetssätt tillsammans med er och föreslår förbättringar.",
         "image": "/staff002.webp"
       },
       {
-        "title": "Skräddarsydda lösningar",
-        "subtitle": "Personligt stöd",
-        "text": "Vill du effektivisera driften eller utveckla menyn? Vi ger personlig vägledning hela vägen – från personalutbildning till menyutveckling.",
+        "title": "Personal",
+        "subtitle": "Utbildning",
+        "text": "Utbildning och handledning av kökspersonal, från rutiner till nya rätter.",
         "image": "/staff001.webp"
       },
       {
-        "title": "Logistiskt stöd",
-        "subtitle": "Effektivitet genom erfarenhet",
-        "text": "Vår kompetens sträcker sig bortom köket: lagerhantering, optimering av leveranskedjan och effektiva system som lyfter hela verksamheten.",
+        "title": "Logistik",
+        "subtitle": "Inköp och lager",
+        "text": "Lager, inköp och leveranskedjor. Det som avgör om ett kök klarar en fullsatt fredagskväll.",
         "image": "/event003.webp"
       }
     ]
@@ -210,65 +210,65 @@
   "About": {
     "meta": {
       "title": "Om oss",
-      "description": "Rosers har sina rötter i en restaurangfamilj med över 50 års erfarenhet. Möt teamet, se vad vi gör och följ vår historia från Skara Stadshotell till världsscenen."
+      "description": "Rosers har drivit hotell, restauranger, catering och evenemang sedan 1966. Från Skara Stadshotell till världsutställningen i Shanghai."
     },
     "hero": {
       "eyebrow": "Om oss",
-      "title": "Passion för smak och perfektion",
+      "title": "Om oss",
       "image": "/hero-image-about.webp"
     },
     "intro": {
       "eyebrow": "Vilka vi är",
-      "title": "En restaurangfamilj med över 50 år i branschen",
-      "text": "Rosers har sina rötter i en restaurangfamilj som med passion och högsta kvalitet har drivit allt från hotell och restauranger till catering och evenemang i över 50 år. Den grunden tar vi med oss in i en ny era, där vi har förfinat vår kompetens till ett ännu tydligare koncept.\n\nFrån kungliga bröllop till världsutställningen i Shanghai – vi har erfarenheten och engagemanget för att göra varje måltid speciell."
+      "title": "En restaurangfamilj från Skara",
+      "text": "Familjen Roser har drivit hotell, restauranger, catering och evenemang i över femtio år. I dag är verksamheten samlad i Rosers Event & Gastronomi.\n\nVarje uppdrag bemannas med ett fast team och utvalda specialister, från en middag för sex till ett evenemang med tiotusentals gäster."
     },
     "team": [
       {
-        "title": "Teamet bakom framgången",
-        "subtitle": "Precision, kreativitet och passion",
-        "text": "Vi är ett flexibelt team där varje projekt bemannas med noggrant utvalda experter – både fasta medarbetare och externa specialister – för att möta våra höga krav. Varje evenemang får ett skräddarsytt upplägg, där passion för matlagning möter kreativitet och precision.",
+        "title": "Teamet",
+        "subtitle": "Fast team och specialister",
+        "text": "Vi sätter ihop teamet efter uppdraget, med fasta medarbetare och externa specialister som vi har arbetat med länge.",
         "image": "/event009.webp"
       },
       {
-        "title": "Ett väloljat maskineri",
-        "subtitle": "Kvalitet i varje servering",
+        "title": "Arton minuter",
+        "subtitle": "Lika noga i stort som smått",
         "text": "Det är lika viktigt för oss att tio smörgåsar blir fantastiska som att servera 600 portioner torskrygg, ångande och perfekt upplagda, på 18 minuter.",
         "image": "/food004.webp"
       }
     ],
     "history": {
       "eyebrow": "Vår historia",
-      "title": "Resan som formade oss",
-      "text": "Sedan 1970-talet har Bengt Roser byggt upp en cateringverksamhet som satt standarden för kvalitet och kundupplevelse.",
+      "title": "Historia",
+      "text": "Från Skara Stadshotell till världsutställningen i Shanghai.",
       "items": [
         {
           "year": "1966",
           "title": "Skara Stadshotell",
-          "text": "Familjen Roser tar över Skara Stadshotell och driver det framgångsrikt fram till 2020. Hotellet blir en samlingspunkt för både lokala och internationella evenemang.",
+          "text": "Familjen Roser tar över Skara Stadshotell och driver det fram till 2020.",
           "image": "/skara-stadshotell.webp"
         },
         {
           "year": "1970-tal",
-          "title": "Från idé till verklighet",
-          "text": "Bengt Roser startar sitt första cateringföretag och bygger snabbt ett starkt rykte bland både företag och privatpersoner.",
+          "title": "Den första cateringen",
+          "text": "Bengt Roser startar sitt första cateringföretag.",
           "image": "/bengt001.webp"
         },
         {
           "year": "2000",
-          "title": "Ett varumärke att räkna med",
-          "text": "Rosers växer med uppdrag som sjösättningen av HMS Visby och blir ett självklart namn för högklassig catering, i Sverige och internationellt.",
+          "title": "HMS Visby",
+          "text": "Sjösättningsmiddagen på Kockums varv blir början på ett långt samarbete med marinindustrin.",
           "image": "/bengt002.webp"
         },
         {
           "year": "2010",
-          "title": "Världsscenen",
-          "text": "Rosers driver restaurangen i den svenska paviljongen på världsutställningen i Shanghai och serverar 29 500 gäster.",
+          "title": "Expo 2010",
+          "text": "Rosers driver restaurangen i den svenska paviljongen i Shanghai och serverar 29 500 gäster.",
           "image": "/shanghai-world-expo.webp"
         },
         {
           "year": "I dag",
           "title": "Kunglig hovleverantör",
-          "text": "Med över 50 års erfarenhet skapar vi skräddarsydda matupplevelser – från privata middagar till evenemang med 40 000 gäster.",
+          "text": "Catering och evenemang för sex till 40 000 gäster.",
           "image": "/event003.webp"
         }
       ],
@@ -283,11 +283,11 @@
   "Contact": {
     "meta": {
       "title": "Kontakt",
-      "description": "Kontakta Rosers om ditt nästa evenemang, catering eller konsultuppdrag. Vi återkommer personligen."
+      "description": "Kontakta Rosers om evenemang, catering eller konsultering."
     },
     "eyebrow": "Kontakt",
-    "title": "Kom i kontakt med oss",
-    "text": "Berätta om ditt evenemang, din verksamhet eller din idé. Fyll i formuläret, eller hör av dig direkt – vi återkommer så snart vi kan.",
+    "title": "Kontakt",
+    "text": "Berätta om ert evenemang. Vi svarar personligen, oftast samma dag.",
     "email": "E-post",
     "phone": "Telefon",
     "follow": "Följ oss"
@@ -333,7 +333,7 @@
     "error": "Något gick fel när meddelandet skulle skickas. Försök igen, eller mejla oss direkt."
   },
   "Footer": {
-    "tagline": "Oförglömliga matupplevelser för alla tillfällen – sedan 1966.",
+    "tagline": "Event & Gastronomi sedan 1966.",
     "explore": "Utforska",
     "contact": "Kontakt",
     "follow": "Följ oss",
@@ -341,8 +341,8 @@
     "webDesignBy": "Webbdesign av Appstract"
   },
   "NotFound": {
-    "title": "Sidan kunde inte hittas",
-    "text": "Sidan du letar efter finns inte längre, eller har flyttats.",
+    "title": "Sidan finns inte",
+    "text": "Sidan har flyttats eller tagits bort.",
     "cta": "Till startsidan"
   },
   "Reviews": [

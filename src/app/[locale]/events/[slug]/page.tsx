@@ -5,7 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { eventSlugs } from "@/lib/events";
 import { pageMetadata } from "@/lib/metadata";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import PageHero from "@/components/sections/PageHero";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -60,40 +61,20 @@ export default function EventPage({
   return (
     <>
       {/* Hero */}
-      <section className="relative flex h-[78svh] min-h-[540px] items-end overflow-hidden">
-        <Image
-          src={item.image}
-          alt={item.title}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-linear-to-t from-ink-900 via-ink-900/40 to-ink-950/40"
-        />
-        <div className="container-luxe relative pb-16 md:pb-24">
+      <PageHero
+        eyebrow={item.subtitle}
+        title={item.title}
+        image={item.image}
+        imageAlt={item.title}
+        before={
           <Link
             href="/events"
-            className="group inline-flex items-center gap-3 font-sans text-xs tracking-[0.24em] text-ivory/80 uppercase transition-colors hover:text-gold"
+            className="mb-10 inline-block font-sans text-xs tracking-[0.24em] text-ivory uppercase transition-colors hover:text-gold"
           >
-            <ArrowLeft
-              aria-hidden
-              strokeWidth={1.25}
-              className="size-4 transition-transform duration-500 ease-luxe group-hover:-translate-x-1"
-            />
             {t("back")}
           </Link>
-          <p className="eyebrow animate-fade-up mt-10">{item.subtitle}</p>
-          <h1
-            className="animate-fade-up mt-6 max-w-4xl font-serif text-5xl leading-[1.02] font-extralight tracking-[-0.015em] text-gold sm:text-6xl md:text-7xl xl:text-8xl"
-            style={{ animationDelay: "150ms" }}
-          >
-            {item.title}
-          </h1>
-        </div>
-      </section>
+        }
+      />
 
       {/* Story */}
       <section className="container-luxe py-32 md:py-52">
@@ -117,7 +98,7 @@ export default function EventPage({
               alt=""
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover transition-transform duration-[1.6s] ease-luxe group-hover:scale-105"
+              className="object-cover"
             />
           </div>
           <div className="md:col-span-5 md:col-start-8">
@@ -135,7 +116,7 @@ export default function EventPage({
         </Link>
       </section>
 
-      <CtaBand image="/event006.webp" />
+      <CtaBand />
     </>
   );
 }

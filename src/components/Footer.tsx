@@ -46,7 +46,7 @@ export default function Footer() {
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="font-serif text-lg text-ivory/80 transition-colors hover:text-gold"
+                      className="font-serif text-lg text-ivory transition-colors hover:text-gold"
                     >
                       {nav(l.key)}
                     </Link>
@@ -56,7 +56,7 @@ export default function Footer() {
             </div>
             <div>
               <p className="eyebrow mb-6">{t("contact")}</p>
-              <ul className="space-y-3 font-serif text-lg text-ivory/80">
+              <ul className="space-y-3 font-serif text-lg text-ivory">
                 <li>
                   <a
                     href={`mailto:${contact.email}`}
@@ -84,7 +84,7 @@ export default function Footer() {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-3 font-serif text-lg text-ivory/80 transition-colors hover:text-gold"
+                      className="group inline-flex items-center gap-3 font-serif text-lg text-ivory transition-colors hover:text-gold"
                     >
                       <SocialIcon name={s.name} className="size-4 text-brass" />
                       {s.name}

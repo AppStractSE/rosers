@@ -26,7 +26,7 @@ export default function Testimonials() {
   return (
     <section
       aria-label={t("Home.testimonials.title")}
-      className="grid lg:min-h-[100svh] lg:grid-cols-2"
+      className="bg-ink-800 grid lg:min-h-[100svh] lg:grid-cols-2"
     >
       <div className="relative aspect-4/5 lg:aspect-auto">
         {reviews.map((review, i) => (

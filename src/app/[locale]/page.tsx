@@ -112,7 +112,6 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* Featured events: edge-to-edge grid */}
       <section aria-label={t("featured.title")} className="pt-28 md:pt-40">
-        <Emblem className="mx-auto mb-8" />
         <div className="grid gap-y-16 md:grid-cols-2 md:gap-y-24">
           {featured.map((event) => (
             <Link

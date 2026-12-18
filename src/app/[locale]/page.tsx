@@ -87,7 +87,14 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
 
   const services = t.raw("services.items") as Service[];
   const items = events.raw("items") as EventItem[];
-  const featured = items.slice(0, 4);
+  // The two royal weddings down the left, and on the right Pyeongchang
+  // (indoors, evening light, full resolution) above Saab.
+  const featured = [
+    "carl-philip-sofia",
+    "pyeongchang-2018",
+    "victoria-daniel",
+    "saab-gripen",
+  ].map((slug) => items.find((e) => e.slug === slug)!);
 
   return (
     <>

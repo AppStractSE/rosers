@@ -49,14 +49,14 @@ export default function Testimonials() {
             key={review.name}
             aria-hidden={i !== active}
             className={cn(
-              "ease-luxe col-start-1 row-start-1 flex flex-col items-center transition-opacity duration-[1600ms]",
+              "ease-luxe col-start-1 row-start-1 flex flex-col items-center self-end transition-opacity duration-[1600ms]",
               i === active ? "opacity-100" : "pointer-events-none opacity-0",
             )}
           >
             <blockquote className="text-gold font-serif text-[clamp(1.875rem,4.2vw,4.25rem)] leading-[1.12] font-extralight tracking-[-0.015em] text-balance">
               “{review.quote}”
             </blockquote>
-            <figcaption className="mt-12 md:mt-16">
+            <figcaption className="mt-10 md:mt-12">
               <span className="eyebrow block">{review.name}</span>
               <span className="text-ivory mt-3 block font-serif text-lg">
                 {review.role}
@@ -68,7 +68,7 @@ export default function Testimonials() {
 
       <nav
         aria-label={t("Home.testimonials.title")}
-        className="mt-20 flex flex-wrap justify-center gap-x-10 gap-y-4 md:mt-28"
+        className="mt-12 flex flex-wrap justify-center gap-x-10 gap-y-4 md:mt-16"
       >
         {reviews.map((review, i) => (
           <button

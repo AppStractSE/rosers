@@ -58,7 +58,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       <section className="grid lg:grid-cols-2">
         <div className="relative aspect-4/5 lg:aspect-auto lg:min-h-[100svh]">
           <Image
-            src="/bengt.webp"
+            src="/photos/bengt-portrait.webp"
             alt="Bengt Roser"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"

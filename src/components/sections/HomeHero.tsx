@@ -28,6 +28,12 @@ export default function HomeHero() {
         >
           Rosers
         </h1>
+        <p
+          className="animate-fade-up mt-5 max-w-xl font-serif text-xl leading-snug font-light text-ivory md:text-2xl"
+          style={{ animationDelay: "300ms" }}
+        >
+          {t("lead")}
+        </p>
         <div
           className="animate-fade-up mt-8 flex flex-col gap-6 border-t border-gold/25 pt-6 sm:flex-row sm:items-center sm:justify-between"
           style={{ animationDelay: "400ms" }}

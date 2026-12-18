@@ -69,6 +69,14 @@
 }
 
 @layer base {
+  /* Tailwind 4 resets buttons to the default cursor. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;

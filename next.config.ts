@@ -1,0 +1,47 @@
+import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin();
+
+// Old URLs from the previous site structure, kept so links and search
+// rankings carry over to the new pages.
+const legacyRedirects: Array<[string, string]> = [
+  ["/sv/konceptet", "/sv"],
+  ["/sv/konceptet/rosers-globala-evenemang", "/sv/evenemang"],
+  ["/sv/konceptet/rosers-konsultering", "/sv/konsultering"],
+  ["/sv/om-oss/vad-vi-gor", "/sv/om-oss"],
+  ["/sv/om-oss/vilka-vi-ar", "/sv/om-oss"],
+  ["/sv/om-oss/var-historia", "/sv/om-oss"],
+  ["/sv/julbord", "/sv"],
+  ["/en/the-concept", "/en"],
+  ["/en/the-concept/rosers-global-events", "/en/events"],
+  ["/en/the-concept/rosers-consulting", "/en/consulting"],
+  ["/en/about/what-we-do", "/en/about"],
+  ["/en/about/who-we-are", "/en/about"],
+  ["/en/about/our-history", "/en/about"],
+  ["/en/julebord", "/en"],
+];
+
+const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      ...legacyRedirects.map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
+      {
+        source: "/:locale/links",
+        destination: "https://bento.me/rosers",
+        permanent: true,
+      },
+      {
+        source: "/links",
+        destination: "https://bento.me/rosers",
+        permanent: true,
+      },
+    ];
+  },
+};
+
+export default withNextIntl(nextConfig);

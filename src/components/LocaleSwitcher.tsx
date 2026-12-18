@@ -1,72 +1,52 @@
 "use client";
-import { locales } from "@/config";
-import { usePathname, useRouter } from "@/navigation";
-import { futuraStd } from "@/util/fonts";
+
+import { usePathname, useRouter } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
+import { cn } from "@/lib/cn";
 import { useLocale, useTranslations } from "next-intl";
-import Image from "next/image";
-import { useParams } from "next/navigation";
-import React, { useTransition } from "react";
-import { twMerge } from "tailwind-merge";
+import { useTransition } from "react";
 
-interface Props {
-  showAsCol?: boolean;
-}
-
-export default function LocaleSwitcher({ showAsCol }: Props) {
-  const router = useRouter();
+export default function LocaleSwitcher({ className }: { className?: string }) {
+  const t = useTranslations("Nav");
   const locale = useLocale();
-  const [isPending, startTransition] = useTransition();
   const pathname = usePathname();
-  const params = useParams();
-  const translation = useTranslations("LocaleSwitcher");
-
-  function handleLocaleChange(nextLocale: string) {
-    startTransition(() => {
-      router.replace(
-        // @ts-expect-error
-        { pathname, params },
-        { locale: nextLocale },
-      );
-    });
-  }
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
 
   return (
     <div
-      className={
-        showAsCol ? "flex-col items-start gap-4" : "flex items-center gap-2"
-      }
+      role="group"
+      aria-label={t("language")}
+      className={cn("flex items-center gap-1 font-sans text-xs", className)}
     >
-      {locales.map((lang, index) => {
-        const localeData = translation("locale", { locale: lang });
-        const [svgSrc, text] = localeData.split(",");
-
-        return (
-          <React.Fragment key={lang}>
-            <button
-              disabled={isPending}
-              onClick={() => handleLocaleChange(lang)}
-              className={twMerge(
-                "block py-2 text-xs font-extralight uppercase tracking-widest hover:text-brass",
-                locale === lang ? "text-brass" : "",
-                futuraStd.className,
-              )}
-            >
-              <div className="flex items-center gap-2">
-                <Image
-                  src={svgSrc.trim()}
-                  alt={`${lang} flag`}
-                  width={16}
-                  height={16}
-                />
-                {text.trim()}
-              </div>
-            </button>
-            {!showAsCol && index === 0 ? (
-              <div className="h-[3px] w-[3px] rounded-full bg-gold" />
-            ) : null}
-          </React.Fragment>
-        );
-      })}
+      {routing.locales.map((lang, i) => (
+        <span key={lang} className="flex items-center gap-1">
+          {i > 0 && (
+            <span aria-hidden className="text-ivory/30">
+              /
+            </span>
+          )}
+          <button
+            type="button"
+            lang={lang}
+            disabled={isPending || lang === locale}
+            aria-current={lang === locale ? "true" : undefined}
+            onClick={() =>
+              startTransition(() => {
+                router.replace(pathname, { locale: lang, scroll: false });
+              })
+            }
+            className={cn(
+              "px-1 py-2 tracking-[0.2em] uppercase transition-colors",
+              lang === locale
+                ? "text-gold"
+                : "text-ivory/50 hover:text-ivory",
+            )}
+          >
+            {lang}
+          </button>
+        </span>
+      ))}
     </div>
   );
 }

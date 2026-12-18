@@ -146,7 +146,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       </div>
 
       {/* History: the mirror of "who we are", text beside a photo to the edge */}
-      <section className="bg-ink-800 mt-28 grid md:mt-40 lg:grid-cols-2">
+      <section className="bg-ink-800 grid lg:grid-cols-2">
         <div className="relative aspect-4/5 lg:order-2 lg:aspect-auto lg:min-h-[100svh]">
           <Image
             src="/bengt001.webp"

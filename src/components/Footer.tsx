@@ -101,7 +101,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col gap-4 border-t border-brass/15 pt-8 font-sans text-[0.625rem] tracking-[0.2em] text-ivory/45 uppercase sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-20 flex flex-col gap-4 border-t border-brass/15 pt-8 font-sans text-[0.625rem] tracking-[0.2em] text-brass uppercase sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} Rosers Event & Gastronomi · {t("rights")}
           </p>

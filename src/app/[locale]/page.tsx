@@ -88,7 +88,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
               alt=""
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
-              className="-z-10 [mask-image:linear-gradient(to_top,#0001,#0003_11rem,black_23rem)] object-cover"
+              className="-z-10 [mask-image:linear-gradient(to_top,#0001,#0002_14rem,black_28rem)] object-cover"
             />
             <div>
               <h2 className="text-gold group-hover:text-brass font-serif text-[clamp(2.15rem,4vw,4.5rem)] leading-none font-extralight transition-colors">

@@ -6,7 +6,7 @@ export default function NotFound() {
 
   return (
     <section className="container-luxe flex min-h-svh flex-col items-start justify-center pt-32 pb-24">
-      <p className="font-serif text-[8rem] leading-none font-extralight text-transparent [-webkit-text-stroke:1px_rgba(175,143,110,0.5)] md:text-[12rem]">
+      <p aria-hidden className="font-serif text-[8rem] leading-none font-extralight text-transparent [-webkit-text-stroke:1px_var(--color-brass)] md:text-[12rem]">
         404
       </p>
       <h1 className="mt-6 font-serif text-4xl font-extralight text-gold md:text-6xl">

@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/cn";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 interface Review {
   quote: string;
@@ -10,36 +10,20 @@ interface Review {
   role: string;
 }
 
-const INTERVAL = 9000;
-
 /**
  * One quote at a time in large type, with nothing around it but space and a
- * small caption. The quotes turn over slowly on their own (paused while the
- * reader hovers or focuses them); the names below double as a quiet index.
+ * small caption. The names below are the index: a quote changes only when the
+ * reader picks one, so nothing moves on its own (WCAG 2.2.2).
  */
 export default function Testimonials() {
   const t = useTranslations();
   const reviews = t.raw("Reviews") as Review[];
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setTimeout(
-      () => setActive((i) => (i + 1) % reviews.length),
-      INTERVAL,
-    );
-    return () => clearTimeout(id);
-  }, [active, paused, reviews.length]);
 
   return (
     <section
       aria-label={t("Home.testimonials.title")}
       className="container-luxe flex flex-col items-center py-12 text-center md:py-20"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
     >
       {/* Every quote shares one grid cell, so the block keeps the height of
           the longest quote and nothing below it moves when they change. */}
@@ -80,7 +64,7 @@ export default function Testimonials() {
               "after:ease-luxe after:bg-gold relative pb-2 font-sans text-[0.625rem] tracking-[0.28em] uppercase transition-colors duration-700 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:transition-transform after:duration-[1200ms]",
               i === active
                 ? "text-gold after:scale-x-100"
-                : "text-gold/50 hover:text-gold after:scale-x-0",
+                : "text-brass hover:text-gold after:scale-x-0",
             )}
           >
             {review.name}

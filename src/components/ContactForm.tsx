@@ -41,7 +41,7 @@ function Field({
       >
         {label}
         {optional && (
-          <span className="tracking-[0.1em] text-ivory/35 normal-case">
+          <span className="tracking-[0.1em] text-brass normal-case">
             {optional}
           </span>
         )}
@@ -62,7 +62,7 @@ function Field({
 }
 
 const inputClass =
-  "mt-2 w-full border-0 border-b border-ivory/20 bg-transparent px-0 py-3 font-serif text-xl text-ivory placeholder:text-ivory/25 transition-colors focus:border-gold focus:outline-none aria-[invalid=true]:border-[#e8907a]/70";
+  "mt-2 w-full border-0 border-b border-brass-deep bg-transparent px-0 py-3 font-serif text-xl text-ivory placeholder:text-brass transition-colors focus:border-gold focus:outline-none aria-[invalid=true]:border-[#e8907a]/70";
 
 export default function ContactForm() {
   const t = useTranslations("ContactForm");

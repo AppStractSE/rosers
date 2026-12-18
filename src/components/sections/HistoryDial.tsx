@@ -270,7 +270,7 @@ function ControlButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="grid size-11 place-items-center rounded-full border border-brass/40 text-ivory/80 transition-colors hover:border-gold hover:text-gold"
+      className="grid size-11 place-items-center text-ivory/70 transition-colors hover:text-gold"
     >
       {children}
     </button>

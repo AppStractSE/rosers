@@ -5,13 +5,11 @@ import PageHero from "@/components/sections/PageHero";
 import { Eyebrow, Heading } from "@/components/ui/Typography";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { cn } from "@/lib/cn";
 import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 import { use } from "react";
 
 interface Pillar {
@@ -48,7 +46,6 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
   const t = useTranslations("Events");
   const pillars = t.raw("pillars") as Pillar[];
   const items = t.raw("items") as EventItem[];
-  const common = useTranslations("Common");
 
   return (
     <>
@@ -65,7 +62,7 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
       />
 
       {/* Pillars */}
-      <section className="container-luxe pb-24 md:pb-36">
+      <section className="container-luxe pb-32 md:pb-52">
         <div className="grid gap-12 md:grid-cols-3 md:gap-6 lg:gap-10">
           {pillars.map((pillar, i) => (
             <Reveal key={pillar.title} delay={i * 120} className="group">
@@ -93,7 +90,7 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
       </section>
 
       {/* Showcase */}
-      <section className="border-t border-brass/15 bg-ink-850 py-24 md:py-36">
+      <section className="border-t border-brass/15 bg-ink-850 py-32 md:py-52">
         <div className="container-luxe">
           <Reveal className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
@@ -105,43 +102,28 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
             </p>
           </Reveal>
 
-          <div className="mt-16 grid gap-x-6 gap-y-16 md:mt-24 md:grid-cols-2 lg:gap-x-10 lg:gap-y-20">
-            {items.map((item, i) => (
-              <Reveal
-                key={item.slug}
-                delay={(i % 2) * 120}
-                className={i === 0 ? "md:col-span-2" : undefined}
-              >
+          <div className="mt-24 space-y-32 md:mt-36 md:space-y-48">
+            {items.map((item) => (
+              <Reveal key={item.slug}>
                 <Link
                   href={{ pathname: "/events/[slug]", params: { slug: item.slug } }}
                   className="group block"
                 >
-                  <div
-                    className={cn(
-                      "relative overflow-hidden bg-ink-800",
-                      i === 0 ? "aspect-4/5 sm:aspect-21/9" : "aspect-4/3",
-                    )}
-                  >
+                  <div className="relative aspect-4/5 overflow-hidden bg-ink-800 sm:aspect-16/9">
                     <Image
                       src={item.image}
                       alt=""
                       fill
-                      sizes={i === 0 ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
-                      className="object-cover transition-transform duration-[1.6s] ease-luxe group-hover:scale-105"
+                      sizes="(min-width: 90rem) 84rem, 100vw"
+                      className="object-cover transition-opacity duration-700 group-hover:opacity-90"
                     />
                   </div>
-                  <p className="eyebrow mt-7">{item.subtitle}</p>
-                  <h3 className="mt-3 font-serif text-3xl font-light text-gold transition-colors group-hover:text-ivory md:text-4xl">
-                    {item.title}
-                  </h3>
-                  <span className="mt-5 inline-flex items-center gap-3 font-sans text-xs tracking-[0.24em] text-ivory/70 uppercase transition-colors group-hover:text-gold">
-                    {common("readMore")}
-                    <ArrowRight
-                      aria-hidden
-                      strokeWidth={1.25}
-                      className="size-4 transition-transform duration-500 ease-luxe group-hover:translate-x-1"
-                    />
-                  </span>
+                  <div className="mt-8 text-center">
+                    <p className="eyebrow">{item.subtitle}</p>
+                    <h3 className="mt-3 font-serif text-3xl font-light text-gold transition-colors group-hover:text-ivory md:text-4xl">
+                      {item.title}
+                    </h3>
+                  </div>
                 </Link>
               </Reveal>
             ))}

@@ -120,7 +120,7 @@ export default function Header() {
             <LocaleSwitcher className="hidden lg:flex" />
             <Link
               href="/contact"
-              className="hidden border border-gold/50 px-5 py-2.5 font-sans text-[0.6875rem] tracking-[0.26em] text-gold uppercase transition-colors duration-500 hover:border-gold hover:bg-gold hover:text-ink-900 lg:inline-block"
+              className="hidden py-2 font-sans text-[0.6875rem] tracking-[0.26em] text-gold uppercase transition-colors duration-300 hover:text-ivory lg:inline-block"
             >
               {t("contact")}
             </Link>

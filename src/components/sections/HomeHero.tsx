@@ -13,45 +13,29 @@ export default function HomeHero() {
         fill
         priority
         sizes="100vw"
-        className="animate-ken-burns object-cover object-[60%_center]"
+        className="object-cover object-[60%_center]"
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-linear-to-t from-ink-900 via-ink-900/50 to-ink-950/30"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-linear-to-r from-ink-950/80 via-ink-950/30 to-transparent"
+        className="absolute inset-0 bg-linear-to-t from-ink-900/90 via-ink-900/20 to-ink-950/30"
       />
 
       <div className="container-luxe relative pb-20 md:pb-28">
-        <p
-          className="eyebrow animate-fade-up flex items-center gap-4"
-          style={{ animationDelay: "200ms" }}
-        >
+        <p className="eyebrow animate-fade-up" style={{ animationDelay: "200ms" }}>
           {t("eyebrow")}
         </p>
         <h1
-          className="animate-fade-up mt-6 max-w-5xl font-serif text-[2.75rem] leading-[1] font-extralight tracking-[-0.015em] text-gold xs:text-5xl sm:text-6xl md:text-7xl xl:text-[6.5rem]"
+          className="animate-fade-up mt-6 font-serif text-6xl leading-none font-extralight tracking-[0.12em] text-gold uppercase sm:text-7xl md:text-8xl xl:text-[8.5rem]"
           style={{ animationDelay: "350ms" }}
         >
-          {t("title")}
+          Rosers
         </h1>
-        <p
-          className="animate-fade-up mt-8 max-w-xl font-serif text-lg leading-relaxed text-ivory/80 md:text-xl"
-          style={{ animationDelay: "550ms" }}
+        <ButtonLink
+          href="/contact"
+          className="animate-fade-up mt-12"
         >
-          {t("description")}
-        </p>
-        <div
-          className="animate-fade-up mt-10 flex flex-col gap-3 xs:flex-row xs:flex-wrap sm:gap-4"
-          style={{ animationDelay: "750ms" }}
-        >
-          <ButtonLink href="/contact">{t("primaryCta")}</ButtonLink>
-          <ButtonLink href="/events" variant="outline">
-            {t("secondaryCta")}
-          </ButtonLink>
-        </div>
+          {t("primaryCta")}
+        </ButtonLink>
       </div>
     </section>
   );

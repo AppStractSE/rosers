@@ -58,7 +58,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       <HomeHero />
 
       {/* Who we are */}
-      <section className="container-luxe py-24 md:py-36">
+      <section className="container-luxe py-32 md:py-52">
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
           <Reveal className="relative lg:col-span-5">
             <div className="relative aspect-4/5 overflow-hidden bg-ink-800">
@@ -83,7 +83,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* Services */}
-      <section className="container-luxe pb-24 md:pb-36">
+      <section className="container-luxe pb-32 md:pb-52">
         <Reveal className="mb-14 md:mb-20">
           <Eyebrow>{t("services.eyebrow")}</Eyebrow>
           <Heading className="mt-6 max-w-3xl">{t("services.title")}</Heading>
@@ -132,7 +132,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       <Royalty />
 
       {/* Featured events */}
-      <section className="container-luxe py-24 md:py-36">
+      <section className="container-luxe py-32 md:py-52">
         <Reveal className="mb-14 flex flex-col justify-between gap-8 md:mb-20 md:flex-row md:items-end">
           <div>
             <Eyebrow>{t("featured.eyebrow")}</Eyebrow>
@@ -192,7 +192,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* History teaser */}
       <section className="relative overflow-hidden border-y border-brass/15 bg-ink-850">
-        <div className="container-luxe grid items-center gap-14 py-24 md:py-36 lg:grid-cols-12">
+        <div className="container-luxe grid items-center gap-14 py-32 md:py-52 lg:grid-cols-12">
           <Reveal className="relative lg:col-span-6">
             <span
               aria-hidden

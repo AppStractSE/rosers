@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/cn";
 import { contact } from "@/lib/site";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useForm, type FieldError } from "react-hook-form";
@@ -232,14 +232,9 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="group inline-flex w-full items-center justify-center gap-3 bg-gold px-8 py-5 font-sans text-xs tracking-[0.24em] text-ink-900 uppercase transition-colors duration-500 hover:bg-ivory disabled:opacity-60 sm:w-fit"
+          className="w-fit border-b border-gold/50 pb-2 font-sans text-xs tracking-[0.24em] text-gold uppercase transition-colors duration-500 hover:border-ivory hover:text-ivory disabled:opacity-60"
         >
           {isSubmitting ? t("sending") : t("submit")}
-          <ArrowRight
-            aria-hidden
-            strokeWidth={1.25}
-            className="size-4 transition-transform duration-500 group-hover:translate-x-1"
-          />
         </button>
       </div>
     </form>

@@ -24,10 +24,7 @@
   "Home": {
     "hero": {
       "eyebrow": "Purveyor to the Royal Court · Since 1966",
-      "title": "Unforgettable dining experiences for every occasion",
-      "description": "From intimate dinners for six to grand events with 40,000 guests – we are redefining the art of dining, one exquisite moment at a time.",
-      "primaryCta": "Plan your event",
-      "secondaryCta": "See our events"
+      "primaryCta": "Plan your event"
     },
     "intro": {
       "eyebrow": "Who we are",

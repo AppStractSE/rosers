@@ -1,7 +1,6 @@
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/sections/PageHero";
-import SocialIcon from "@/components/SocialIcon";
 import { Prose } from "@/components/ui/Typography";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
@@ -38,7 +37,7 @@ export default function ContactPage({ params }: PageProps<"/[locale]/contact">) 
         image="/hero-image-contact.webp"
       />
 
-      <section className="container-luxe py-24 md:py-36">
+      <section className="container-luxe py-32 md:py-52">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-4">
             <Prose text={t("text")} />
@@ -67,17 +66,16 @@ export default function ContactPage({ params }: PageProps<"/[locale]/contact">) 
               </div>
               <div>
                 <dt className="eyebrow">{t("follow")}</dt>
-                <dd className="mt-4 flex gap-3">
+                <dd className="mt-4 flex flex-col gap-2">
                   {socials.map((s) => (
                     <a
                       key={s.name}
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={s.name}
-                      className="grid size-11 place-items-center border border-brass/30 text-ivory/70 transition-colors hover:border-gold hover:text-gold"
+                      className="font-serif text-2xl text-ivory/80 transition-colors hover:text-gold"
                     >
-                      <SocialIcon name={s.name} className="size-4" />
+                      {s.name}
                     </a>
                   ))}
                 </dd>
@@ -87,7 +85,7 @@ export default function ContactPage({ params }: PageProps<"/[locale]/contact">) 
 
           <Reveal
             delay={150}
-            className="border border-brass/15 bg-ink-850 p-6 sm:p-10 lg:col-span-7 lg:col-start-6 lg:p-14"
+            className="lg:col-span-7 lg:col-start-6"
           >
             <ContactForm />
           </Reveal>

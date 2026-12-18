@@ -39,7 +39,7 @@ export default function Testimonials() {
     <section
       aria-roledescription="carousel"
       aria-label={t("Home.testimonials.title")}
-      className="py-24 md:py-36"
+      className="py-32 md:py-52"
     >
       <div className="container-luxe">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
@@ -58,7 +58,7 @@ export default function Testimonials() {
                 type="button"
                 onClick={() => embla?.scrollPrev()}
                 aria-label={t("Common.prev")}
-                className="grid size-12 place-items-center border border-brass/30 text-ivory transition-colors hover:border-gold hover:text-gold"
+                className="grid size-12 place-items-center text-ivory/70 transition-colors hover:text-gold"
               >
                 <ArrowLeft className="size-4" strokeWidth={1.25} />
               </button>
@@ -66,7 +66,7 @@ export default function Testimonials() {
                 type="button"
                 onClick={() => embla?.scrollNext()}
                 aria-label={t("Common.next")}
-                className="grid size-12 place-items-center border border-brass/30 text-ivory transition-colors hover:border-gold hover:text-gold"
+                className="grid size-12 place-items-center text-ivory/70 transition-colors hover:text-gold"
               >
                 <ArrowRight className="size-4" strokeWidth={1.25} />
               </button>

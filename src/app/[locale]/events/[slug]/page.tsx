@@ -96,11 +96,11 @@ export default function EventPage({
       </section>
 
       {/* Story */}
-      <section className="container-luxe py-24 md:py-36">
+      <section className="container-luxe py-32 md:py-52">
         <Reveal className="mx-auto max-w-3xl">
           <Prose
             text={item.description}
-            className="md:text-2xl md:leading-relaxed [&>p:first-child]:text-ivory"
+            className="mx-auto max-w-2xl md:text-2xl md:leading-relaxed [&>p:first-child]:text-ivory"
           />
         </Reveal>
       </section>

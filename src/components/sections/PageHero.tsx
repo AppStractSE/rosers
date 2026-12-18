@@ -22,7 +22,7 @@ export default function PageHero({
         priority
         sizes="100vw"
         style={{ objectPosition: imagePosition }}
-        className="animate-ken-burns object-cover"
+        className="object-cover"
       />
       <div
         aria-hidden

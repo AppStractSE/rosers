@@ -74,7 +74,7 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
       {/* History timeline */}
       <section
         id="history"
-        className="scroll-mt-20 overflow-hidden border-t border-brass/15 bg-ink-850 py-24 md:py-36"
+        className="scroll-mt-20 overflow-hidden border-t border-brass/15 bg-ink-850 py-32 md:py-52"
       >
         <div className="container-luxe">
           <Reveal className="max-w-3xl">

@@ -178,3 +178,41 @@
     transform: scaleX(1);
   }
 }
+
+/* Emblem divider: a glint of warm light across the gold, masked to the emblem. */
+.emblem-glint {
+  mask-image: url("/rosers_logo.svg");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  background-image: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgb(255 236 204 / 0.95) 50%,
+    transparent 65%
+  );
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  background-position: 150% 0;
+}
+
+.emblem-glint--reveal {
+  animation: emblem-glint 1.8s var(--ease-luxe) 0.9s both;
+}
+
+.emblem-glint--hover {
+  transition: background-position 1.4s var(--ease-luxe);
+}
+
+.group:hover .emblem-glint--hover {
+  background-position: -50% 0;
+}
+
+@keyframes emblem-glint {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}

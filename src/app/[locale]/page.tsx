@@ -30,24 +30,17 @@ interface EventItem {
   image: string;
 }
 
-/** Insets text from the page edge to the line of `.container-luxe`. */
-const edge =
-  "px-5 sm:px-8 lg:px-[max(3rem,calc((100vw-90rem)/2+3rem))]";
-
-/** One project of the portfolio spread: the photograph, then its caption. */
+/** One featured project: the photograph, then its caption. */
 function Project({
   event,
   sizes,
   className,
   imageClass,
-  inset = true,
 }: {
   event: EventItem;
   sizes: string;
   className?: string;
   imageClass: string;
-  /** Indent the caption from a photograph that runs to the page edge. */
-  inset?: boolean;
 }) {
   return (
     <Link
@@ -63,7 +56,7 @@ function Project({
           className="object-cover"
         />
       </div>
-      <div className={cn("pt-8", edge, !inset && "lg:px-0")}>
+      <div className="px-6 pt-8 sm:px-12">
         <p className="eyebrow">{event.subtitle}</p>
         <h3 className="text-gold group-hover:text-brass mt-2 font-serif text-2xl font-light transition-colors md:text-3xl">
           {event.title}
@@ -94,13 +87,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
 
   const services = t.raw("services.items") as Service[];
   const items = events.raw("items") as EventItem[];
-  const bySlug = (slug: string) => items.find((e) => e.slug === slug)!;
-  const featured = {
-    lead: bySlug("carl-philip-sofia"),
-    second: bySlug("victoria-daniel"),
-    panorama: bySlug("saab-gripen"),
-    last: bySlug("volvo-ocean-race"),
-  };
+  const featured = items.slice(0, 4);
 
   return (
     <>
@@ -157,13 +144,10 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         ))}
       </section>
 
-      {/* Featured events, set like a portfolio spread under a left-aligned
-          title: the royal wedding leads, the gala dinner answers it lower
-          down, Saab runs panoramic across the page, and Volvo closes with its
-          title set beside it. The panorama goes to Saab because it is the one
-          photograph sharp enough to fill the width. */}
+      {/* Featured events: a left-aligned title over an edge-to-edge grid,
+          its text on the same line as the captions beneath. */}
       <section aria-label={t("featured.title")} className="pt-28 md:pt-40">
-        <Reveal className="container-luxe flex items-end justify-between gap-8">
+        <Reveal className="flex items-end justify-between gap-8 px-6 sm:px-12">
           <div>
             <Eyebrow>{t("featured.eyebrow")}</Eyebrow>
             <Heading className="mt-6">{t("featured.title")}</Heading>
@@ -173,54 +157,18 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           </ArrowLink>
         </Reveal>
 
-        <div className="mt-16 grid gap-y-16 md:mt-24 lg:grid-cols-12 lg:gap-x-16">
-          <Project
-            event={featured.lead}
-            sizes="(min-width: 1024px) 58vw, 100vw"
-            className="lg:col-span-7"
-            imageClass="aspect-4/5 lg:aspect-auto lg:h-[min(52vw,88svh)]"
-          />
-          <Project
-            event={featured.second}
-            sizes="(min-width: 1024px) 30vw, 100vw"
-            className="lg:col-span-4 lg:col-start-9 lg:self-end lg:pr-[5vw]"
-            imageClass="aspect-4/5"
-            inset={false}
-          />
+        <div className="mt-16 grid gap-y-16 md:mt-24 md:grid-cols-2 md:gap-y-24">
+          {featured.map((event) => (
+            <Project
+              key={event.slug}
+              event={event}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              imageClass="aspect-4/5 md:aspect-auto md:h-[min(48vw,70svh)]"
+            />
+          ))}
         </div>
 
-        <Project
-          event={featured.panorama}
-          sizes="100vw"
-          className="mt-16 md:mt-28"
-          imageClass="aspect-4/5 md:aspect-[21/9]"
-        />
-
-        <Link
-          href={{
-            pathname: "/events/[slug]",
-            params: { slug: featured.last.slug },
-          }}
-          className="group mt-16 grid md:mt-28 lg:grid-cols-12 lg:gap-x-16"
-        >
-          <div className="relative aspect-4/5 lg:order-2 lg:col-span-7 lg:col-start-6 lg:aspect-4/3">
-            <Image
-              src={featured.last.image}
-              alt={featured.last.title}
-              fill
-              sizes="(min-width: 1024px) 58vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className={cn(edge, "pt-8 lg:order-1 lg:col-span-4 lg:col-start-1 lg:self-center lg:pt-0 lg:pr-0")}>
-            <p className="eyebrow">{featured.last.subtitle}</p>
-            <h3 className="text-gold group-hover:text-brass mt-4 font-serif text-4xl leading-[1.05] font-extralight transition-colors md:text-6xl">
-              {featured.last.title}
-            </h3>
-          </div>
-        </Link>
-
-        <div className="container-luxe mt-16 lg:hidden">
+        <div className="mt-16 px-6 sm:px-12 lg:hidden">
           <ArrowLink href="/events">{t("featured.cta")}</ArrowLink>
         </div>
       </section>

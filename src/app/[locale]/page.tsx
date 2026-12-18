@@ -145,6 +145,33 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         <Testimonials />
       </div>
 
+      {/* History: the mirror of "who we are", text beside a photo to the edge */}
+      <section className="mt-28 grid md:mt-40 lg:grid-cols-2">
+        <div className="relative aspect-4/5 lg:order-2 lg:aspect-auto lg:min-h-[100svh]">
+          <Image
+            src="/bengt001.webp"
+            alt="Bengt Roser"
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+        <Reveal className="flex flex-col justify-center px-6 py-24 sm:px-12 lg:px-20 xl:px-28">
+          <Emblem className="mb-8" />
+          <Eyebrow>{t("history.eyebrow")}</Eyebrow>
+          <Heading className="mt-6">{t("history.title")}</Heading>
+          <p className="text-ivory mt-10 max-w-md font-serif text-xl leading-relaxed">
+            {t("history.text")}
+          </p>
+          <ArrowLink
+            href={{ pathname: "/about", hash: "history" }}
+            className="mt-12 self-start"
+          >
+            {t("history.cta")}
+          </ArrowLink>
+        </Reveal>
+      </section>
+
       <section
         id="contact"
         className="container-luxe my-28 grid items-center gap-16 md:my-40 lg:grid-cols-[2fr_3fr] lg:gap-28"

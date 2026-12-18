@@ -18,7 +18,7 @@ export default function HomeHero() {
       </div>
 
       <div className="hero-copy">
-        <h1 className="animate-fade-up font-extralight tracking-[-0.012em]">
+        <h1 className="animate-fade-up font-extralight tracking-[-0.012em] text-balance">
           {t("lead")}
         </h1>
         <p className="animate-fade-up text-ivory mt-3 max-w-[26em] text-lg leading-snug font-light text-balance [animation-delay:120ms] md:text-xl">

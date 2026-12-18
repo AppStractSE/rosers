@@ -23,10 +23,9 @@
   },
   "Home": {
     "hero": {
-      "lead": "Dining for every occasion.",
+      "lead": "Events and gastronomy since 1966.",
       "text": "From dinner for six to events for 40,000 guests.",
-      "cta": "Contact us",
-      "eyebrow": "Purveyor to the Royal Court of Sweden"
+      "cta": "Contact us"
     },
     "intro": {
       "eyebrow": "Who we are",

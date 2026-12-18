@@ -123,16 +123,18 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           <Link
             key={service.key}
             href={service.key === "events" ? "/events" : "/consulting"}
-            className="group bg-ink-950 relative isolate flex min-h-[max(31rem,120vw)] items-end justify-center px-6 pt-56 pb-12 text-center focus-visible:-outline-offset-4 md:min-h-[max(33rem,min(70vw,85svh))] lg:px-12 lg:pb-20"
+            className="group block text-center focus-visible:-outline-offset-4"
           >
-            <Image
-              src={service.image}
-              alt=""
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="-z-10 [mask-image:linear-gradient(to_top,#0001,#0002_14rem,black_28rem)] object-cover"
-            />
-            <div>
+            <div className="relative aspect-4/5 md:aspect-auto md:h-[min(56vw,80svh)]">
+              <Image
+                src={service.image}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="px-6 pt-12 pb-4 lg:px-12 lg:pt-16">
               <h2 className="text-gold group-hover:text-brass font-serif text-[clamp(2.15rem,4vw,4.5rem)] leading-none font-extralight transition-colors">
                 {service.title}
               </h2>
@@ -182,7 +184,6 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         className="container-luxe my-28 grid items-center gap-16 md:my-40 lg:grid-cols-[2fr_3fr] lg:gap-28"
       >
         <div>
-          <Emblem className="mb-8" />
           <Eyebrow>{cta("eyebrow")}</Eyebrow>
           <Heading className="mt-6">{cta("title")}</Heading>
           <p className="mt-6 text-xl">{cta("text")}</p>
@@ -202,7 +203,6 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           />
         </div>
         <Reveal className="flex flex-col justify-center px-6 py-24 sm:px-12 lg:px-20 xl:px-28">
-          <Emblem className="mb-8" />
           <Eyebrow>{t("history.eyebrow")}</Eyebrow>
           <Heading className="mt-6">{t("history.title")}</Heading>
           <p className="text-ivory mt-10 max-w-md font-serif text-xl leading-relaxed">

@@ -33,19 +33,6 @@ export default function HomeHero() {
           {t("cta")}
         </a>
       </div>
-
-      <div className="flex items-center gap-3 pb-[4svh]">
-        <Image
-          src="/riksvapnet.webp"
-          alt=""
-          width={64}
-          height={64}
-          className="size-9 md:size-11"
-        />
-        <p className="font-sans text-[0.58rem] leading-relaxed tracking-[0.2em] uppercase md:text-[0.625rem] md:tracking-[0.22em]">
-          {t("eyebrow")}
-        </p>
-      </div>
     </section>
   );
 }

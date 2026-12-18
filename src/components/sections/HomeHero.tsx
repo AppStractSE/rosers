@@ -18,32 +18,38 @@ export default function HomeHero() {
       {/* A soft fade at the foot only, so the type reads; the photo stays clean. */}
       <div
         aria-hidden
-        className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-ink-950/85 via-ink-950/40 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-ink-950/90 via-ink-950/45 to-transparent"
       />
 
-      <div className="container-luxe relative pb-12 md:pb-16">
+      <div className="container-luxe relative pb-8 md:pb-10">
         <h1
           className="animate-fade-up max-w-[18ch] font-serif text-[2.75rem] leading-[1.02] font-extralight tracking-[-0.01em] text-balance text-gold sm:text-6xl md:text-7xl xl:text-[5.5rem]"
-          style={{ animationDelay: "500ms" }}
+          style={{ animationDelay: "550ms" }}
         >
           {t("lead")}
         </h1>
 
-        <div
-          className="animate-fade-up mt-10 flex flex-col gap-6 border-t border-gold/20 pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-14"
-          style={{ animationDelay: "800ms" }}
+        <p
+          className="animate-fade-up mt-6 max-w-lg font-serif text-lg leading-relaxed text-ivory md:text-xl"
+          style={{ animationDelay: "700ms" }}
         >
-          <div className="flex items-center gap-4">
-            <Image
-              src="/riksvapnet.webp"
-              alt=""
-              width={40}
-              height={40}
-              className="h-10 w-auto"
-            />
-            <p className="eyebrow">{t("eyebrow")}</p>
-          </div>
-          <ButtonLink href="/contact">{t("primaryCta")}</ButtonLink>
+          {t("text")}
+        </p>
+
+        <ButtonLink href="/contact" className="animate-fade-up mt-10">
+          {t("cta")}
+        </ButtonLink>
+
+        {/* Royal warrant, closing the hero. */}
+        <div className="animate-fade-up mt-16 flex items-center gap-3 md:mt-20">
+          <Image
+            src="/riksvapnet.webp"
+            alt=""
+            width={32}
+            height={32}
+            className="h-8 w-auto"
+          />
+          <p className="eyebrow">{t("eyebrow")}</p>
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 "use client";
 
+import { linkClass } from "@/components/ui/ButtonLink";
 import { cn } from "@/lib/cn";
 import { contact } from "@/lib/site";
 import { Check } from "lucide-react";
@@ -232,7 +233,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-fit border-b border-gold/50 pb-2 font-sans text-xs tracking-[0.24em] text-gold uppercase transition-colors duration-500 hover:border-brass hover:text-brass disabled:opacity-60"
+          className={cn(linkClass, "w-fit disabled:opacity-60")}
         >
           {isSubmitting ? t("sending") : t("submit")}
         </button>

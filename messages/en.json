@@ -24,8 +24,9 @@
   "Home": {
     "hero": {
       "lead": "Gastronomy for royal occasions.",
-      "eyebrow": "Purveyor to the Royal Court of Sweden",
-      "primaryCta": "Plan your event"
+      "text": "Catering and events for six to 40,000 guests, in Sweden and abroad.",
+      "cta": "Contact us",
+      "eyebrow": "Purveyor to the Royal Court of Sweden"
     },
     "intro": {
       "eyebrow": "Who we are",

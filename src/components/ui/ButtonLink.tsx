@@ -10,9 +10,9 @@ interface Props {
   className?: string;
 }
 
-/** Clean text link with a thin rule underneath: the site's only button style. */
+/** Text link over a faint rule; on hover a gold line draws in from the left. The site's only button style. */
 export const linkClass =
-  "inline-block border-b border-gold/50 pb-2 font-sans text-xs tracking-[0.24em] text-gold uppercase transition-colors duration-500 ease-luxe hover:border-brass hover:text-brass";
+  "relative inline-block border-b border-gold/30 pb-2 font-sans text-xs tracking-[0.24em] text-gold uppercase after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-right after:scale-x-0 after:bg-gold after:transition-transform after:duration-700 after:ease-luxe hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100";
 
 export function ButtonLink({ href, children, className }: Props) {
   return (

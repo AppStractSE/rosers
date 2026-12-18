@@ -1,6 +1,7 @@
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
 import HomeHero from "@/components/sections/HomeHero";
+import Ornament from "@/components/ui/Ornament";
 import Royalty from "@/components/sections/Royalty";
 import Testimonials from "@/components/sections/Testimonials";
 import { ArrowLink } from "@/components/ui/ButtonLink";
@@ -74,6 +75,8 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           </ArrowLink>
         </Reveal>
       </section>
+      <Ornament className="container-luxe pt-24 md:pt-36" />
+
 
       {/* Services: two full-height photos side by side */}
       <section className="pt-32 md:pt-52">
@@ -111,7 +114,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <div className="h-32 md:h-52" />
+      <Ornament className="container-luxe py-24 md:py-36" />
 
       <Royalty />
 
@@ -173,6 +176,8 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           </ArrowLink>
         </Reveal>
       </section>
+
+      <Ornament className="container-luxe pt-24 md:pt-36" />
 
       <Testimonials />
 

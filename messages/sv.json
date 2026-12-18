@@ -24,8 +24,9 @@
   "Home": {
     "hero": {
       "lead": "Gastronomi för kungliga tillfällen.",
-      "eyebrow": "Kunglig hovleverantör",
-      "primaryCta": "Planera ert evenemang"
+      "text": "Catering och evenemang för sex till 40 000 gäster, i Sverige och utomlands.",
+      "cta": "Kontakta oss",
+      "eyebrow": "Kunglig hovleverantör"
     },
     "intro": {
       "eyebrow": "Vilka vi är",

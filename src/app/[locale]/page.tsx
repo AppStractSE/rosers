@@ -111,15 +111,8 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       </div>
 
       {/* Featured events: edge-to-edge grid */}
-      <section className="pt-28 md:pt-40">
+      <section aria-label={t("featured.title")} className="pt-28 md:pt-40">
         <Emblem className="mx-auto mb-8" />
-        <Reveal className="container-luxe mb-16 flex flex-col items-center text-center md:mb-24">
-          <Eyebrow>{t("featured.eyebrow")}</Eyebrow>
-          <Heading className="mx-auto mt-6 max-w-3xl">
-            {t("featured.title")}
-          </Heading>
-          <SwellRule className="mt-10" />
-        </Reveal>
         <div className="grid gap-y-16 md:grid-cols-2 md:gap-y-24">
           {featured.map((event) => (
             <Link

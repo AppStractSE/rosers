@@ -12,9 +12,9 @@ export default function Ornament({ className }: { className?: string }) {
       <Image
         src="/rosers_logo.svg"
         alt=""
-        width={48}
-        height={48}
-        className="size-11 md:size-12"
+        width={96}
+        height={96}
+        className="size-20 md:size-24"
       />
     </div>
   );

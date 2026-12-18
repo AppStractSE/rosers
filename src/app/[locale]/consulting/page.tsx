@@ -57,7 +57,6 @@ export default function ConsultingPage({
           {items.map((item, i) => (
             <FeatureRow
               key={item.title}
-              index={i + 1}
               eyebrow={item.subtitle}
               title={item.title}
               text={item.text}

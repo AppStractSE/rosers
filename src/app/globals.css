@@ -234,56 +234,44 @@
   /* Fade the edges of the photograph into the page, keeping the subject clear. */
   .hero-photo {
     position: absolute;
-    inset: 0 0 0 13%;
+    inset: 0;
     mask-image:
-      linear-gradient(to right, transparent, #0002 28%, black 60%),
-      linear-gradient(to bottom, #0002, black 28% 72%, #0003);
+      radial-gradient(
+        ellipse 52% 39% at 22% 51%,
+        #0004 27%,
+        #0006 46%,
+        black 100%
+      ),
+      linear-gradient(to bottom, #0004, black 25% 80%, #0006);
     mask-composite: intersect;
   }
 
   .hero-photo img {
-    object-position: 55% center;
+    object-position: left center;
     animation-duration: 1.25s;
-  }
-
-  .hero-photo img[data-slide="1"] {
-    left: auto !important;
-    width: 70% !important;
-    object-position: center 63%;
-    mask-image: linear-gradient(to right, transparent, black 35%);
   }
 
   @media (max-aspect-ratio: 1/1), (max-width: 767px) {
     .hero {
-      grid-template-rows: 1fr auto auto;
+      grid-template-rows: auto 1fr auto;
     }
 
     .hero-photo {
       position: relative;
       inset: auto;
-      min-height: 45svh;
-      margin: 0 -5vw -3rem;
+      height: min(69vw, 48svh);
+      margin: 3.5rem -5vw -2rem;
       mask-image: linear-gradient(
         to bottom,
-        #0002,
-        #0004 14%,
-        black 31% 42%,
+        transparent,
+        black 23% 60%,
         transparent 95%
       );
     }
 
-    .hero-photo img {
-      object-position: 65% center;
-    }
-
-    .hero-photo img[data-slide="1"] {
-      width: 100% !important;
-      mask-image: none;
-    }
-
     .hero-copy {
-      align-self: end;
-      padding: 0 0 7svh;
+      align-self: center;
+      padding: 1rem 0 5svh;
     }
 
     .hero h1 {

@@ -15,7 +15,7 @@ export function pageMetadata({
   href,
   title,
   description,
-  image = "/hero-image-about.webp",
+  image = "/hero-image-homepage.webp",
 }: {
   locale: Locale;
   href: Href;

@@ -157,7 +157,7 @@ export default function HistoryDial({
                   x2={CX}
                   y1={CY - R}
                   y2={CY - R + 26}
-                  stroke={i === index ? "var(--color-gold)" : "currentColor"}
+                  stroke={i === index ? "var(--color-gold)" : "var(--color-brass)"}
                   strokeOpacity={i === index ? 1 : 0.5}
                   strokeWidth={1.5}
                 />
@@ -166,8 +166,8 @@ export default function HistoryDial({
                   y={CY - R - 22}
                   textAnchor="middle"
                   className={cn(
-                    "font-sans text-[22px] tracking-[0.12em] transition-[fill,opacity] duration-700",
-                    i === index ? "fill-paper" : "fill-paper/45 hover:fill-paper/80",
+                    "font-serif text-[26px] transition-[fill,opacity] duration-700",
+                    i === index ? "fill-gold" : "fill-ivory/45 hover:fill-ivory/80",
                   )}
                 >
                   {it.year}
@@ -176,13 +176,13 @@ export default function HistoryDial({
             ))}
           </g>
           {/* Fixed pointer */}
-          <circle cx={CX} cy={CY - R} r={7} fill="var(--color-fuchsia)" />
+          <circle cx={CX} cy={CY - R} r={7} fill="var(--color-gold)" />
           <line
             x1={CX}
             x2={CX}
             y1={CY - R}
             y2={CY - R + 34}
-            stroke="var(--color-fuchsia)"
+            stroke="var(--color-gold)"
             strokeWidth={2}
           />
         </svg>
@@ -191,18 +191,18 @@ export default function HistoryDial({
         <div
           key={index}
           aria-live={running ? "off" : "polite"}
-          className="relative -mt-[38%] animate-fade-in px-2 text-center md:absolute md:inset-x-0 md:top-[30%] md:mt-0 md:px-6"
+          className="relative -mt-[38%] animate-fade-up px-2 text-center md:absolute md:inset-x-0 md:top-[30%] md:mt-0 md:px-6"
         >
-          <p className="font-sans text-[0.6875rem] font-medium tracking-[0.24em] text-paper/50 uppercase tabular-nums">
+          <p className="font-sans text-[0.6875rem] font-medium tracking-[0.24em] text-brass uppercase tabular-nums">
             {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
           </p>
-          <p className="mt-3 font-sans text-[4.5rem] leading-none font-normal tracking-[0.02em] sm:text-[6rem] lg:text-[7.5rem]">
+          <p className="mt-3 font-serif text-[5rem] leading-none font-extralight text-gold sm:text-[6.5rem] lg:text-[8rem]">
             {item.year}
           </p>
-          <h3 className="headline mt-6 text-lg text-gold md:text-xl">
+          <h3 className="mt-5 font-serif text-2xl font-light text-ivory md:text-3xl">
             {item.title}
           </h3>
-          <p className="mx-auto mt-4 max-w-xl font-serif text-xl leading-normal text-paper/75">
+          <p className="mx-auto mt-4 max-w-xl font-serif text-xl leading-relaxed text-ivory/75">
             {item.text}
           </p>
         </div>
@@ -228,7 +228,7 @@ export default function HistoryDial({
             <ChevronRight className="size-4" strokeWidth={1.25} />
           </ControlButton>
         </div>
-        <div className="h-px w-40 bg-paper/15">
+        <div className="h-px w-40 bg-ivory/15">
           <div
             key={`${index}-${playing}`}
             onAnimationEnd={() => go(index + 1)}
@@ -270,7 +270,7 @@ function ControlButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="grid size-11 place-items-center rounded-full border border-paper/25 text-paper/80 transition-colors hover:border-gold hover:text-gold"
+      className="grid size-11 place-items-center rounded-full border border-brass/40 text-ivory/80 transition-colors hover:border-gold hover:text-gold"
     >
       {children}
     </button>

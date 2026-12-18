@@ -1,29 +1,29 @@
 "use client";
 
 import { Link, usePathname } from "@/i18n/navigation";
-import type { StaticPathname } from "@/i18n/routing";
+import type { Pathname } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
-import { contact } from "@/lib/site";
+import { contact, socials } from "@/lib/site";
+import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import Crest from "./Crest";
 import LocaleSwitcher from "./LocaleSwitcher";
+import SocialIcon from "./SocialIcon";
 
 const navItems = [
   { href: "/events", key: "events" },
   { href: "/consulting", key: "consulting" },
   { href: "/about", key: "about" },
-] as const satisfies ReadonlyArray<{ href: StaticPathname; key: string }>;
+] as const satisfies ReadonlyArray<{ href: Pathname; key: string }>;
 
-const navLink =
-  "font-sans text-[0.75rem] font-medium tracking-[0.18em] uppercase transition-colors duration-300 hover:text-gold";
-
-function Brand() {
+function Wordmark({ tagline }: { tagline: string }) {
   return (
-    <Link href="/" className="flex items-center gap-3" aria-label="Rosers">
-      <Crest priority className="size-10 md:size-11" />
-      <span className="font-sans text-[1.0625rem] font-medium tracking-[0.32em] uppercase md:text-[1.1875rem]">
+    <Link href="/" className="group flex flex-col items-center leading-none">
+      <span className="font-serif text-[1.65rem] font-light tracking-[0.28em] text-gold uppercase md:text-[2rem]">
         Rosers
+      </span>
+      <span className="mt-1.5 font-sans text-[0.5rem] tracking-[0.42em] text-brass uppercase md:text-[0.5625rem]">
+        {tagline}
       </span>
     </Link>
   );
@@ -32,7 +32,15 @@ function Brand() {
 export default function Header() {
   const t = useTranslations("Nav");
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Close the menu on navigation.
   const [lastPathname, setLastPathname] = useState(pathname);
@@ -48,42 +56,71 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`);
-
   return (
     <>
       <a
         href="#main"
-        className="sr-only z-60 bg-ink px-4 py-2 font-sans text-xs text-paper focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        className="sr-only z-60 bg-gold px-4 py-2 font-sans text-xs text-ink-900 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
       >
         {t("skipToContent")}
       </a>
-      <header className="sticky top-0 z-50 border-b border-silver/70 bg-paper/95 backdrop-blur-md">
-        <div className="wrap grid h-20 grid-cols-[1fr_auto_1fr] items-center md:h-24">
-          <nav aria-label={t("menu")} className="hidden items-center gap-10 lg:flex">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className={cn(navLink, isActive(item.href) && "text-gold")}
-              >
-                {t(item.key)}
-              </Link>
-            ))}
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-700 ease-luxe",
+          scrolled && !open
+            ? "border-b border-brass/15 bg-ink-900/80 backdrop-blur-xl"
+            : "border-b border-transparent bg-transparent",
+        )}
+      >
+        {!scrolled && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b from-ink-950/70 to-transparent"
+          />
+        )}
+        <div
+          className={cn(
+            "container-luxe grid grid-cols-[1fr_auto_1fr] items-center transition-[height] duration-700 ease-luxe",
+            scrolled ? "h-18" : "h-22 md:h-26",
+          )}
+        >
+          <nav
+            aria-label={t("menu")}
+            className="hidden items-center gap-9 lg:flex"
+          >
+            {navItems.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "relative py-2 font-sans text-[0.6875rem] tracking-[0.26em] uppercase transition-colors duration-300",
+                    active ? "text-gold" : "text-ivory/80 hover:text-gold",
+                  )}
+                >
+                  {t(item.key)}
+                  <span
+                    className={cn(
+                      "absolute inset-x-0 -bottom-0.5 h-px bg-gold transition-transform duration-500 ease-luxe",
+                      active ? "scale-x-100" : "scale-x-0",
+                    )}
+                  />
+                </Link>
+              );
+            })}
           </nav>
 
-          <div className="col-start-1 lg:col-start-2">
-            <Brand />
+          <div className="col-start-2">
+            <Wordmark tagline={t("tagline")} />
           </div>
 
-          <div className="col-start-3 flex items-center justify-end gap-8">
+          <div className="col-start-3 flex items-center justify-end gap-6">
             <LocaleSwitcher className="hidden lg:flex" />
             <Link
               href="/contact"
-              aria-current={isActive("/contact") ? "page" : undefined}
-              className={cn(navLink, "hidden lg:inline", isActive("/contact") && "text-gold")}
+              className="hidden border border-gold/50 px-5 py-2.5 font-sans text-[0.6875rem] tracking-[0.26em] text-gold uppercase transition-colors duration-500 hover:border-gold hover:bg-gold hover:text-ink-900 lg:inline-block"
             >
               {t("contact")}
             </Link>
@@ -92,14 +129,19 @@ export default function Header() {
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className={cn(navLink, "-mr-2 p-2 lg:hidden")}
+              className="group -mr-2 flex items-center gap-3 p-2 font-sans text-[0.6875rem] tracking-[0.26em] text-ivory uppercase lg:hidden"
             >
-              {t("menu")}
+              <span className="hidden xs:inline">{t("menu")}</span>
+              <span aria-hidden className="flex w-6 flex-col gap-1.5">
+                <span className="h-px w-full bg-current" />
+                <span className="h-px w-2/3 bg-current transition-all duration-500 group-hover:w-full" />
+              </span>
             </button>
           </div>
         </div>
       </header>
 
+      {/* Mobile menu */}
       <div
         id="mobile-menu"
         role="dialog"
@@ -107,41 +149,51 @@ export default function Header() {
         aria-label={t("menu")}
         inert={!open}
         className={cn(
-          "fixed inset-0 z-55 flex flex-col bg-paper transition-[opacity,visibility] duration-500 lg:hidden",
+          "fixed inset-0 z-55 flex flex-col bg-ink-950 transition-[opacity,visibility] duration-700 ease-luxe lg:hidden",
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
-        <div className="wrap flex h-20 items-center justify-between border-b border-silver/70">
-          <Brand />
+        <div className="container-luxe grid h-22 grid-cols-[1fr_auto_1fr] items-center">
+          <div className="col-start-2">
+            <Wordmark tagline={t("tagline")} />
+          </div>
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className={cn(navLink, "-mr-2 p-2")}
+            className="col-start-3 -mr-2 flex items-center justify-self-end gap-3 p-2 font-sans text-[0.6875rem] tracking-[0.26em] text-ivory uppercase"
           >
-            {t("close")}
+            <span className="hidden xs:inline">{t("close")}</span>
+            <X aria-hidden className="size-5" strokeWidth={1} />
           </button>
         </div>
 
-        <nav className="wrap flex flex-1 flex-col justify-center gap-7">
+        <nav className="container-luxe flex flex-1 flex-col justify-center gap-2">
           {[{ href: "/", key: "home" } as const, ...navItems, { href: "/contact", key: "contact" } as const].map(
-            (item) => (
+            (item, i) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
+                style={{ transitionDelay: open ? `${150 + i * 70}ms` : "0ms" }}
                 className={cn(
-                  "headline text-3xl transition-colors hover:text-gold",
-                  pathname === item.href && "text-gold",
+                  "flex items-baseline gap-5 py-2 font-serif text-5xl font-extralight transition-[opacity,transform,color] duration-700 ease-luxe xs:text-6xl",
+                  open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
+                  pathname === item.href
+                    ? "text-gold"
+                    : "text-ivory hover:text-gold",
                 )}
               >
+                <span className="font-sans text-[0.625rem] tracking-[0.2em] text-brass">
+                  0{i + 1}
+                </span>
                 {t(item.key)}
               </Link>
             ),
           )}
         </nav>
 
-        <div className="wrap flex items-end justify-between gap-6 border-t border-silver/70 py-8">
-          <div className="space-y-1 font-serif text-lg">
+        <div className="container-luxe flex flex-wrap items-end justify-between gap-6 border-t border-brass/15 py-8">
+          <div className="space-y-1 font-sans text-xs tracking-wider text-ivory/70">
             <a href={`mailto:${contact.email}`} className="block hover:text-gold">
               {contact.email}
             </a>
@@ -149,7 +201,21 @@ export default function Header() {
               {contact.phone}
             </a>
           </div>
-          <LocaleSwitcher />
+          <div className="flex items-center gap-5">
+            {socials.map((s) => (
+              <a
+                key={s.name}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.name}
+                className="text-ivory/60 transition-colors hover:text-gold"
+              >
+                <SocialIcon name={s.name} className="size-4" />
+              </a>
+            ))}
+            <LocaleSwitcher />
+          </div>
         </div>
       </div>
     </>

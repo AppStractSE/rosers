@@ -1,13 +1,11 @@
-import { EB_Garamond, Jost } from "next/font/google";
+import { Cormorant_Garamond, Jost } from "next/font/google";
 
-// Free stand-ins for the graphic profile's typefaces:
-// Jost for Futura, EB Garamond for Adobe Garamond.
-// To use the licensed fonts, swap these for next/font/local and keep the
-// same CSS variable names.
-export const garamond = EB_Garamond({
+// Free stand-ins for the graphic profile's Garamond and Futura. To use the
+// licensed fonts, swap these for next/font/local with the same variables.
+export const garamond = Cormorant_Garamond({
   subsets: ["latin"],
   variable: "--font-garamond",
-  weight: ["400", "500", "700"],
+  weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -15,7 +13,6 @@ export const garamond = EB_Garamond({
 export const futura = Jost({
   subsets: ["latin"],
   variable: "--font-futura",
-  weight: ["400", "500", "700"],
-  style: ["normal", "italic"],
+  weight: ["300", "400", "700"],
   display: "swap",
 });

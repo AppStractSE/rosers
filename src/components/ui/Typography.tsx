@@ -1,4 +1,48 @@
 import { cn } from "@/lib/cn";
+import type { ReactNode } from "react";
+
+export function Eyebrow({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <p className={cn("eyebrow", className)}>
+      {children}
+    </p>
+  );
+}
+
+export function Heading({
+  as: Tag = "h2",
+  children,
+  className,
+  size = "lg",
+}: {
+  as?: "h1" | "h2" | "h3";
+  children: ReactNode;
+  className?: string;
+  size?: "md" | "lg" | "xl";
+}) {
+  const sizes = {
+    md: "text-3xl md:text-4xl",
+    lg: "text-4xl md:text-5xl xl:text-6xl",
+    xl: "text-5xl sm:text-6xl md:text-7xl xl:text-8xl",
+  };
+  return (
+    <Tag
+      className={cn(
+        "font-serif leading-[1.05] font-extralight tracking-[-0.01em] text-gold",
+        sizes[size],
+        className,
+      )}
+    >
+      {children}
+    </Tag>
+  );
+}
 
 /** Renders text with blank-line separated paragraphs. */
 export function Prose({
@@ -11,7 +55,7 @@ export function Prose({
   return (
     <div
       className={cn(
-        "space-y-5 font-serif text-[1.25rem] leading-[1.6] text-ink-soft md:text-[1.375rem]",
+        "space-y-5 font-serif text-lg leading-relaxed text-ivory/75 md:text-xl",
         className,
       )}
     >
@@ -19,32 +63,5 @@ export function Prose({
         <p key={i}>{paragraph}</p>
       ))}
     </div>
-  );
-}
-
-/** Centered page opening: Futura title with a Garamond italic line under it. */
-export function PageIntro({
-  label,
-  title,
-  lead,
-  className,
-}: {
-  label?: string;
-  title: string;
-  lead?: string;
-  className?: string;
-}) {
-  return (
-    <header className={cn("wrap pt-20 pb-16 text-center md:pt-28 md:pb-20", className)}>
-      {label && <p className="label mb-6 text-gold">{label}</p>}
-      <h1 className="headline mx-auto max-w-4xl text-[2.25rem] leading-[1.1] sm:text-5xl md:text-6xl">
-        {title}
-      </h1>
-      {lead && (
-        <p className="mx-auto mt-7 max-w-2xl font-serif text-[1.375rem] leading-snug text-ink-soft italic md:text-[1.625rem]">
-          {lead}
-        </p>
-      )}
-    </header>
   );
 }

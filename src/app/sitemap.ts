@@ -1,14 +1,14 @@
 import { routing } from "@/i18n/routing";
-import { events } from "@/lib/events";
+import { eventSlugs } from "@/lib/events";
 import { localizedUrl, type Href } from "@/lib/metadata";
 import type { MetadataRoute } from "next";
 
 const pages: Href[] = [
   "/",
   "/events",
-  ...events.map((e) => ({
+  ...eventSlugs.map((slug) => ({
     pathname: "/events/[slug]" as const,
-    params: { slug: e.slug },
+    params: { slug },
   })),
   "/consulting",
   "/about",

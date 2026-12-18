@@ -19,32 +19,38 @@ export default function LocaleSwitcher({ className }: { className?: string }) {
     <div
       role="group"
       aria-label={t("language")}
-      className={cn("flex items-center gap-3 font-sans text-[0.75rem] font-medium tracking-[0.18em] uppercase", className)}
+      className={cn("flex items-center gap-1 font-sans text-xs", className)}
     >
-      {routing.locales.map((lang) => (
-        <button
-          key={lang}
-          type="button"
-          lang={lang}
-          disabled={isPending || lang === locale}
-          aria-current={lang === locale ? "true" : undefined}
-          onClick={() =>
-            startTransition(() => {
-              router.replace(
-                { pathname, params } as Parameters<typeof router.replace>[0],
-                { locale: lang, scroll: false },
-              );
-            })
-          }
-          className={cn(
-            "py-2 uppercase tracking-[inherit] transition-colors",
-            lang === locale
-              ? "text-current underline decoration-gold underline-offset-[6px]"
-              : "opacity-50 hover:opacity-100",
+      {routing.locales.map((lang, i) => (
+        <span key={lang} className="flex items-center gap-1">
+          {i > 0 && (
+            <span aria-hidden className="text-ivory/30">
+              /
+            </span>
           )}
-        >
-          {lang}
-        </button>
+          <button
+            type="button"
+            lang={lang}
+            disabled={isPending || lang === locale}
+            aria-current={lang === locale ? "true" : undefined}
+            onClick={() =>
+              startTransition(() => {
+                router.replace(
+                  { pathname, params } as Parameters<typeof router.replace>[0],
+                  { locale: lang, scroll: false },
+                );
+              })
+            }
+            className={cn(
+              "px-1 py-2 tracking-[0.2em] uppercase transition-colors",
+              lang === locale
+                ? "text-gold"
+                : "text-ivory/50 hover:text-ivory",
+            )}
+          >
+            {lang}
+          </button>
+        </span>
       ))}
     </div>
   );

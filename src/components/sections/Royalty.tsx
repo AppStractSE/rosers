@@ -29,7 +29,6 @@ export default function Royalty({ flush = false }: { flush?: boolean }) {
           <p className="mt-8 max-w-xl font-serif text-lg leading-relaxed text-ivory md:text-xl">
             {t("text")}
           </p>
-          <SwellRule className="mt-12" />
         </div>
       </Reveal>
     </section>

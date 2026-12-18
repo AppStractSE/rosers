@@ -90,7 +90,7 @@ export default function Header() {
             onClick={() => setOpen(true)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="group -ml-2 flex items-center gap-3 justify-self-start p-2 font-sans text-[0.6875rem] font-medium tracking-[0.26em] text-ivory uppercase transition-colors duration-300 hover:text-gold"
+            className="group -ml-2 flex items-center gap-3 justify-self-start p-2 font-sans text-[0.6875rem] font-medium tracking-[0.26em] text-gold uppercase transition-colors duration-300 hover:text-ivory"
           >
             <span aria-hidden className="flex w-6 flex-col gap-1.5">
               <span className="h-px w-full bg-current" />

@@ -1,12 +1,10 @@
 import Reveal from "@/components/Reveal";
-import MenuCard, { SwellRule } from "@/components/ui/MenuCard";
+import { SwellRule } from "@/components/ui/MenuCard";
 import { cn } from "@/lib/cn";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
 /**
- * The royal warrant, set like a printed banquet menu: the arms at the head,
- * swelling rules between the lines, a double frame with scooped corners.
  * `flush`: no own padding or background; surrounding dividers set the rhythm.
  */
 export default function Royalty({ flush = false }: { flush?: boolean }) {
@@ -15,7 +13,7 @@ export default function Royalty({ flush = false }: { flush?: boolean }) {
   return (
     <section className={cn(!flush && "bg-ink-950 py-32 md:py-52")}>
       <Reveal className="container-luxe">
-        <MenuCard className="mx-auto flex max-w-3xl flex-col items-center text-center">
+        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <Image
             src="/riksvapnet.webp"
             alt={t("imageAlt")}
@@ -32,7 +30,7 @@ export default function Royalty({ flush = false }: { flush?: boolean }) {
             {t("text")}
           </p>
           <SwellRule className="mt-12" />
-        </MenuCard>
+        </div>
       </Reveal>
     </section>
   );

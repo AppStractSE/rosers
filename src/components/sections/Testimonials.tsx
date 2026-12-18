@@ -31,7 +31,7 @@ export default function Testimonials() {
       aria-label={t("Home.testimonials.title")}
       className="bg-ink-800 grid lg:min-h-[100svh] lg:grid-cols-2"
     >
-      <div className="relative aspect-4/5 lg:aspect-auto">
+      <div className="relative aspect-4/3 lg:aspect-auto">
         {reviews.map((review, i) => (
           <Image
             key={review.image}

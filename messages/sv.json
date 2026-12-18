@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Event & Gastronomi",
-    "description": "Kunglig hovleverantör sedan 1966. Catering och evenemang för sex till 40 000 gäster, i Sverige och utomlands."
+    "description": "Kunglig hovleverantör. Catering och evenemang för sex till 40 000 gäster, i Sverige och utomlands."
   },
   "Nav": {
     "home": "Hem",
@@ -24,7 +24,7 @@
   "Home": {
     "hero": {
       "lead": "Gastronomi för kungliga tillfällen.",
-      "eyebrow": "Kunglig hovleverantör · Sedan 1966",
+      "eyebrow": "Kunglig hovleverantör",
       "primaryCta": "Planera ert evenemang"
     },
     "intro": {

@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Event & Gastronomy",
-    "description": "Purveyor to the Royal Court of Sweden since 1966. Catering and events for six to 40,000 guests, in Sweden and abroad."
+    "description": "Purveyor to the Royal Court of Sweden. Catering and events for six to 40,000 guests, in Sweden and abroad."
   },
   "Nav": {
     "home": "Home",
@@ -24,7 +24,7 @@
   "Home": {
     "hero": {
       "lead": "Gastronomy for royal occasions.",
-      "eyebrow": "Purveyor to the Royal Court · Since 1966",
+      "eyebrow": "Purveyor to the Royal Court of Sweden",
       "primaryCta": "Plan your event"
     },
     "intro": {

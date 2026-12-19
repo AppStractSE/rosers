@@ -30,7 +30,7 @@
     "intro": {
       "eyebrow": "Who we are",
       "title": "We are Rosers",
-      "text": "The Roser family took over Skara Stadshotell in 1966. That is where Bengt Roser started cooking for others. Today we do catering and events in Sweden and abroad, with a permanent team and chosen specialists for each assignment.",
+      "text": "Rosers is a family business from Skara. Today we provide catering and events in Sweden and abroad, with a permanent team and chosen specialists for every assignment.",
       "cta": "About us"
     },
     "services": {
@@ -43,7 +43,7 @@
           "eyebrow": "Events & catering",
           "title": "Rosers Events",
           "text": "Catering and events for up to 40,000 guests, in Sweden and abroad.",
-          "image": "/hero-image-global-events.webp"
+          "image": "/rosers-global-events.webp"
         },
         {
           "key": "consulting",
@@ -202,13 +202,13 @@
         "title": "Staff",
         "subtitle": "Training",
         "text": "Our chefs work alongside your team on daily routines and help introduce new dishes.",
-        "image": "/staff001.webp"
+        "image": "/photos/chefs-three.webp"
       },
       {
         "title": "Logistics",
         "subtitle": "Purchasing and stock",
         "text": "We review purchasing, deliveries and stock levels against your menu and guest numbers.",
-        "image": "/event005.webp"
+        "image": "/hero-rosers-consulting.webp"
       }
     ]
   },
@@ -273,7 +273,7 @@
           "year": "Today",
           "title": "Purveyor to the Royal Court",
           "text": "We cater for gatherings of six people and events with up to 40,000 guests.",
-          "image": "/event003.webp"
+          "image": "/royal-serving.webp"
         }
       ],
       "controls": {
@@ -371,13 +371,13 @@
       "quote": "Rosers does its part behind the scenes in the kitchen and in front of the stage in the restaurant, while I perform my magic on stage.",
       "name": "Joe Labero",
       "role": "Illusionist",
-      "image": "/hero-image-what-we-do.webp"
+      "image": "/hero-image-about.webp"
     },
     {
       "quote": "Over the years I have come to place the greatest trust in the brothers Stig and Bengt from the small town of Skara, who keep both feet firmly on the ground.",
       "name": "Lasse Kronér",
       "role": "TV host & entrepreneur",
-      "image": "/hero-image-concept.webp"
+      "image": "/hero-image-our-history.webp"
     }
   ]
 }

@@ -30,7 +30,7 @@
     "intro": {
       "eyebrow": "Vilka vi är",
       "title": "Vi är Rosers",
-      "text": "Familjen Roser tog över Skara Stadshotell 1966. Där började Bengt Roser laga mat för andra. I dag gör vi catering och evenemang i Sverige och utomlands, med ett fast team och utvalda specialister för varje uppdrag.",
+      "text": "Rosers är ett familjeföretag från Skara. I dag gör vi catering och evenemang i Sverige och utomlands, med ett fast team och utvalda specialister för varje uppdrag.",
       "cta": "Om oss"
     },
     "services": {
@@ -43,7 +43,7 @@
           "eyebrow": "Event & catering",
           "title": "Rosers Evenemang",
           "text": "Catering och evenemang för upp till 40 000 gäster, i Sverige och utomlands.",
-          "image": "/hero-image-global-events.webp"
+          "image": "/rosers-global-events.webp"
         },
         {
           "key": "consulting",
@@ -202,13 +202,13 @@
         "title": "Personal",
         "subtitle": "Utbildning",
         "text": "Våra kockar handleder kökspersonalen i det dagliga arbetet och när nya rätter kommer på menyn.",
-        "image": "/staff001.webp"
+        "image": "/photos/chefs-three.webp"
       },
       {
         "title": "Logistik",
         "subtitle": "Inköp och lager",
         "text": "Vi ser över inköp, leveranser och lager utifrån menyn och antalet gäster.",
-        "image": "/event005.webp"
+        "image": "/hero-rosers-consulting.webp"
       }
     ]
   },
@@ -273,7 +273,7 @@
           "year": "I dag",
           "title": "Kunglig hovleverantör",
           "text": "Vi ordnar catering och evenemang för sällskap från sex personer till 40 000 gäster.",
-          "image": "/event003.webp"
+          "image": "/royal-serving.webp"
         }
       ],
       "controls": {
@@ -371,13 +371,13 @@
       "quote": "Rosers gör sin del bakom scenen i köket och framför scenen i restaurangen, och jag utför min magi på scenen.",
       "name": "Joe Labero",
       "role": "Illusionist",
-      "image": "/hero-image-what-we-do.webp"
+      "image": "/hero-image-about.webp"
     },
     {
       "quote": "Genom åren har jag fått den största tillit till bröderna Stig och Bengt från den lilla staden Skara, där de står med båda fötterna på jorden.",
       "name": "Lasse Kronér",
       "role": "Programledare & entreprenör",
-      "image": "/hero-image-concept.webp"
+      "image": "/hero-image-our-history.webp"
     }
   ]
 }

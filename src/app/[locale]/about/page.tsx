@@ -7,7 +7,6 @@ import HistoryDial, {
 } from "@/components/sections/HistoryDial";
 import IntroSplit from "@/components/sections/IntroSplit";
 import PageHero from "@/components/sections/PageHero";
-import Royalty from "@/components/sections/Royalty";
 import { Heading } from "@/components/ui/Typography";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
@@ -64,24 +63,10 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
         text={t("intro.text")}
       />
 
-      {/* Team */}
-      <section className="container-luxe space-y-16 pb-20 md:space-y-28 md:pb-32">
-        {team.map((item, i) => (
-          <FeatureRow
-            key={item.title}
-            eyebrow={item.subtitle}
-            title={item.title}
-            text={item.text}
-            image={item.image}
-            reverse={i % 2 === 1}
-          />
-        ))}
-      </section>
-
       {/* History timeline */}
       <section
         id="history"
-        className="border-brass/15 bg-ink-850 overflow-hidden border-t py-16 md:py-28"
+        className="border-brass/15 bg-ink-850 overflow-hidden border-y py-16 md:py-28"
       >
         <div className="container-luxe">
           <Reveal className="max-w-3xl">
@@ -105,7 +90,19 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
         </div>
       </section>
 
-      <Royalty />
+      {/* Team */}
+      <section className="container-luxe space-y-16 py-20 md:space-y-28 md:py-32">
+        {team.map((item, i) => (
+          <FeatureRow
+            key={item.title}
+            eyebrow={item.subtitle}
+            title={item.title}
+            text={item.text}
+            image={item.image}
+            reverse={i % 2 === 1}
+          />
+        ))}
+      </section>
 
       <CtaBand />
     </>

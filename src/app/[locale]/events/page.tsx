@@ -12,7 +12,6 @@ import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Image from "next/image";
 import { use } from "react";
 
 interface Pillar {
@@ -60,37 +59,32 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
         text={t("intro.text")}
       />
 
-      {/* Pillars: three photos edge to edge */}
-      <section className="grid md:grid-cols-3">
-        {pillars.map((pillar) => (
-          <div key={pillar.title}>
-            <div className="relative aspect-5/4 md:aspect-auto md:h-[min(39vw,65svh)]">
-              <Image
-                src={pillar.image}
-                alt=""
-                fill
-                sizes="(min-width: 768px) 33vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="px-6 pt-7 pb-12 text-center md:px-5 md:pb-0 lg:px-10 lg:pt-10">
-              <h3 className="text-gold font-serif text-3xl font-extralight">
-                {pillar.title}
-              </h3>
-              <p className="text-ivory mx-auto mt-4 max-w-sm font-serif text-lg leading-relaxed">
-                {pillar.text}
-              </p>
-            </div>
-          </div>
-        ))}
-      </section>
-
-      <section id="projects" className="pt-12 pb-20 md:py-32">
+      <section id="projects" className="pt-12 md:pt-24">
         <Reveal className="mb-9 px-6 md:mb-16 md:px-[5vw]">
           <Heading>{t("showcase.title")}</Heading>
         </Reveal>
         <EventGallery items={items} panorama="pyeongchang-2018" />
       </section>
+
+      {/* How we work: three short columns of text after the photographs,
+          each under a hairline, like the courses on a menu. */}
+      <section className="container-luxe grid gap-12 py-24 md:grid-cols-3 md:gap-10 md:py-36 lg:gap-16">
+        {pillars.map((pillar, i) => (
+          <Reveal
+            key={pillar.title}
+            delay={i * 120}
+            className="border-brass/30 border-t pt-8"
+          >
+            <h3 className="text-gold font-serif text-3xl font-extralight">
+              {pillar.title}
+            </h3>
+            <p className="text-ivory mt-4 max-w-sm font-serif text-lg leading-relaxed">
+              {pillar.text}
+            </p>
+          </Reveal>
+        ))}
+      </section>
+
       <CtaBand />
     </>
   );

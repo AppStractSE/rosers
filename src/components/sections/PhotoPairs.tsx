@@ -1,5 +1,6 @@
 import Reveal from "@/components/Reveal";
 import { Heading, Prose } from "@/components/ui/Typography";
+import { cn } from "@/lib/cn";
 import Image from "next/image";
 
 export interface PhotoPairItem {
@@ -9,19 +10,41 @@ export interface PhotoPairItem {
   image: string;
 }
 
-/** Photos two by two, each with its copy underneath. */
-export default function PhotoPairs({ items }: { items: PhotoPairItem[] }) {
+/** Photos side by side, two or three across, each with its copy underneath. */
+export default function PhotoPairs({
+  items,
+  columns = 2,
+}: {
+  items: PhotoPairItem[];
+  columns?: 2 | 3;
+}) {
   return (
-    <div className="grid gap-16 md:grid-cols-2 md:gap-x-12 md:gap-y-24 lg:gap-x-20">
+    <div
+      className={cn(
+        "grid gap-16 md:gap-x-12 md:gap-y-24",
+        columns === 3
+          ? "md:grid-cols-3 lg:gap-x-14"
+          : "md:grid-cols-2 lg:gap-x-20",
+      )}
+    >
       {items.map((item, i) => (
-        <Reveal key={item.title} delay={(i % 2) * 120}>
+        <Reveal key={item.title} delay={(i % columns) * 120}>
           <article>
-            <div className="bg-ink-800 relative aspect-4/3 overflow-hidden">
+            <div
+              className={cn(
+                "bg-ink-800 relative overflow-hidden",
+                columns === 3 ? "aspect-4/5" : "aspect-4/3",
+              )}
+            >
               <Image
                 src={item.image}
                 alt={item.title}
                 fill
-                sizes="(min-width: 768px) 45vw, 100vw"
+                sizes={
+                  columns === 3
+                    ? "(min-width: 768px) 30vw, 100vw"
+                    : "(min-width: 768px) 45vw, 100vw"
+                }
                 className="object-cover"
               />
             </div>

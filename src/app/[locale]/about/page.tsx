@@ -63,7 +63,7 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
       />
 
       {/* What we do */}
-      <section className="container-luxe pb-20 md:pb-32">
+      <section className="container-luxe py-20 md:py-32">
         <Reveal>
           <Heading>{t("whatWeDo.title")}</Heading>
         </Reveal>

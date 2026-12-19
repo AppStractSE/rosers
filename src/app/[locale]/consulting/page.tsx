@@ -1,6 +1,6 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import CtaBand from "@/components/sections/CtaBand";
-import FeatureRow from "@/components/sections/FeatureRow";
+import PhotoPairs from "@/components/sections/PhotoPairs";
 import IntroSplit from "@/components/sections/IntroSplit";
 import PageHero from "@/components/sections/PageHero";
 import type { Locale } from "@/i18n/routing";
@@ -54,19 +54,8 @@ export default function ConsultingPage({
         image={{ src: t("intro.image"), alt: t("intro.imageAlt") }}
       />
 
-      <section className="bg-ink-850 py-16 md:py-28">
-        <div className="container-luxe space-y-16 md:space-y-28">
-          {items.map((item, i) => (
-            <FeatureRow
-              key={item.title}
-              eyebrow={item.subtitle}
-              title={item.title}
-              text={item.text}
-              image={item.image}
-              reverse={i % 2 === 1}
-            />
-          ))}
-        </div>
+      <section className="container-luxe py-20 md:py-32">
+        <PhotoPairs items={items} columns={3} />
       </section>
 
       <CtaBand consulting />

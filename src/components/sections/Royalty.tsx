@@ -39,7 +39,7 @@ export default function Royalty({ flush = false }: { flush?: boolean }) {
           <p
             className={cn(
               paragraph,
-              "mt-10 first-letter:text-gold first-letter:float-left first-letter:mt-1 first-letter:mr-3 first-letter:font-serif first-letter:text-7xl first-letter:leading-[0.8] first-letter:font-extralight",
+              "first-letter:text-gold mt-10 first-letter:float-left first-letter:mt-1 first-letter:mr-3 first-letter:font-serif first-letter:text-7xl first-letter:leading-[0.8] first-letter:font-extralight",
             )}
           >
             {first}

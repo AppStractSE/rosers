@@ -104,7 +104,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
 
       <section
         aria-label={t("services.title")}
-        className="grid md:grid-cols-2 md:gap-px"
+        className="grid md:grid-cols-2 md:gap-1"
       >
         {services.map((service) => (
           <Link

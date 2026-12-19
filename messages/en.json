@@ -69,10 +69,11 @@
     }
   },
   "Royalty": {
-    "title": "Purveyor to the Royal Court of Sweden",
+    "eyebrow": "Purveyor to the Royal Court of Sweden",
+    "title": "A distinction of the highest rank",
     "paragraphs": [
-      "Rosers has provided catering and service to the Swedish Royal Court for many years.",
-      "Our work includes the wedding of Prince Carl Philip and Princess Sofia in 2015."
+      "Being appointed Purveyor to the Royal Court is an honour that speaks of quality, tradition and trust. With decades of experience in gastronomy and event catering, we are proud to serve food of the highest standard at royal occasions.",
+      "With carefully chosen ingredients and uncompromising craft we create memorable meals – tradition and innovation together, worthy of the most prestigious occasions."
     ],
     "imageAlt": "The Swedish coat of arms – Purveyor to the Royal Court"
   },

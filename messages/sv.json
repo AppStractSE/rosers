@@ -69,10 +69,11 @@
     }
   },
   "Royalty": {
-    "title": "Kunglig hovleverantör",
+    "eyebrow": "Kunglig hovleverantör",
+    "title": "En utmärkelse av högsta rang",
     "paragraphs": [
-      "Rosers har under många år levererat mat och service till det svenska hovet.",
-      "Bland uppdragen finns prins Carl Philips och prinsessan Sofias bröllop 2015."
+      "Att bli utsedd till Kunglig Hovleverantör är en ära som vittnar om kvalitet, tradition och förtroende. Med årtionden av erfarenhet inom gastronomi och eventcatering är vi stolta över att få leverera matupplevelser av högsta klass till kungliga sammanhang.",
+      "Genom noggrant utvalda råvaror och ett kompromisslöst hantverk skapar vi minnesvärda måltider – en kombination av tradition och innovation, värdig de mest prestigefyllda tillställningarna."
     ],
     "imageAlt": "Riksvapnet – Kunglig hovleverantör"
   },

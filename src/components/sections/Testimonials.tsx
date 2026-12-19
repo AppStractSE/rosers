@@ -41,10 +41,7 @@ export default function Testimonials() {
       aria-label={t("Home.testimonials.title")}
       className="bg-ink-850 grid lg:min-h-[min(85svh,54vw)] lg:grid-cols-2"
     >
-      <h2 className="eyebrow bg-ink-900 px-[max(1.25rem,5vw)] pb-6 md:hidden">
-        {t("Home.testimonials.title")}
-      </h2>
-      <div className="relative aspect-4/3 lg:order-2 lg:aspect-auto">
+      <div className="relative hidden aspect-4/3 md:block lg:order-2 lg:aspect-auto">
         {reviews.map(
           (review, i) =>
             near(i) && (
@@ -64,6 +61,12 @@ export default function Testimonials() {
       </div>
 
       <div className="flex flex-col justify-center px-[max(1.25rem,5vw)] py-12 lg:py-20 lg:pr-20 xl:pr-28">
+        <span
+          aria-hidden="true"
+          className="text-gold -ml-1 h-14 font-serif text-[5.5rem] leading-none font-light md:hidden"
+        >
+          {open}
+        </span>
         <div className="mb-12 hidden w-fit flex-wrap items-center gap-x-6 gap-y-1 md:flex">
           {reviews.map((review, i) => (
             <button
@@ -96,10 +99,10 @@ export default function Testimonials() {
                     : "pointer-events-none opacity-0",
                 )}
               >
-                <blockquote className="text-gold mb-4 font-serif text-[clamp(1.75rem,2.9vw,3.25rem)] leading-[1.14] font-extralight tracking-[-0.012em] text-pretty md:mb-7">
-                  {open}
+                <blockquote className="text-ivory mb-5 font-serif text-[clamp(1.625rem,7.2vw,2rem)] leading-[1.2] font-light tracking-[-0.012em] text-pretty md:mb-7 md:text-[clamp(1.75rem,2.9vw,3.25rem)] md:leading-[1.14] md:font-extralight md:text-gold">
+                  <span className="hidden md:inline">{open}</span>
                   {review.quote}
-                  {close}
+                  <span className="hidden md:inline">{close}</span>
                 </blockquote>
                 <figcaption className="row-span-2 grid grid-rows-subgrid">
                   <span className="eyebrow self-center pr-22">{review.name}</span>

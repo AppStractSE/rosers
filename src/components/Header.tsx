@@ -37,13 +37,21 @@ function Wordmark({ onClick }: { onClick?: () => void }) {
     <Link
       onClick={onClick}
       href="/"
-      className="text-gold flex flex-col items-center pt-1 leading-none uppercase"
+      className="text-gold flex w-fit flex-col items-stretch pt-1 leading-none uppercase"
     >
-      <span className="font-serif text-[1.65rem] font-light tracking-[0.055em] md:text-[2.6rem]">
+      {/* The negative margin takes back the tracking after the last S, so
+          the tagline below can run edge to edge with the name. */}
+      <span className="-mr-[0.055em] font-serif text-[1.65rem] font-light tracking-[0.055em] md:text-[2.6rem]">
         Rosers
       </span>
-      <span className="text-brass font-sans text-[0.5rem] tracking-[0.18em] whitespace-nowrap md:text-[0.5rem] md:tracking-[0.45em]">
-        {t("tagline")}
+      <span className="sr-only">{t("tagline")}</span>
+      <span
+        aria-hidden
+        className="text-brass flex justify-between font-sans text-[0.5rem] whitespace-pre"
+      >
+        {Array.from(t("tagline")).map((ch, i) => (
+          <span key={i}>{ch}</span>
+        ))}
       </span>
     </Link>
   );

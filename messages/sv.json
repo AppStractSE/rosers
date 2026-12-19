@@ -81,7 +81,7 @@
   "Cta": {
     "eyebrow": "Kontakt",
     "title": "Berätta om ert evenemang",
-    "text": "Vi svarar personligen, oftast samma dag.",
+    "text": "Vi svarar personligen.",
     "button": "Kontakta oss",
     "consulting": "Berätta om ert kök"
   },
@@ -118,9 +118,9 @@
       {
         "slug": "volvo-ocean-race",
         "title": "Volvo Ocean Race",
-        "subtitle": "Svenska och franska paviljongen",
+        "subtitle": "2008–09 och 2011–12",
         "image": "/volvo-ocean-race-cape-town.webp",
-        "description": "Vi ansvarade för mat och dryck i den svenska och den franska paviljongen vid alla hamnstopp. Personal och utrustning flyttades från hamn till hamn, och vid varje stopp anställde vi lokal personal och handlade av lokala leverantörer.\n\nPaviljongerna serverade allt från enkla rätter till exklusiva menyer. Den svenska paviljongen blev känd för sina klassiker, som köttbullar och sill."
+        "description": "Under Volvo Ocean Race 2008–09 drev vi restaurangen och baren i den svenska paviljongen, hamn för hamn från Alicante via Kapstaden, Indien, Singapore och Kina till Brasilien, USA, Irland och Stockholm. Ett tjugotal av våra egna medarbetare följde med, och i varje hamn anställde vi lokal personal och handlade av lokala leverantörer.\n\nI loppet 2011–12 hade vi hand om mat och dryck i både den svenska och en fransk paviljong vid samtliga hamnstopp. Två likadana kök och restauranger byggdes upp och skickades omlott mellan hamnarna, så att det ena var på plats när det andra packades ihop.\n\nDen svenska paviljongen blev känd för sina klassiker, som köttbullar och sill."
       },
       {
         "slug": "victoria-daniel",
@@ -139,9 +139,9 @@
       {
         "slug": "saab-gripen",
         "title": "SAAB & Flygvapnet",
-        "subtitle": "Gripencentrum, Farnborough och Le Bourget",
+        "subtitle": "Gripencentrum, flygutställningar och Flygvapnet 80 år",
         "image": "/saab-gripen.webp",
-        "description": "Vid invigningen av Gripencentrum på F7 Såtenäs serverade vi lunch för kungaparet och närmare tusen gäster, i en av flottiljens hangarer.\n\nPå flygutställningarna i Farnborough och Le Bourget har vi skött cateringen i de svenska företagens paviljonger, från middagar till luncher."
+        "description": "Den 9 juni 1996 invigdes Gripencentrum på F 7 i Såtenäs. Vi serverade lunch för kungaparet och över 400 gäster i en av flottiljens hangarer. Det blev början på ett långt samarbete med Saab och Flygvapnet.\n\nPå flygutställningarna i Farnborough och Le Bourget har vi skött de svenska företagens chaléer, för bland andra Saab, Ericsson och Volvo Aero. Vid midsommar 1998 följde vi med F 7 till Polen, där Gripen visades för det polska flygvapnet, och dukade upp svensk midsommarlunch i en flygplanshangar.\n\nNär Flygvapnet firade 80 år 2006 bodde gästerna på Skara Stadshotell, och firandet bjöd på en jubileumsföreställning i Rosers Salonger. På flygdagen på F 7 serverade vi lunch i ett eget VIP-tält och mat till omkring 40 000 besökare."
       },
       {
         "slug": "hms-visby",
@@ -155,7 +155,7 @@
         "title": "Världsutställningen i Shanghai",
         "subtitle": "Expo 2010",
         "image": "/shanghai-world-expo.webp",
-        "description": "Under Expo 2010 drev vi restaurangen i den svenska paviljongen och serverade 29 500 gäster.\n\nMenyn byggde på svenska smaker som renskav och gravad lax."
+        "description": "Världsutställningen i Shanghai pågick från den 1 maj till den 31 oktober 2010. Vi hade hand om maten i konferensavdelningen på den svenska paviljongens översta våning, med sammanträdesrum, hörsalar, lounger och en bar på takterrassen. Där serverades luncher och middagar för särskilt inbjudna gäster. I köket arbetade svensk personal tillsammans med kinesiska medarbetare som vi rekryterade på plats.\n\nUnder utställningen serverade vi 29 500 gäster. Svensk mat stod i centrum, med smaker som renskav och gravad lax, men vi serverade också kinesiska rätter.\n\nI regeringens slutrapport om Expo 2010 (SOU 2011:22) står att Rosers erbjöd kompletta menyer till luncher, middagar och mottagningar, med stor flexibilitet: allt från en enkel lunch eller fika till stående buffé eller femrätters sittande bankett."
       }
     ],
     "back": "Alla evenemang"
@@ -211,7 +211,7 @@
     "intro": {
       "eyebrow": "Vilka vi är",
       "title": "En restaurangfamilj från Skara",
-      "text": "Familjen Roser tog över Skara Stadshotell 1966. Där började Bengt Roser laga mat för andra. I dag arbetar vi i hela Sverige och utomlands, från privata middagar till internationella evenemang.",
+      "text": "Familjen Roser tog över Skara Stadshotell 1966. Bröderna Stig och Bengt Roser tog sedan över efter sina föräldrar och byggde ut verksamheten med catering och evenemang. I dag arbetar vi i hela Sverige och utomlands, från privata middagar till internationella evenemang.",
       "image": "/bengt002.webp",
       "imageAlt": "Bengt Roser som ung"
     },
@@ -235,7 +235,7 @@
         },
         {
           "title": "Våra uppdragsgivare",
-          "text": "Vi har arbetat för kungafamiljen, Saab, Volvo och försvaret.",
+          "text": "Vi har arbetat för kungafamiljen, regeringen, Saab, Ericsson, Volvo, Kockums och Flygvapnet.",
           "image": "/food006.webp"
         }
       ]
@@ -295,7 +295,7 @@
         {
           "year": "2010",
           "title": "Expo 2010",
-          "text": "Rosers driver restaurangen i den svenska paviljongen på världsutställningen i Shanghai och serverar 29 500 gäster. Menyn bygger på svenska smaker som renskav och gravad lax.",
+          "text": "På världsutställningen i Shanghai har vi hand om maten i konferensavdelningen på den svenska paviljongens översta våning, med luncher och middagar för inbjudna gäster. Vi serverar 29 500 gäster, med svenska smaker som renskav och gravad lax.",
           "image": "/shanghai-world-expo.webp"
         },
         {
@@ -314,7 +314,7 @@
     },
     "eyebrow": "Kontakt",
     "title": "Kontakt",
-    "text": "Hör av er om catering, evenemang eller konsultering. Vi svarar personligen, oftast samma dag.",
+    "text": "Hör av er om catering, evenemang eller konsultering. Vi svarar personligen.",
     "email": "E-post",
     "phone": "Telefon",
     "follow": "Följ oss"

@@ -81,7 +81,7 @@
   "Cta": {
     "eyebrow": "Contact",
     "title": "Tell us about your event",
-    "text": "We reply in person, usually the same day.",
+    "text": "We reply in person.",
     "button": "Get in touch",
     "consulting": "Tell us about your kitchen"
   },
@@ -118,9 +118,9 @@
       {
         "slug": "volvo-ocean-race",
         "title": "Volvo Ocean Race",
-        "subtitle": "The Swedish and French pavilions",
+        "subtitle": "2008–09 and 2011–12",
         "image": "/volvo-ocean-race-cape-town.webp",
-        "description": "We ran food and drink in the Swedish and French pavilions at every stopover. Staff and equipment moved from port to port, and at each stop we hired local staff and bought from local suppliers.\n\nThe pavilions served everything from simple dishes to exclusive menus. The Swedish pavilion became known for its classics, such as meatballs and pickled herring."
+        "description": "In the Volvo Ocean Race 2008–09 we ran the restaurant and bar in the Swedish pavilion, port by port from Alicante via Cape Town, India, Singapore and China to Brazil, the United States, Ireland and Stockholm. Some twenty of our own staff travelled with it, and at each stop we hired local staff and bought from local suppliers.\n\nIn the 2011–12 race we looked after food and drink in both the Swedish and a French pavilion at every stopover. Two identical kitchens and restaurants were built and leapfrogged between the ports, so that one was ready while the other was packed up.\n\nThe Swedish pavilion became known for its classics, such as meatballs and pickled herring."
       },
       {
         "slug": "victoria-daniel",
@@ -139,9 +139,9 @@
       {
         "slug": "saab-gripen",
         "title": "SAAB & the Swedish Air Force",
-        "subtitle": "Gripen Centre, Farnborough and Le Bourget",
+        "subtitle": "Gripen Centre, air shows and the Air Force at 80",
         "image": "/saab-gripen.webp",
-        "description": "At the opening of the Gripen Centre at F7 Såtenäs, we served lunch for the King and Queen and nearly a thousand guests in one of the wing's hangars.\n\nAt the Farnborough and Le Bourget air shows we have run the catering in the Swedish companies' pavilions, from dinners to lunches."
+        "description": "On 9 June 1996 the Gripen Centre opened at the F 7 air wing in Såtenäs. We served lunch for the King and Queen and more than 400 guests in one of the wing's hangars. It began a long collaboration with Saab and the Swedish Air Force.\n\nAt the Farnborough and Le Bourget air shows we have run the Swedish companies' chalets, for Saab, Ericsson and Volvo Aero among others. At midsummer 1998 we went with F 7 to Poland, where Gripen was shown to the Polish Air Force, and laid out a Swedish midsummer lunch in an aircraft hangar.\n\nWhen the Swedish Air Force turned 80 in 2006, the guests stayed at Skara Stadshotell and the celebrations included an anniversary performance at Rosers Salonger. At the air show at F 7 we served lunch in a VIP tent of our own and food for some 40,000 visitors."
       },
       {
         "slug": "hms-visby",
@@ -155,7 +155,7 @@
         "title": "Shanghai World Expo",
         "subtitle": "Expo 2010",
         "image": "/shanghai-world-expo.webp",
-        "description": "At Expo 2010 we ran the restaurant in the Swedish pavilion and served 29,500 guests.\n\nThe menu was built on Swedish flavours such as sautéed reindeer and cured salmon."
+        "description": "The World Expo in Shanghai ran from 1 May to 31 October 2010. We looked after the food in the conference wing on the top floor of the Swedish pavilion, with meeting rooms, auditoriums, lounges and a bar on the roof terrace. Lunches and dinners were served there for specially invited guests. Swedish staff worked in the kitchen alongside Chinese colleagues we recruited locally.\n\nDuring the Expo we served 29,500 guests. Swedish food came first, with flavours such as sautéed reindeer and cured salmon, but we also served Chinese dishes.\n\nThe Swedish Government's final report on Expo 2010 (SOU 2011:22) notes that Rosers offered complete menus for lunches, dinners and receptions with great flexibility: anything from a simple lunch or coffee to a standing buffet or a five-course seated banquet."
       }
     ],
     "back": "All events"
@@ -211,7 +211,7 @@
     "intro": {
       "eyebrow": "Who we are",
       "title": "A restaurant family from Skara",
-      "text": "The Roser family took over Skara Stadshotell in 1966. That was where Bengt Roser started cooking for guests. Today we cater for private dinners and international events across Sweden and abroad.",
+      "text": "The Roser family took over Skara Stadshotell in 1966. The brothers Stig and Bengt Roser later took over from their parents and extended the business with catering and events. Today we work across Sweden and abroad, from private dinners to international events.",
       "image": "/bengt002.webp",
       "imageAlt": "A young Bengt Roser"
     },
@@ -235,7 +235,7 @@
         },
         {
           "title": "Our clients",
-          "text": "We have worked for the Royal Family, Saab, Volvo and the Swedish defence sector.",
+          "text": "We have worked for the Royal Family, the Swedish Government, Saab, Ericsson, Volvo, Kockums and the Swedish Air Force.",
           "image": "/food006.webp"
         }
       ]
@@ -295,7 +295,7 @@
         {
           "year": "2010",
           "title": "Expo 2010",
-          "text": "Rosers runs the restaurant in the Swedish pavilion at the World Expo in Shanghai and serves 29,500 guests. The menu builds on Swedish flavours such as sautéed reindeer and cured salmon.",
+          "text": "At the World Expo in Shanghai we look after the food in the conference wing on the top floor of the Swedish pavilion, with lunches and dinners for invited guests. We serve 29,500 guests, with Swedish flavours such as sautéed reindeer and cured salmon.",
           "image": "/shanghai-world-expo.webp"
         },
         {
@@ -314,7 +314,7 @@
     },
     "eyebrow": "Contact",
     "title": "Contact",
-    "text": "Contact us about catering, events or consulting. We reply personally, usually the same day.",
+    "text": "Contact us about catering, events or consulting. We reply personally.",
     "email": "Email",
     "phone": "Phone",
     "follow": "Follow us"

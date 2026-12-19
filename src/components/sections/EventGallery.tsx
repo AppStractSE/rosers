@@ -19,7 +19,7 @@ export default function EventGallery({
   panorama?: string;
 }) {
   return (
-    <div className="grid gap-y-12 md:grid-cols-[3fr_2fr] md:gap-x-1 md:gap-y-20">
+    <div className="grid gap-y-12 md:grid-cols-2 md:gap-x-1 md:gap-y-20">
       {items.map((event) => {
         const wide = event.slug === panorama;
         return (
@@ -33,15 +33,15 @@ export default function EventGallery({
           >
             <div
               className={cn(
-                "relative aspect-4/3 md:aspect-auto",
-                wide ? "md:h-[min(50vw,78svh)]" : "md:h-[min(40vw,66svh)]",
+                "relative aspect-4/3",
+                wide && "md:aspect-auto md:h-[min(50vw,78svh)]",
               )}
             >
               <Image
                 src={event.image}
                 alt=""
                 fill
-                sizes={wide ? "100vw" : "(min-width: 768px) 60vw, 100vw"}
+                sizes={wide ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
                 className="object-cover"
               />
             </div>

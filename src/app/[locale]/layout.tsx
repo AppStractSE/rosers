@@ -48,7 +48,8 @@ export default async function LocaleLayout({
       className={`${garamond.variable} ${futura.variable}`}
       suppressHydrationWarning
     >
-      <body>
+      {/* Browser extensions add classes to body before React loads. */}
+      <body suppressHydrationWarning>
         <NextIntlClientProvider>
           <Header />
           <main id="main" tabIndex={-1} className="focus:outline-none">

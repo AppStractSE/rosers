@@ -1,6 +1,6 @@
 import Reveal from "@/components/Reveal";
 import HomeHero from "@/components/sections/HomeHero";
-import CtaBand from "@/components/sections/CtaBand";
+import ContactForm from "@/components/ContactForm";
 import Royalty from "@/components/sections/Royalty";
 import Testimonials from "@/components/sections/Testimonials";
 import { ArrowLink } from "@/components/ui/ButtonLink";
@@ -43,6 +43,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale);
   const t = useTranslations("Home");
   const events = useTranslations("Events");
+  const cta = useTranslations("Cta");
 
   const services = t.raw("services.items") as Service[];
   const items = events.raw("items") as EventItem[];
@@ -168,9 +169,18 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <div className="pt-8 md:pt-4">
-        <CtaBand />
-      </div>
+      {/* Contact: the form right on the home page. */}
+      <section
+        id="contact"
+        className="container-luxe grid items-center gap-10 py-24 md:py-36 lg:grid-cols-[2fr_3fr] lg:gap-28"
+      >
+        <Reveal>
+          <Eyebrow>{cta("eyebrow")}</Eyebrow>
+          <Heading className="mt-6">{cta("title")}</Heading>
+          <p className="text-ivory mt-6 font-serif text-xl">{cta("text")}</p>
+        </Reveal>
+        <ContactForm />
+      </section>
     </>
   );
 }

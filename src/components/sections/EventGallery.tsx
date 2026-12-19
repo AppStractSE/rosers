@@ -19,7 +19,7 @@ export default function EventGallery({
   panorama?: string;
 }) {
   return (
-    <div className="grid gap-y-12 md:grid-cols-2 md:gap-y-20">
+    <div className="grid gap-y-12 md:grid-cols-2 md:gap-x-1 md:gap-y-20">
       {items.map((event) => {
         const wide = event.slug === panorama;
         return (

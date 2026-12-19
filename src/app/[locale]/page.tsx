@@ -86,6 +86,22 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </Reveal>
       </section>
 
+      {/* Featured events: a left-aligned title over an edge-to-edge grid,
+          its text on the same line as the captions beneath. */}
+      <section aria-label={t("featured.title")} className="pt-20 md:pt-32">
+        <Reveal className="px-[max(1.25rem,5vw)]">
+          <Heading>{t("featured.title")}</Heading>
+        </Reveal>
+
+        <div className="mt-9 md:mt-16">
+          <EventGallery items={featured} />
+        </div>
+
+        <div className="mt-14 flex justify-center md:mt-20">
+          <ArrowLink href="/events">{t("featured.cta")}</ArrowLink>
+        </div>
+      </section>
+
       {/* One line introducing the two halves below, signed with the
           emblem at the far right, as on a menu card. */}
       <Reveal className="container-luxe flex flex-col-reverse items-start gap-6 py-20 md:flex-row md:items-center md:justify-between md:gap-8 md:py-32">
@@ -139,26 +155,10 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         ))}
       </section>
 
-      {/* The voices: a pause between the two image grids. */}
+      {/* The voices, after the work they speak of. */}
       <div className="pt-20 md:pt-32">
         <Testimonials />
       </div>
-
-      {/* Featured events: a left-aligned title over an edge-to-edge grid,
-          its text on the same line as the captions beneath. */}
-      <section aria-label={t("featured.title")} className="pt-20 md:pt-32">
-        <Reveal className="px-[max(1.25rem,5vw)]">
-          <Heading>{t("featured.title")}</Heading>
-        </Reveal>
-
-        <div className="mt-9 md:mt-16">
-          <EventGallery items={featured} />
-        </div>
-
-        <div className="mt-14 flex justify-center md:mt-20">
-          <ArrowLink href="/events">{t("featured.cta")}</ArrowLink>
-        </div>
-      </section>
 
       {/* Contact: the form right on the home page. */}
       <section id="contact" className="bg-ink-800 mt-24 md:mt-36">

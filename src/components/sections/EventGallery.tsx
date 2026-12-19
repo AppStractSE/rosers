@@ -32,7 +32,7 @@ export default function EventGallery({
           >
             <div
               className={cn(
-                "relative aspect-4/3",
+                "photo-sepia relative aspect-4/3",
                 wide && "md:aspect-auto md:h-[min(50vw,78svh)]",
               )}
             >

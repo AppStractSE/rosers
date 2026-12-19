@@ -130,6 +130,19 @@
     background-size: 100% 1px;
   }
 
+  /* Card photos rest in a warm sepia, like the archive photos, and come
+     into colour when the card is hovered. Touch screens see colour. */
+  @media (hover: hover) {
+    .photo-sepia img {
+      filter: sepia(0.65) saturate(0.85);
+      transition: filter 700ms var(--ease-luxe);
+    }
+    .group:hover .photo-sepia img,
+    .group:focus-visible .photo-sepia img {
+      filter: none;
+    }
+  }
+
   .container-luxe {
     @apply w-full px-[max(1.25rem,5vw)];
   }

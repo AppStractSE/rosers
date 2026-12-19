@@ -5,7 +5,8 @@ import { contact } from "@/lib/site";
 import { useTranslations } from "next-intl";
 
 /**
- * The close of every page: an invitation rather than a form, as on a card.
+ * The close of every subpage: an invitation rather than a form, as on a card,
+ * on the lighter ground the home page ends on.
  * The title on the left; the e-mail address, the telephone number and a link
  * to the contact page on the right.
  */
@@ -20,7 +21,7 @@ export default function CtaBand({
   const link = "hover-line text-gold hover:text-brass font-serif text-2xl";
 
   return (
-    <section id="contact" className="py-24 md:py-36">
+    <section id="contact" className="bg-ink-800 py-24 md:py-36">
       <Reveal className="container-luxe grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
         <div className="lg:col-span-6">
           <Eyebrow>{t("eyebrow")}</Eyebrow>

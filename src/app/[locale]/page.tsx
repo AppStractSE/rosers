@@ -59,7 +59,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
     <>
       <HomeHero />
 
-      <div className="py-20 md:py-32">
+      <div className="pt-16 pb-20 md:py-32">
         <Royalty flush />
       </div>
 

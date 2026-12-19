@@ -76,7 +76,7 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
       <HistoryList id="history" items={milestones} />
 
       {/* Team */}
-      <section className="py-20 md:py-32">
+      <section className="pt-20 pb-24 md:pt-32 md:pb-36">
         <PhotoPairs items={team} />
       </section>
 

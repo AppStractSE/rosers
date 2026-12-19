@@ -54,7 +54,7 @@ export default function ConsultingPage({
         image={{ src: t("intro.image"), alt: t("intro.imageAlt") }}
       />
 
-      <section className="py-20 md:py-32">
+      <section className="pt-20 pb-24 md:pt-32 md:pb-36">
         <PhotoPairs items={items} columns={3} sepia />
       </section>
 

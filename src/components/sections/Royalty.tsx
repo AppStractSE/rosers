@@ -19,7 +19,7 @@ export default function Royalty({ flush = false }: { flush?: boolean }) {
 
   return (
     <section className={cn(!flush && "bg-ink-950 py-28 md:py-36")}>
-      <div className="container-luxe grid items-center gap-14 lg:grid-cols-2 lg:gap-20 xl:gap-28">
+      <div className="container-luxe grid items-center gap-16 lg:grid-cols-2 lg:gap-20 xl:gap-28">
         <Reveal className="justify-self-center lg:order-2">
           <Image
             src="/riksvapnet.webp"
@@ -39,7 +39,7 @@ export default function Royalty({ flush = false }: { flush?: boolean }) {
           <p
             className={cn(
               paragraph,
-              "first-letter:text-gold mt-10 first-letter:float-left first-letter:mt-1 first-letter:mr-3 first-letter:font-serif first-letter:text-7xl first-letter:leading-[0.8] first-letter:font-extralight",
+              "first-letter:text-gold mt-10 first-letter:float-left first-letter:mt-[0.32rem] first-letter:mr-1.5 first-letter:font-serif first-letter:text-[3.6rem] first-letter:leading-[0.74] first-letter:font-extralight md:first-letter:mt-[0.36rem] md:first-letter:text-[4.5rem]",
             )}
           >
             {first}

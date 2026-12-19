@@ -13,8 +13,11 @@ interface Props {
 }
 
 /**
- * The page's opening statement. With a photo it mirrors the home intro:
- * copy and photo side by side on the lighter ground.
+ * The page's opening statement. With a photo it is the home intro's band:
+ * the photo to the edge on the left, the text beside it on the lighter ground.
+ * It keeps the air the home page leaves below its hero. Like the history, it
+ * splits from 640px, so the 900px archive photos never
+ * run across a whole tablet.
  */
 export default function IntroSplit({
   eyebrow,
@@ -26,28 +29,25 @@ export default function IntroSplit({
 }: Props) {
   if (image) {
     return (
-      <section id={id} className="bg-ink-800 py-20 md:py-32">
-        <div className="container-luxe grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <Heading className="mt-6">{title}</Heading>
-            <Prose text={text} className="mt-6 md:mt-9" />
-            {children && <div className="mt-10">{children}</div>}
-          </Reveal>
-          <Reveal delay={150} className="lg:col-span-6 lg:col-start-7">
-            {/* Several of these photos are 900px wide, so they never run
-                wider than half the page. */}
-            <div className="relative aspect-4/3 overflow-hidden">
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
+      <section
+        id={id}
+        className="bg-ink-800 mt-20 grid sm:min-h-[min(80vw,34rem)] sm:grid-cols-2 md:mt-32 lg:min-h-[max(36rem,min(50vw,46rem))]"
+      >
+        <div className="relative aspect-4/3 overflow-hidden sm:aspect-auto">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes="(min-width: 640px) 50vw, 100vw"
+            className="object-cover"
+          />
         </div>
+        <Reveal className="flex flex-col justify-center px-[max(1.25rem,5vw)] py-16 sm:px-12 lg:px-20 xl:px-28">
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <Heading className="mt-6">{title}</Heading>
+          <Prose text={text} className="mt-6 md:mt-9" />
+          {children && <div className="mt-6 md:mt-10">{children}</div>}
+        </Reveal>
       </section>
     );
   }

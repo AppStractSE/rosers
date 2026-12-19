@@ -134,7 +134,7 @@
      into colour when the card is hovered. Touch screens see colour. */
   @media (hover: hover) {
     .photo-sepia img {
-      filter: sepia(0.65) saturate(0.85);
+      filter: sepia(0.65) saturate(0.9) contrast(1.18) brightness(0.97);
       transition: filter 700ms var(--ease-luxe);
     }
     .group:hover .photo-sepia img,

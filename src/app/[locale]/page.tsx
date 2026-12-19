@@ -59,7 +59,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
     <>
       <HomeHero />
 
-      <div className="py-16 md:py-32">
+      <div className="py-20 md:py-32">
         <Royalty flush />
       </div>
 
@@ -85,7 +85,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* One line introducing the two halves below, signed with the
           emblem at the far right, as on a menu card. */}
-      <Reveal className="container-luxe flex flex-col-reverse items-start gap-6 py-16 md:flex-row md:items-center md:justify-between md:gap-8 md:py-28">
+      <Reveal className="container-luxe flex flex-col-reverse items-start gap-6 py-20 md:flex-row md:items-center md:justify-between md:gap-8 md:py-32">
         <div className="max-w-xl">
           <Eyebrow>{t("services.eyebrow")}</Eyebrow>
           <p className="text-ivory mt-4 font-serif text-lg leading-relaxed md:text-xl">

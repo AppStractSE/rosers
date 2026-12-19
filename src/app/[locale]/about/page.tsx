@@ -82,7 +82,7 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
             </p>
           </Reveal>
 
-          <div className="mt-12 md:mt-20">
+          <div className="mt-9 md:mt-16">
             <HistoryList items={milestones} />
           </div>
         </div>

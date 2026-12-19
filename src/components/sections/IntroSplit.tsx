@@ -26,7 +26,7 @@ export default function IntroSplit({
 }: Props) {
   if (image) {
     return (
-      <section id={id} className="bg-ink-800 py-16 md:py-28">
+      <section id={id} className="bg-ink-800 py-20 md:py-32">
         <div className="container-luxe grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
             <Eyebrow>{eyebrow}</Eyebrow>
@@ -53,7 +53,7 @@ export default function IntroSplit({
   }
 
   return (
-    <section id={id} className="container-luxe py-16 md:py-32">
+    <section id={id} className="container-luxe py-20 md:py-32">
       <div className="grid gap-7 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
           <Eyebrow>{eyebrow}</Eyebrow>

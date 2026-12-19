@@ -53,7 +53,7 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
         image={{ src: t("intro.image"), alt: t("intro.imageAlt") }}
       />
 
-      <section id="projects" className="pt-12 md:pt-24">
+      <section id="projects" className="pt-20 md:pt-32">
         <Reveal className="mb-9 px-[max(1.25rem,5vw)] md:mb-16">
           <Heading>{t("showcase.title")}</Heading>
         </Reveal>

@@ -65,7 +65,7 @@ export default function HistoryList({ items }: { items: HistoryItem[] }) {
                 aria-controls="history-chapter"
                 onClick={() => setIndex(i)}
                 className={cn(
-                  "hover-line py-1 font-serif text-2xl leading-tight font-extralight transition-colors",
+                  "hover-line py-1 font-serif text-2xl leading-tight font-normal transition-colors",
                   i === index
                     ? "text-gold bg-[length:100%_1px]"
                     : "text-brass hover:text-gold",

@@ -33,7 +33,7 @@ export default function ContactPage({
 
   return (
     <>
-      <section className="container-luxe pt-28 pb-16 md:pt-44 md:pb-28">
+      <section className="container-luxe pt-28 pb-20 md:pt-44 md:pb-32">
         <h1 className="text-gold mb-9 font-serif text-5xl font-extralight md:mb-16 md:text-7xl">
           {t("title")}
         </h1>

@@ -53,7 +53,7 @@ export default function EventPage({
   return (
     <>
       {/* Photo and story side by side */}
-      <section className="container-luxe pt-28 pb-16 md:pt-40 md:pb-28">
+      <section className="container-luxe pt-28 pb-20 md:pt-40 md:pb-32">
         <Link
           href="/events"
           className="group text-gold hover:text-brass mb-8 inline-flex items-center gap-3 py-3 font-sans text-[0.6875rem] tracking-[0.18em] uppercase transition-colors md:mb-12"

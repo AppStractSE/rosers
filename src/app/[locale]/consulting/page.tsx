@@ -55,7 +55,7 @@ export default function ConsultingPage({
       />
 
       <section className="container-luxe py-20 md:py-32">
-        <PhotoPairs items={items} columns={3} />
+        <PhotoPairs items={items} columns={3} sepia />
       </section>
 
       <CtaBand consulting />

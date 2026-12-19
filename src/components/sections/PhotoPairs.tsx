@@ -14,9 +14,12 @@ export interface PhotoPairItem {
 export default function PhotoPairs({
   items,
   columns = 2,
+  sepia = false,
 }: {
   items: PhotoPairItem[];
   columns?: 2 | 3;
+  /** Rest the photos in sepia, in colour on hover, like the card photos. */
+  sepia?: boolean;
 }) {
   return (
     <div
@@ -29,10 +32,11 @@ export default function PhotoPairs({
     >
       {items.map((item, i) => (
         <Reveal key={item.title} delay={(i % columns) * 120}>
-          <article>
+          <article className={cn(sepia && "group")}>
             <div
               className={cn(
                 "bg-ink-800 relative overflow-hidden",
+                sepia && "photo-sepia",
                 columns === 3 ? "aspect-4/5" : "aspect-4/3",
               )}
             >

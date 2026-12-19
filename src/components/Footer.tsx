@@ -34,7 +34,7 @@ export default function Footer() {
                 height={56}
                 className="size-12 lg:size-14"
               />
-              <span className="pt-1 font-serif text-5xl leading-none font-light tracking-[0.055em] uppercase lg:text-6xl">
+              <span className="pt-1 font-serif text-4xl leading-none font-light tracking-[0.055em] uppercase lg:text-[2.6rem]">
                 Rosers
               </span>
             </Link>

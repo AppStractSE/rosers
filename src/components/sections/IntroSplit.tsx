@@ -20,7 +20,7 @@ export default function IntroSplit({ eyebrow, title, text, children, id }: Props
           <Heading className="mt-6">{title}</Heading>
         </Reveal>
         <Reveal delay={150} className="lg:col-span-6 lg:col-start-7">
-          <Prose text={text} className="first-letter:float-left first-letter:mt-1 first-letter:mr-3 first-letter:font-serif first-letter:text-7xl first-letter:leading-[0.8] first-letter:font-extralight first-letter:text-gold" />
+          <Prose text={text} />
           {children && <div className="mt-12">{children}</div>}
         </Reveal>
       </div>

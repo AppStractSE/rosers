@@ -169,6 +169,7 @@ export default function Header() {
           <button
             type="button"
             aria-label={t("close")}
+            autoFocus
             onClick={() => setOpen(false)}
             className="hover:text-brass text-gold col-start-1 row-start-1 -ml-2 flex items-center gap-3 justify-self-start p-2 font-sans text-[0.6875rem] font-bold tracking-[0.2em] uppercase"
           >

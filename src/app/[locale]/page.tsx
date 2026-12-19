@@ -1,7 +1,6 @@
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import HomeHero from "@/components/sections/HomeHero";
-import { Emblem } from "@/components/ui/Ornament";
 import Royalty from "@/components/sections/Royalty";
 import Testimonials from "@/components/sections/Testimonials";
 import { ArrowLink } from "@/components/ui/ButtonLink";
@@ -83,12 +82,23 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </Reveal>
       </section>
 
-      {/* The emblem and one line, introducing the two halves below. */}
-      <Reveal className="container-luxe flex flex-col items-center py-20 text-center md:py-28">
-        <Emblem />
-        <p className="text-ivory mt-8 max-w-2xl font-serif text-xl leading-relaxed text-balance md:mt-10 md:text-2xl">
-          {t("services.text")}
-        </p>
+      {/* One line introducing the two halves below, signed with the
+          emblem at the far right, as on a menu card. */}
+      <Reveal className="container-luxe flex items-center justify-between gap-8 py-16 md:py-24">
+        <div className="max-w-xl">
+          <Eyebrow>{t("services.eyebrow")}</Eyebrow>
+          <p className="text-ivory mt-4 font-serif text-lg leading-relaxed md:text-xl">
+            {t("services.text")}
+          </p>
+        </div>
+        <Image
+          src="/rosers_logo.svg"
+          alt=""
+          aria-hidden
+          width={80}
+          height={80}
+          className="size-12 shrink-0 md:size-20"
+        />
       </Reveal>
 
       <section aria-label={t("services.title")} className="grid md:grid-cols-2">
@@ -122,7 +132,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Featured events: a left-aligned title over an edge-to-edge grid,
           its text on the same line as the captions beneath. */}
       <section aria-label={t("featured.title")} className="pt-10 md:pt-32">
-        <Reveal className="flex items-end justify-between gap-8 px-6 md:px-[4vw]">
+        <Reveal className="flex items-end justify-between gap-8 px-6 md:px-[5vw]">
           <Heading>{t("featured.title")}</Heading>
           <ArrowLink
             href="/events"

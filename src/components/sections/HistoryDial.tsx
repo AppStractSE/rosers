@@ -220,7 +220,7 @@ export default function HistoryDial({
             aria-live={running ? "off" : "polite"}
             className="animate-fade-up relative -mt-[56%] px-2 text-center sm:-mt-[43%]"
           >
-            <p className="text-gold font-serif text-[clamp(4rem,7vw,6.5rem)] leading-none font-extralight">
+            <p className="text-gold font-serif text-[clamp(3rem,5vw,4.5rem)] leading-none font-extralight">
               {item.year}
             </p>
             <h3 className="text-gold mt-3 font-serif text-2xl font-light md:text-3xl">

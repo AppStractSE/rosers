@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/cn";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -21,6 +21,8 @@ interface Review {
  */
 export default function Testimonials() {
   const t = useTranslations();
+  // Swedish sets both quotation marks as ”.
+  const [open, close] = useLocale() === "sv" ? ["”", "”"] : ["“", "”"];
   const reviews = t.raw("Reviews") as Review[];
   const [active, setActive] = useState(0);
   const go = (step: number) =>
@@ -31,7 +33,7 @@ export default function Testimonials() {
       aria-label={t("Home.testimonials.title")}
       className="bg-ink-800 grid lg:min-h-[min(100svh,64vw)] lg:grid-cols-2"
     >
-      <div className="relative aspect-4/3 lg:aspect-auto">
+      <div className="relative aspect-4/3 lg:order-2 lg:aspect-auto">
         {reviews.map((review, i) => (
           <Image
             key={review.image}
@@ -64,7 +66,7 @@ export default function Testimonials() {
                 )}
               >
                 <blockquote className="text-gold font-serif text-[clamp(1.75rem,2.9vw,3.25rem)] leading-[1.14] font-extralight tracking-[-0.012em] text-pretty">
-                  “{review.quote}”
+                  {open}{review.quote}{close}
                 </blockquote>
                 <figcaption className="mt-7 pr-20 md:mt-10">
                   <span className="eyebrow block">{review.name}</span>
@@ -100,7 +102,7 @@ export default function Testimonials() {
             </div>
           </nav>
         </div>
-        <div className="mt-10 hidden flex-wrap items-center gap-x-6 gap-y-2 min-[1400px]:flex sm:flex lg:hidden">
+        <div className="mt-10 hidden flex-wrap items-center gap-x-6 gap-y-2 sm:max-lg:flex min-[1400px]:flex">
           {reviews.map((review, i) => (
             <button
               key={review.name}

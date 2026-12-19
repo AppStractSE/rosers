@@ -86,7 +86,7 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
       </section>
 
       <section id="projects" className="pt-12 pb-20 md:py-32">
-        <Reveal className="mb-9 px-6 md:mb-16 md:px-[4vw]">
+        <Reveal className="mb-9 px-6 md:mb-16 md:px-[5vw]">
           <Heading>{t("showcase.title")}</Heading>
         </Reveal>
         <EventGallery items={items} panorama="pyeongchang-2018" />

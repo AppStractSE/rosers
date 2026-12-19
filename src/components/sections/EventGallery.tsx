@@ -45,7 +45,7 @@ export default function EventGallery({
                 className="object-cover"
               />
             </div>
-            <div className="flex items-center justify-between gap-4 px-6 pt-5 md:px-[4vw] md:pt-8">
+            <div className="flex items-center justify-between gap-4 px-6 pt-5 md:px-[5vw] md:pt-8">
               <div>
                 <p className="eyebrow">{event.subtitle}</p>
                 <h3 className="text-gold group-hover:text-brass mt-2 font-serif text-[clamp(1.65rem,2.4vw,2.75rem)] leading-[1.08] font-light transition-colors">

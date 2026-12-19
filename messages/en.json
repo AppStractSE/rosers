@@ -212,7 +212,7 @@
       "eyebrow": "Who we are",
       "title": "A restaurant family from Skara",
       "text": "The Roser family took over Skara Stadshotell in 1966. That was where Bengt Roser started cooking for guests. Today we cater for private dinners and international events across Sweden and abroad.",
-      "image": "/bengt002-color.webp",
+      "image": "/bengt002.webp",
       "imageAlt": "A young Bengt Roser"
     },
     "whatWeDo": {
@@ -266,7 +266,7 @@
           "year": "1970s",
           "title": "The first catering company",
           "text": "Bengt Roser started out young in the restaurant trade and starts his first catering company. Commissions soon follow, from companies and private clients alike.",
-          "image": "/bengt001-color.webp"
+          "image": "/bengt001.webp"
         },
         {
           "year": "2000",
@@ -382,7 +382,7 @@
       "quote": "Over the years I have come to place the greatest trust in the brothers Stig and Bengt from the small town of Skara, who keep both feet firmly on the ground.",
       "name": "Lasse Kronér",
       "role": "TV host & entrepreneur",
-      "image": "/hero-image-our-history-color.webp"
+      "image": "/hero-image-our-history.webp"
     }
   ]
 }

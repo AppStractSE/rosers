@@ -11,14 +11,14 @@ const legacyRedirects: Array<[string, string]> = [
   ["/sv/konceptet/rosers-konsultering", "/sv/konsultering"],
   ["/sv/om-oss/vad-vi-gor", "/sv/om-oss"],
   ["/sv/om-oss/vilka-vi-ar", "/sv/om-oss"],
-  ["/sv/om-oss/var-historia", "/sv/om-oss"],
+  ["/sv/om-oss/var-historia", "/sv/om-oss#history"],
   ["/sv/julbord", "/sv"],
   ["/en/the-concept", "/en"],
   ["/en/the-concept/rosers-global-events", "/en/events"],
   ["/en/the-concept/rosers-consulting", "/en/consulting"],
   ["/en/about/what-we-do", "/en/about"],
   ["/en/about/who-we-are", "/en/about"],
-  ["/en/about/our-history", "/en/about"],
+  ["/en/about/our-history", "/en/about#history"],
   ["/en/julebord", "/en"],
 ];
 

@@ -62,7 +62,7 @@ function Field({
 }
 
 const inputClass =
-  "mt-1 w-full border-0 border-b border-brass-deep bg-transparent px-0 py-2 font-serif text-xl text-ivory placeholder:text-brass transition-colors focus:border-gold focus:shadow-[0_1px_0_var(--color-gold)] focus:outline-none aria-[invalid=true]:border-[#e8907a]/70";
+  "mt-1 w-full border-0 border-b border-brass bg-transparent px-0 py-2 font-serif text-xl text-ivory placeholder:text-brass transition-colors focus:border-gold focus:shadow-[0_1px_0_var(--color-gold)] focus:outline-none aria-[invalid=true]:border-[#e8907a]/70";
 
 export default function ContactForm() {
   const t = useTranslations("ContactForm");
@@ -251,7 +251,10 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className={cn(linkClass, "w-fit font-bold disabled:opacity-60")}
+          className={cn(
+            linkClass,
+            "border-gold w-fit font-bold disabled:opacity-60",
+          )}
         >
           {isSubmitting ? t("sending") : t("submit")}
         </button>

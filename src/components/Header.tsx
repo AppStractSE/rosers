@@ -37,7 +37,7 @@ function Wordmark({ onClick }: { onClick?: () => void }) {
     <Link
       onClick={onClick}
       href="/"
-      className="text-gold flex w-fit flex-col items-stretch pt-1 leading-none uppercase"
+      className="text-gold flex w-fit flex-col items-stretch pt-2.5 pb-1.5 leading-none uppercase"
     >
       {/* The negative margin takes back the tracking after the last S, so
           the tagline below can run edge to edge with the name. */}
@@ -158,7 +158,7 @@ export default function Header() {
           <div className="col-start-3 flex items-center justify-end gap-9">
             <Link
               href="/contact"
-              className="hover-line text-gold hover:text-brass hidden py-2 font-sans text-[0.6875rem] tracking-[0.2em] uppercase sm:inline-block"
+              className="hover-line text-gold hover:text-brass hidden py-3.5 font-sans text-[0.6875rem] tracking-[0.2em] uppercase sm:inline-block"
             >
               {t("contact")}
             </Link>
@@ -183,7 +183,7 @@ export default function Header() {
             aria-label={t("close")}
             autoFocus
             onClick={() => setOpen(false)}
-            className="hover:text-brass text-gold col-start-1 row-start-1 -ml-2 flex items-center gap-3 justify-self-start p-2 font-sans text-[0.6875rem] tracking-[0.2em] uppercase"
+            className="hover:text-brass text-gold col-start-1 row-start-1 -ml-2 flex min-h-11 items-center gap-3 justify-self-start p-2 font-sans text-[0.6875rem] tracking-[0.2em] uppercase"
           >
             <X aria-hidden className="size-5" strokeWidth={1} />
             <span className="xs:inline hidden">{t("close")}</span>

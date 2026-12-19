@@ -188,7 +188,7 @@
         "title": "Staff",
         "subtitle": "Training",
         "text": "Our chefs work alongside your team on daily routines and help introduce new dishes.",
-        "image": "/photos/chefs-three.webp"
+        "image": "/staff001.webp"
       },
       {
         "title": "Logistics",
@@ -400,6 +400,12 @@
       "name": "Lasse Kronér",
       "role": "TV host & entrepreneur",
       "image": "/hero-image-our-history.webp"
+    },
+    {
+      "quote": "Through their generous and positive approach to work within the entertainment industry, Rosers has taken a leading role in organizing events of various kinds.",
+      "name": "Bert Karlsson",
+      "role": "Entrepreneur, Skara",
+      "image": "/stora-evenemang.webp"
     }
   ]
 }

@@ -25,8 +25,16 @@ export default function Testimonials() {
   const [open, close] = useLocale() === "sv" ? ["”", "”"] : ["“", "”"];
   const reviews = t.raw("Reviews") as Review[];
   const [active, setActive] = useState(0);
-  const go = (step: number) =>
-    setActive((i) => (i + step + reviews.length) % reviews.length);
+  // Photos load as they are first shown, plus the neighbours either side.
+  const [seen, setSeen] = useState(() => new Set([0]));
+  const n = reviews.length;
+  const show = (i: number) => {
+    setActive(i);
+    setSeen((s) => new Set(s).add(i));
+  };
+  const go = (step: number) => show((active + step + n) % n);
+  const near = (i: number) =>
+    seen.has(i) || i === (active + 1) % n || i === (active - 1 + n) % n;
 
   return (
     <section
@@ -34,32 +42,35 @@ export default function Testimonials() {
       className="bg-ink-850 grid lg:min-h-[min(85svh,54vw)] lg:grid-cols-2"
     >
       <div className="relative aspect-4/3 lg:order-2 lg:aspect-auto">
-        {reviews.map((review, i) => (
-          <Image
-            key={review.image}
-            src={review.image}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) max(50vw, 90svh), 100vw"
-            className={cn(
-              "ease-luxe object-cover transition-opacity duration-700",
-              i === active ? "opacity-100" : "opacity-0",
-            )}
-          />
-        ))}
+        {reviews.map(
+          (review, i) =>
+            near(i) && (
+              <Image
+                key={review.image}
+                src={review.image}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) max(50vw, 90svh), 100vw"
+                className={cn(
+                  "ease-luxe object-cover transition-opacity duration-700",
+                  i === active ? "opacity-100" : "opacity-0",
+                )}
+              />
+            ),
+        )}
       </div>
 
       <div className="flex flex-col justify-center px-[max(1.25rem,5vw)] py-12 lg:py-20 lg:pr-20 xl:pr-28">
         {/* The names first, like the courses heading a menu. */}
-        <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-1 md:mb-12">
+        <div className="mb-8 grid w-fit grid-cols-2 justify-items-start gap-x-8 md:mb-12 md:flex md:flex-wrap md:items-center md:gap-x-6 md:gap-y-1">
           {reviews.map((review, i) => (
             <button
               key={review.name}
               type="button"
-              onClick={() => setActive(i)}
+              onClick={() => show(i)}
               aria-current={i === active}
               className={cn(
-                "after:ease-luxe after:bg-gold relative py-3 font-sans text-[0.6875rem] tracking-[0.14em] uppercase transition-colors duration-700 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:transition-transform after:duration-500",
+                "after:ease-luxe after:bg-gold relative py-3.5 font-sans text-[0.6875rem] tracking-[0.14em] uppercase transition-colors duration-700 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:transition-transform after:duration-500",
                 i === active
                   ? "text-gold after:scale-x-100"
                   : "text-brass hover:text-gold after:scale-x-0",

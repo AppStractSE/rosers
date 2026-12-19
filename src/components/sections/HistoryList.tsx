@@ -23,6 +23,13 @@ export default function HistoryList({
   items: HistoryItem[];
 }) {
   const [index, setIndex] = useState(0);
+  // Only the photos of the years shown so far, and the next one, are
+  // fetched; the rest wait until a reader asks for them.
+  const [seen, setSeen] = useState(() => new Set([0]));
+  const show = (i: number) => {
+    setIndex(i);
+    setSeen((s) => new Set(s).add(i));
+  };
   const item = items[index];
 
   return (
@@ -34,13 +41,13 @@ export default function HistoryList({
           width beside the text, so they are never blown up across a tablet. */}
       <div className="relative aspect-4/3 overflow-hidden sm:aspect-auto">
         {items.map((it, i) =>
-          it.image ? (
+          it.image && (seen.has(i) || i === index + 1) ? (
             <Image
               key={it.year + i}
               src={it.image}
               alt={i === index ? it.title : ""}
               fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              sizes="(min-width: 640px) 50vw, 100vw"
               className={cn(
                 "ease-luxe object-cover object-[50%_20%] transition-opacity duration-700",
                 i === index ? "opacity-100" : "opacity-0",
@@ -74,7 +81,7 @@ export default function HistoryList({
                 type="button"
                 aria-pressed={i === index}
                 aria-controls="history-chapter"
-                onClick={() => setIndex(i)}
+                onClick={() => show(i)}
                 className={cn(
                   "hover-line py-1.5 font-sans text-xs leading-tight tracking-[0.08em] tabular-nums transition-colors",
                   i === index

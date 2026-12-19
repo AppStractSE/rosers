@@ -188,7 +188,7 @@
         "title": "Personal",
         "subtitle": "Utbildning",
         "text": "Våra kockar handleder kökspersonalen i det dagliga arbetet och när nya rätter kommer på menyn.",
-        "image": "/photos/chefs-three.webp"
+        "image": "/staff001.webp"
       },
       {
         "title": "Logistik",
@@ -400,6 +400,12 @@
       "name": "Lasse Kronér",
       "role": "Programledare & entreprenör",
       "image": "/hero-image-our-history.webp"
+    },
+    {
+      "quote": "Genom sin generösa och positiva inställning till arbetet inom nöjesbranschen har Rosers intagit en framträdande plats, då det gäller att arrangera events av skilda slag.",
+      "name": "Bert Karlsson",
+      "role": "Entreprenör, Skara",
+      "image": "/stora-evenemang.webp"
     }
   ]
 }

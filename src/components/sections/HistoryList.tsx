@@ -52,7 +52,7 @@ export default function HistoryList({
 
       {/* On wide screens the chapter sits centred in the space above the
           years at its foot. */}
-      <div className="flex flex-col gap-10 px-[max(1.25rem,5vw)] py-16 sm:px-12 lg:gap-0 lg:px-20 lg:py-16 xl:px-28">
+      <div className="flex flex-col gap-10 px-[max(1.25rem,5vw)] py-16 sm:px-12 lg:gap-0 lg:px-20 lg:pt-16 lg:pb-8 xl:px-28">
         <div
           key={index}
           id="history-chapter"
@@ -76,7 +76,7 @@ export default function HistoryList({
                 aria-controls="history-chapter"
                 onClick={() => setIndex(i)}
                 className={cn(
-                  "hover-line py-1.5 font-sans text-[0.6875rem] leading-tight tracking-[0.08em] tabular-nums transition-colors",
+                  "hover-line py-1.5 font-sans text-xs leading-tight tracking-[0.08em] tabular-nums transition-colors",
                   i === index
                     ? "text-gold bg-[length:100%_1px]"
                     : "text-brass hover:text-gold",

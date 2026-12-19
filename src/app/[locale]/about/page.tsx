@@ -1,9 +1,9 @@
 import { linkClass } from "@/components/ui/ButtonLink";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
-import HistoryDial, {
+import HistoryList, {
   type HistoryItem,
-} from "@/components/sections/HistoryDial";
+} from "@/components/sections/HistoryList";
 import IntroSplit from "@/components/sections/IntroSplit";
 import PageHero from "@/components/sections/PageHero";
 import PhotoPairs, {
@@ -63,20 +63,17 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
       />
 
       {/* What we do */}
-      <section className="container-luxe py-20 md:py-32">
-        <Reveal>
+      <section className="py-20 md:py-32">
+        <Reveal className="px-[max(1.25rem,5vw)]">
           <Heading>{t("whatWeDo.title")}</Heading>
         </Reveal>
-        <div className="mt-12 md:mt-20">
+        <div className="mt-9 md:mt-16">
           <PhotoPairs items={whatWeDo} />
         </div>
       </section>
 
       {/* History timeline */}
-      <section
-        id="history"
-        className="bg-ink-850 overflow-hidden py-16 md:py-28"
-      >
+      <section id="history" className="bg-ink-850 py-20 md:py-32">
         <div className="container-luxe">
           <Reveal className="max-w-3xl">
             <Heading>{t("history.title")}</Heading>
@@ -85,22 +82,14 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
             </p>
           </Reveal>
 
-          <div className="text-ivory mt-9 md:mt-14">
-            <HistoryDial
-              items={milestones}
-              labels={{
-                previous: t("history.controls.previous"),
-                next: t("history.controls.next"),
-                play: t("history.controls.play"),
-                pause: t("history.controls.pause"),
-              }}
-            />
+          <div className="mt-12 md:mt-20">
+            <HistoryList items={milestones} />
           </div>
         </div>
       </section>
 
       {/* Team */}
-      <section className="container-luxe py-20 md:py-32">
+      <section className="py-20 md:py-32">
         <PhotoPairs items={team} />
       </section>
 

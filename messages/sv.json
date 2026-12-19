@@ -288,13 +288,7 @@
           "text": "Vi ordnar catering och evenemang för sällskap från sex personer till 40 000 gäster.",
           "image": "/royal-serving.webp"
         }
-      ],
-      "controls": {
-        "previous": "Föregående år",
-        "next": "Nästa år",
-        "play": "Spela upp",
-        "pause": "Pausa"
-      }
+      ]
     }
   },
   "Contact": {

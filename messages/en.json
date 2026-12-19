@@ -288,13 +288,7 @@
           "text": "We cater for gatherings of six people and events with up to 40,000 guests.",
           "image": "/royal-serving.webp"
         }
-      ],
-      "controls": {
-        "previous": "Previous year",
-        "next": "Next year",
-        "play": "Play",
-        "pause": "Pause"
-      }
+      ]
     }
   },
   "Contact": {

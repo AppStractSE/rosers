@@ -1,5 +1,5 @@
 import Reveal from "@/components/Reveal";
-import { Heading, Prose } from "@/components/ui/Typography";
+import { Prose } from "@/components/ui/Typography";
 import { cn } from "@/lib/cn";
 import Image from "next/image";
 
@@ -10,7 +10,10 @@ export interface PhotoPairItem {
   image: string;
 }
 
-/** Photos side by side, two or three across, each with its copy underneath. */
+/**
+ * Photos edge to edge with a hairline gap, copy underneath on the page's
+ * left edge: the same grid as the services and the events on the home page.
+ */
 export default function PhotoPairs({
   items,
   columns = 2,
@@ -24,20 +27,22 @@ export default function PhotoPairs({
   return (
     <div
       className={cn(
-        "grid gap-16 md:gap-x-12 md:gap-y-24",
-        columns === 3
-          ? "md:grid-cols-3 lg:gap-x-14"
-          : "md:grid-cols-2 lg:gap-x-20",
+        "grid gap-y-12 md:gap-x-1 md:gap-y-20",
+        columns === 3 ? "md:grid-cols-3" : "md:grid-cols-2",
       )}
     >
       {items.map((item, i) => (
-        <Reveal key={item.title} delay={(i % columns) * 120}>
-          <article className={cn(sepia && "group")}>
+        <Reveal
+          key={item.title}
+          delay={(i % columns) * 120}
+          className={cn("min-w-0", sepia && "group")}
+        >
+          <article>
             <div
               className={cn(
                 "bg-ink-800 relative overflow-hidden",
-                sepia && "photo-sepia",
                 columns === 3 ? "aspect-4/5" : "aspect-4/3",
+                sepia && "photo-sepia",
               )}
             >
               <Image
@@ -46,23 +51,19 @@ export default function PhotoPairs({
                 fill
                 sizes={
                   columns === 3
-                    ? "(min-width: 768px) 30vw, 100vw"
-                    : "(min-width: 768px) 45vw, 100vw"
+                    ? "(min-width: 768px) 33vw, 100vw"
+                    : "(min-width: 768px) 50vw, 100vw"
                 }
                 className="object-cover"
               />
             </div>
-            {item.subtitle && (
-              <p className="eyebrow mt-8 md:mt-10">{item.subtitle}</p>
-            )}
-            <Heading
-              as="h3"
-              size="md"
-              className={item.subtitle ? "mt-4" : "mt-8 md:mt-10"}
-            >
-              {item.title}
-            </Heading>
-            <Prose text={item.text} className="mt-5 max-w-[34em]" />
+            <div className="px-[max(1.25rem,5vw)] pt-5 md:pt-8">
+              {item.subtitle && <p className="eyebrow">{item.subtitle}</p>}
+              <h3 className="text-gold mt-2 font-serif text-[clamp(1.65rem,2.4vw,2.75rem)] leading-[1.08] font-light">
+                {item.title}
+              </h3>
+              <Prose text={item.text} className="mt-4 max-w-[30em]" />
+            </div>
           </article>
         </Reveal>
       ))}

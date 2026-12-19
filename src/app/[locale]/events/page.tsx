@@ -57,7 +57,7 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
         <Reveal className="mb-9 px-[max(1.25rem,5vw)] md:mb-16">
           <Heading>{t("showcase.title")}</Heading>
         </Reveal>
-        <EventGallery items={items} panorama="pyeongchang-2018" />
+        <EventGallery items={items} panorama="saab-gripen" />
       </section>
 
       <CtaBand />

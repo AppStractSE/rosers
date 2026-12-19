@@ -47,11 +47,11 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
 
   const services = t.raw("services.items") as Service[];
   const items = events.raw("items") as EventItem[];
-  // The two royal weddings down the left, and on the right Pyeongchang
-  // (indoors, evening light) above the Shanghai pavilion at night.
+  // The two royal weddings down the left, and on the right the Gripen
+  // (daylight) above the Shanghai pavilion at night.
   const featured = [
     "carl-philip-sofia",
-    "pyeongchang-2018",
+    "saab-gripen",
     "victoria-daniel",
     "expo-2010-shanghai",
   ].map((slug) => items.find((e) => e.slug === slug)!);

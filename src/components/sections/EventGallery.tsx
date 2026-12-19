@@ -1,6 +1,5 @@
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
 export interface EventItem {
@@ -49,14 +48,9 @@ export default function EventGallery({
               <div>
                 <p className="eyebrow">{event.subtitle}</p>
                 <h3 className="text-gold group-hover:text-brass mt-2 font-serif text-[clamp(1.65rem,2.4vw,2.75rem)] leading-[1.08] font-light transition-colors">
-                  {event.title}
+                  <span className="hover-line">{event.title}</span>
                 </h3>
               </div>
-              <ArrowUpRight
-                aria-hidden
-                strokeWidth={1}
-                className="text-gold ease-luxe size-6 shrink-0 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
             </div>
           </Link>
         );

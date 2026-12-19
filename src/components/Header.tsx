@@ -128,7 +128,7 @@ export default function Header() {
                   <Link
                     key={href}
                     href={href}
-                    className="hover:text-brass aria-[current=page]:decoration-brass py-2 transition-colors aria-[current=page]:underline aria-[current=page]:underline-offset-8"
+                    className="hover-line hover:text-brass py-2"
                     aria-current={
                       pathname === href || pathname.startsWith(href + "/")
                         ? "page"
@@ -150,7 +150,7 @@ export default function Header() {
           <div className="col-start-3 flex items-center justify-end gap-9">
             <Link
               href="/contact"
-              className="text-gold hover:text-brass hidden py-2 font-sans text-[0.6875rem] font-bold tracking-[0.2em] uppercase transition-colors duration-300 sm:inline-block"
+              className="hover-line text-gold hover:text-brass hidden py-2 font-sans text-[0.6875rem] font-bold tracking-[0.2em] uppercase sm:inline-block"
             >
               {t("contact")}
             </Link>
@@ -194,7 +194,7 @@ export default function Header() {
                 aria-current={pathname === item.href ? "page" : undefined}
                 style={{ animationDelay: i * 55 + "ms" }}
                 className={cn(
-                  "animate-fade-up w-fit py-2 font-serif text-[clamp(2.25rem,min(12vw,8svh),4.5rem)] leading-none font-extralight transition-colors lg:text-[clamp(2.6rem,min(6vw,9svh),5.75rem)]",
+                  "hover-line animate-fade-up w-fit py-2 font-serif text-[clamp(2.25rem,min(12vw,8svh),4.5rem)] leading-none font-extralight transition-colors lg:text-[clamp(2.6rem,min(6vw,9svh),5.75rem)]",
                   activeImage === item.href
                     ? "text-gold"
                     : "text-ivory hover:text-gold",
@@ -227,11 +227,14 @@ export default function Header() {
           <div className="text-ivory space-y-2 font-sans text-xs tracking-wider">
             <a
               href={`mailto:${contact.email}`}
-              className="hover:text-gold block"
+              className="hover-line hover:text-gold block w-fit"
             >
               {contact.email}
             </a>
-            <a href={contact.phoneHref} className="hover:text-gold block">
+            <a
+              href={contact.phoneHref}
+              className="hover-line hover:text-gold block w-fit"
+            >
               {contact.phone}
             </a>
           </div>

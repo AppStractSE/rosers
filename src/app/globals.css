@@ -109,6 +109,27 @@
 }
 
 @layer components {
+  /* Links without a rule of their own: on hover a hairline draws in from
+     the left, the same gesture as the text-link buttons. Works over several
+     lines, and on a card's title when anywhere on the card is hovered. */
+  .hover-line {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-origin: content-box;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition:
+      background-size 500ms var(--ease-luxe),
+      color 300ms;
+  }
+  .hover-line:hover,
+  .hover-line:focus-visible,
+  .group:hover .hover-line,
+  .group:focus-visible .hover-line,
+  .hover-line[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+
   .container-luxe {
     @apply w-full px-[max(1.25rem,5vw)];
   }

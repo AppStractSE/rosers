@@ -1,6 +1,5 @@
 import { Link } from "@/i18n/navigation";
 import { contact, socials } from "@/lib/site";
-import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import LocaleSwitcher from "./LocaleSwitcher";
@@ -51,7 +50,7 @@ export default function Footer() {
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="text-ivory hover:text-gold font-serif text-lg transition-colors"
+                      className="hover-line text-ivory hover:text-gold font-serif text-lg"
                     >
                       {nav(l.key)}
                     </Link>
@@ -65,7 +64,7 @@ export default function Footer() {
                 <li>
                   <a
                     href={`mailto:${contact.email}`}
-                    className="hover:text-gold transition-colors"
+                    className="hover-line hover:text-gold"
                   >
                     {contact.email}
                   </a>
@@ -73,7 +72,7 @@ export default function Footer() {
                 <li>
                   <a
                     href={contact.phoneHref}
-                    className="hover:text-gold transition-colors"
+                    className="hover-line hover:text-gold"
                   >
                     {contact.phone}
                   </a>
@@ -92,12 +91,7 @@ export default function Footer() {
                       className="group text-ivory hover:text-gold inline-flex items-center gap-2 font-serif text-lg transition-colors"
                     >
                       <SocialIcon name={s.name} className="text-brass size-4" />
-                      {s.name}
-                      <ArrowUpRight
-                        aria-hidden
-                        strokeWidth={1}
-                        className="size-4 opacity-0 transition-opacity group-hover:opacity-100"
-                      />
+                      <span className="hover-line">{s.name}</span>
                     </a>
                   </li>
                 ))}
@@ -132,7 +126,7 @@ export default function Footer() {
               href="https://www.appstract.se"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-gold transition-colors"
+              className="hover-line hover:text-gold"
             >
               {t("webDesignBy")}
             </a>

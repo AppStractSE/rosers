@@ -46,7 +46,7 @@ export default function ContactPage({
                 <dd className="mt-1">
                   <a
                     href={`mailto:${contact.email}`}
-                    className="text-gold hover:text-brass font-serif text-2xl transition-colors"
+                    className="hover-line text-gold hover:text-brass font-serif text-2xl"
                   >
                     {contact.email}
                   </a>
@@ -57,7 +57,7 @@ export default function ContactPage({
                 <dd className="mt-1">
                   <a
                     href={contact.phoneHref}
-                    className="text-gold hover:text-brass font-serif text-2xl transition-colors"
+                    className="hover-line text-gold hover:text-brass font-serif text-2xl"
                   >
                     {contact.phone}
                   </a>

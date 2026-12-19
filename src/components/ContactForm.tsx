@@ -124,7 +124,7 @@ export default function ContactForm() {
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="text-brass hover:text-gold mt-10 font-sans text-xs tracking-[0.24em] uppercase underline-offset-8 hover:underline"
+          className="text-brass hover:text-gold hover-line mt-10 font-sans text-xs tracking-[0.24em] uppercase"
         >
           {t("close")}
         </button>

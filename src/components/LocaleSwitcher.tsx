@@ -48,7 +48,7 @@ export default function LocaleSwitcher({ className }: { className?: string }) {
               "min-h-11 px-1 py-2 tracking-[0.15em] uppercase transition-colors",
               lang === locale
                 ? "text-gold font-bold"
-                : "text-gold hover:text-brass",
+                : "hover-line text-gold hover:text-brass",
             )}
           >
             {lang}

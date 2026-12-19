@@ -63,7 +63,7 @@ export default function EventPage({
             strokeWidth={1.2}
             className="size-5 transition-transform group-hover:-translate-x-1"
           />
-          {t("back")}
+          <span className="hover-line">{t("back")}</span>
         </Link>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">

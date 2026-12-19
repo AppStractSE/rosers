@@ -17,8 +17,7 @@ export default function CtaBand({
   const t = useTranslations("Cta");
   const c = useTranslations("Contact");
 
-  const link =
-    "text-gold hover:text-brass font-serif text-2xl transition-colors";
+  const link = "hover-line text-gold hover:text-brass font-serif text-2xl";
 
   return (
     <section id="contact" className="py-24 md:py-36">

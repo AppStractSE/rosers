@@ -14,7 +14,6 @@ import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { use } from "react";
 
@@ -126,17 +125,12 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
               <div>
                 <p className="eyebrow">{service.eyebrow}</p>
                 <h2 className="text-gold group-hover:text-brass mt-3 font-serif text-[clamp(1.9rem,3vw,3.25rem)] leading-[1.05] font-extralight transition-colors">
-                  {service.title}
+                  <span className="hover-line">{service.title}</span>
                 </h2>
                 <p className="text-ivory mt-4 max-w-md font-serif text-lg leading-snug">
                   {service.text}
                 </p>
               </div>
-              <ArrowUpRight
-                aria-hidden
-                strokeWidth={1}
-                className="text-gold ease-luxe mt-8 size-6 shrink-0 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 md:mt-10"
-              />
             </div>
           </Link>
         ))}
@@ -161,7 +155,6 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         <div className="mt-14 flex justify-center md:mt-20">
           <ArrowLink href="/events">{t("featured.cta")}</ArrowLink>
         </div>
-
       </section>
 
       {/* Contact: the form right on the home page. */}

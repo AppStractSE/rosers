@@ -116,8 +116,7 @@ export default function Footer() {
               ·
             </span>
             <p className="w-full leading-relaxed md:w-auto">
-              © {new Date().getFullYear()} Rosers Event & Gastronomi ·{" "}
-              {t("rights")}
+              © {new Date().getFullYear()} Rosers
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">

@@ -28,11 +28,11 @@ export default function HistoryList({
   return (
     <section
       id={id}
-      className="bg-ink-850 grid lg:min-h-[max(36rem,min(50vw,46rem))] lg:grid-cols-2"
+      className="bg-ink-850 grid sm:min-h-[min(80vw,34rem)] sm:grid-cols-2 lg:min-h-[max(36rem,min(50vw,46rem))]"
     >
-      {/* The archive photos are 900px wide: half the page, at about 4:3,
-          keeps them crisp. */}
-      <div className="relative aspect-4/3 overflow-hidden lg:aspect-auto">
+      {/* The archive photos are small: from 640px they take half the
+          width beside the text, so they are never blown up across a tablet. */}
+      <div className="relative aspect-4/3 overflow-hidden sm:aspect-auto">
         {items.map((it, i) =>
           it.image ? (
             <Image
@@ -42,7 +42,7 @@ export default function HistoryList({
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className={cn(
-                "ease-luxe object-cover object-[50%_25%] transition-opacity duration-700",
+                "ease-luxe object-cover object-[50%_20%] transition-opacity duration-700",
                 i === index ? "opacity-100" : "opacity-0",
               )}
             />
@@ -50,9 +50,9 @@ export default function HistoryList({
         )}
       </div>
 
-      {/* On wide screens the chapter sits centred in the space above the
-          years at its foot. */}
-      <div className="flex flex-col gap-10 px-[max(1.25rem,5vw)] py-16 sm:px-12 lg:gap-0 lg:px-20 lg:pt-16 lg:pb-8 xl:px-28">
+      {/* Below lg the years run as a row of tabs above the chapter; on wide
+          screens the chapter sits centred above the years at its foot. */}
+      <div className="flex flex-col gap-7 px-[max(1.25rem,5vw)] py-12 sm:justify-center sm:px-10 sm:py-12 md:px-12 lg:justify-start lg:gap-0 lg:px-20 lg:pt-16 lg:pb-8 xl:px-28">
         <div
           key={index}
           id="history-chapter"
@@ -67,7 +67,7 @@ export default function HistoryList({
           </p>
         </div>
 
-        <ul className="flex flex-col items-start">
+        <ul className="order-first flex flex-wrap gap-x-5 gap-y-1 lg:order-none lg:flex-col lg:items-start lg:gap-0">
           {items.map((it, i) => (
             <li key={it.year + i}>
               <button

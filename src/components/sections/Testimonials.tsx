@@ -61,8 +61,7 @@ export default function Testimonials() {
       </div>
 
       <div className="flex flex-col justify-center px-[max(1.25rem,5vw)] py-12 lg:py-20 lg:pr-20 xl:pr-28">
-        {/* The names first, like the courses heading a menu. */}
-        <div className="mb-8 grid w-fit grid-cols-2 justify-items-start gap-x-8 md:mb-12 md:flex md:flex-wrap md:items-center md:gap-x-6 md:gap-y-1">
+        <div className="mb-12 hidden w-fit flex-wrap items-center gap-x-6 gap-y-1 md:flex">
           {reviews.map((review, i) => (
             <button
               key={review.name}

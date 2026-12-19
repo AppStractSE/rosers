@@ -113,7 +113,7 @@ export default function Header() {
               aria-label={t("menu")}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="group text-gold hover:text-brass -ml-2 flex min-h-11 items-center gap-3 justify-self-start p-2 font-sans text-[0.6875rem] font-bold tracking-[0.2em] uppercase transition-colors duration-300"
+              className="group text-gold hover:text-brass -ml-2 flex min-h-11 items-center gap-3 justify-self-start p-2 font-sans text-[0.6875rem] tracking-[0.2em] uppercase transition-colors duration-300"
             >
               <span aria-hidden className="flex w-6 flex-col gap-1.5">
                 <span className="h-px w-full bg-current" />
@@ -150,7 +150,7 @@ export default function Header() {
           <div className="col-start-3 flex items-center justify-end gap-9">
             <Link
               href="/contact"
-              className="hover-line text-gold hover:text-brass hidden py-2 font-sans text-[0.6875rem] font-bold tracking-[0.2em] uppercase sm:inline-block"
+              className="hover-line text-gold hover:text-brass hidden py-2 font-sans text-[0.6875rem] tracking-[0.2em] uppercase sm:inline-block"
             >
               {t("contact")}
             </Link>
@@ -175,7 +175,7 @@ export default function Header() {
             aria-label={t("close")}
             autoFocus
             onClick={() => setOpen(false)}
-            className="hover:text-brass text-gold col-start-1 row-start-1 -ml-2 flex items-center gap-3 justify-self-start p-2 font-sans text-[0.6875rem] font-bold tracking-[0.2em] uppercase"
+            className="hover:text-brass text-gold col-start-1 row-start-1 -ml-2 flex items-center gap-3 justify-self-start p-2 font-sans text-[0.6875rem] tracking-[0.2em] uppercase"
           >
             <X aria-hidden className="size-5" strokeWidth={1} />
             <span className="xs:inline hidden">{t("close")}</span>

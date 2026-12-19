@@ -41,6 +41,9 @@ export default function Testimonials() {
       aria-label={t("Home.testimonials.title")}
       className="bg-ink-850 grid lg:min-h-[min(85svh,54vw)] lg:grid-cols-2"
     >
+      <h2 className="eyebrow bg-ink-900 px-[max(1.25rem,5vw)] pb-6 md:hidden">
+        {t("Home.testimonials.title")}
+      </h2>
       <div className="relative aspect-4/3 lg:order-2 lg:aspect-auto">
         {reviews.map(
           (review, i) =>
@@ -79,29 +82,28 @@ export default function Testimonials() {
             </button>
           ))}
         </div>
-        {/* Every quote shares one grid cell, so the block keeps the height of
-            the longest quote and nothing below it moves when they change. */}
-        <div className="relative">
-          <div className="grid" aria-live="polite">
+        {/* Share the quote, name and role rows so the arrows stay on the name. */}
+        <div className="grid grid-rows-[auto_auto_auto]">
+          <div className="col-start-1 row-span-3 row-start-1 grid grid-rows-subgrid" aria-live="polite">
             {reviews.map((review, i) => (
               <figure
                 key={review.name}
                 aria-hidden={i !== active}
                 className={cn(
-                  "ease-luxe col-start-1 row-start-1 self-start transition-opacity duration-700",
+                  "ease-luxe col-start-1 row-span-3 row-start-1 grid grid-rows-subgrid transition-opacity duration-700",
                   i === active
                     ? "opacity-100"
                     : "pointer-events-none opacity-0",
                 )}
               >
-                <blockquote className="text-gold font-serif text-[clamp(1.75rem,2.9vw,3.25rem)] leading-[1.14] font-extralight tracking-[-0.012em] text-pretty">
+                <blockquote className="text-gold mb-4 font-serif text-[clamp(1.75rem,2.9vw,3.25rem)] leading-[1.14] font-extralight tracking-[-0.012em] text-pretty md:mb-7">
                   {open}
                   {review.quote}
                   {close}
                 </blockquote>
-                <figcaption className="mt-7 pr-20 md:mt-10">
-                  <span className="eyebrow block">{review.name}</span>
-                  <span className="text-ivory mt-3 block font-serif text-lg">
+                <figcaption className="row-span-2 grid grid-rows-subgrid">
+                  <span className="eyebrow self-center pr-22">{review.name}</span>
+                  <span className="text-ivory font-serif text-lg">
                     {review.role}
                   </span>
                 </figcaption>
@@ -111,7 +113,7 @@ export default function Testimonials() {
 
           <nav
             aria-label={t("Home.testimonials.title")}
-            className="absolute right-0 bottom-0 flex items-center"
+            className="z-10 col-start-1 row-start-2 flex items-center justify-self-end"
           >
             <div className="-mr-3 flex items-center">
               <button

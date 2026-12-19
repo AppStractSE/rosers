@@ -34,9 +34,9 @@
       "cta": "Om oss"
     },
     "services": {
-      "eyebrow": "Det vi gör",
+      "eyebrow": "Mat och värdskap",
       "title": "Evenemang och konsultering",
-      "text": "Samma kök, två uppdrag. Vi lagar maten på era evenemang och hjälper hotell och restauranger med deras kök.",
+      "text": "Vi tar hand om er middag, från första menyförslaget till sista serveringen. På hotell och restauranger utvecklar vi menyer och arbetssätt tillsammans med era kockar.",
       "items": [
         {
           "key": "events",

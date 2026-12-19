@@ -64,14 +64,17 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       </div>
 
       {/* Who we are: photo to the edge, text beside it */}
-      <section id="intro" className="bg-ink-800 grid lg:grid-cols-2">
-        <div className="relative aspect-4/5 lg:aspect-auto lg:min-h-[min(100svh,64vw)]">
+      <section
+        id="intro"
+        className="bg-ink-800 grid lg:grid-cols-[clamp(40vw,75svh,50vw)_1fr]"
+      >
+        <div className="relative aspect-4/5 w-full">
           <Image
             src="/bengt-portrait-color-v2.webp"
             alt="Bengt Roser"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-[46%_top]"
+            className="object-cover object-[46%_49%]"
           />
         </div>
         <Reveal className="flex flex-col justify-center px-[max(1.25rem,5vw)] py-16 sm:px-12 lg:px-20 xl:px-28">

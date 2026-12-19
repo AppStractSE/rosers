@@ -34,9 +34,9 @@
       "cta": "About us"
     },
     "services": {
-      "eyebrow": "What we do",
+      "eyebrow": "Food and hospitality",
       "title": "Events and consulting",
-      "text": "One kitchen, two lines of work. We cook for your events and help hotels and restaurants with their kitchens.",
+      "text": "We look after your dinner from the first menu ideas to the final course. In hotels and restaurants, we work alongside your chefs to refine menus and the way the kitchen runs.",
       "items": [
         {
           "key": "events",

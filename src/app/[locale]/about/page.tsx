@@ -72,21 +72,8 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
         </div>
       </section>
 
-      {/* History timeline */}
-      <section id="history" className="bg-ink-850 py-20 md:py-32">
-        <div className="container-luxe">
-          <Reveal className="max-w-3xl">
-            <Heading>{t("history.title")}</Heading>
-            <p className="text-ivory mt-4 font-serif text-xl leading-relaxed">
-              {t("history.text")}
-            </p>
-          </Reveal>
-
-          <div className="mt-9 md:mt-16">
-            <HistoryList items={milestones} />
-          </div>
-        </div>
-      </section>
+      {/* History */}
+      <HistoryList id="history" items={milestones} />
 
       {/* Team */}
       <section className="py-20 md:py-32">

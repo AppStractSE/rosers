@@ -12,41 +12,46 @@ export interface HistoryItem {
 }
 
 /**
- * The chosen year's photo on the left; on the right its chapter, and under
- * it the years as a short list, each one a button.
+ * The history as a two-part band like the home intro: the chosen year's
+ * photo fills the left half, the chapter and the list of years the right.
  */
-export default function HistoryList({ items }: { items: HistoryItem[] }) {
+export default function HistoryList({
+  id,
+  items,
+}: {
+  id?: string;
+  items: HistoryItem[];
+}) {
   const [index, setIndex] = useState(0);
   const item = items[index];
 
   return (
-    <div className="grid gap-8 md:grid-cols-12 md:items-center md:gap-10 lg:gap-16">
-      {items.some((it) => it.image) && (
-        <div className="relative aspect-4/3 overflow-hidden md:col-span-7">
-          {items.map((it, i) =>
-            it.image ? (
-              <Image
-                key={it.year + i}
-                src={it.image}
-                alt={i === index ? it.title : ""}
-                fill
-                sizes="(min-width: 768px) 55vw, 100vw"
-                className={cn(
-                  "ease-luxe object-cover transition-opacity duration-700",
-                  i === index ? "opacity-100" : "opacity-0",
-                )}
-              />
-            ) : null,
-          )}
-        </div>
-      )}
+    <section id={id} className="bg-ink-850 grid lg:grid-cols-2">
+      {/* The archive photos are 900px wide: half the page keeps them crisp. */}
+      <div className="relative aspect-4/3 overflow-hidden">
+        {items.map((it, i) =>
+          it.image ? (
+            <Image
+              key={it.year + i}
+              src={it.image}
+              alt={i === index ? it.title : ""}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className={cn(
+                "ease-luxe object-cover transition-opacity duration-700",
+                i === index ? "opacity-100" : "opacity-0",
+              )}
+            />
+          ) : null,
+        )}
+      </div>
 
-      <div className="md:col-span-5 lg:col-span-4 lg:col-start-9">
+      <div className="flex flex-col justify-between gap-10 px-[max(1.25rem,5vw)] py-16 sm:px-12 lg:px-20 lg:py-20 xl:px-28">
         <div
           key={index}
           id="history-chapter"
           aria-live="polite"
-          className="animate-fade-up md:min-h-[9em]"
+          className="animate-fade-up"
         >
           <h3 className="text-gold font-serif text-2xl font-light md:text-3xl">
             {item.title}
@@ -56,7 +61,7 @@ export default function HistoryList({ items }: { items: HistoryItem[] }) {
           </p>
         </div>
 
-        <ul className="mt-8 flex flex-col items-start gap-y-1 md:mt-10">
+        <ul className="flex flex-col items-start gap-y-1">
           {items.map((it, i) => (
             <li key={it.year + i}>
               <button
@@ -65,7 +70,7 @@ export default function HistoryList({ items }: { items: HistoryItem[] }) {
                 aria-controls="history-chapter"
                 onClick={() => setIndex(i)}
                 className={cn(
-                  "hover-line py-1 font-serif text-2xl leading-tight font-normal transition-colors",
+                  "hover-line py-1 font-serif text-lg leading-tight font-normal transition-colors md:text-xl",
                   i === index
                     ? "text-gold bg-[length:100%_1px]"
                     : "text-brass hover:text-gold",
@@ -77,6 +82,6 @@ export default function HistoryList({ items }: { items: HistoryItem[] }) {
           ))}
         </ul>
       </div>
-    </div>
+    </section>
   );
 }

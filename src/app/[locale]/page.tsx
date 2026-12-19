@@ -171,7 +171,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* Contact: the form right on the home page. */}
       <section id="contact" className="bg-ink-800 mt-24 md:mt-36">
-        <div className="container-luxe grid items-center gap-10 py-24 md:py-36 lg:grid-cols-[2fr_3fr] lg:gap-28">
+        <div className="container-luxe grid items-start gap-10 py-24 md:py-36 lg:grid-cols-[2fr_3fr] lg:gap-28">
           <Reveal>
             <Eyebrow>{cta("eyebrow")}</Eyebrow>
             <Heading className="mt-6">{cta("title")}</Heading>

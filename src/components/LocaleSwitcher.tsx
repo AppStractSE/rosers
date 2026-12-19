@@ -27,7 +27,7 @@ export default function LocaleSwitcher({ className }: { className?: string }) {
       {routing.locales.map((lang, i) => (
         <span key={lang} className="flex items-center gap-1">
           {i > 0 && (
-            <span aria-hidden className="text-ivory/30">
+            <span aria-hidden className="text-brass">
               |
             </span>
           )}
@@ -45,10 +45,10 @@ export default function LocaleSwitcher({ className }: { className?: string }) {
               })
             }
             className={cn(
-              "px-1 py-2 tracking-[0.2em] uppercase transition-colors",
+              "min-h-11 px-1 py-2 tracking-[0.15em] uppercase transition-colors",
               lang === locale
                 ? "text-gold font-bold"
-                : "text-gold/80 hover:text-gold",
+                : "text-gold hover:text-brass",
             )}
           >
             {lang}

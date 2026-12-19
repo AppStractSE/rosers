@@ -7,7 +7,9 @@ import Testimonials from "@/components/sections/Testimonials";
 import { ArrowLink } from "@/components/ui/ButtonLink";
 import { Eyebrow, Heading, Prose } from "@/components/ui/Typography";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/cn";
+import EventGallery, {
+  type EventItem,
+} from "@/components/sections/EventGallery";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
@@ -21,47 +23,6 @@ interface Service {
   title: string;
   text: string;
   image: string;
-}
-
-interface EventItem {
-  slug: string;
-  title: string;
-  subtitle: string;
-  image: string;
-}
-
-/** One featured project: the photograph, then its caption. */
-function Project({
-  event,
-  sizes,
-  imageClass,
-}: {
-  event: EventItem;
-  sizes: string;
-  imageClass: string;
-}) {
-  return (
-    <Link
-      href={{ pathname: "/events/[slug]", params: { slug: event.slug } }}
-      className="group block"
-    >
-      <div className={cn("relative", imageClass)}>
-        <Image
-          src={event.image}
-          alt={event.title}
-          fill
-          sizes={sizes}
-          className="object-cover"
-        />
-      </div>
-      <div className="px-6 pt-5 sm:px-12 md:pt-8">
-        <p className="eyebrow">{event.subtitle}</p>
-        <h3 className="text-gold group-hover:text-brass mt-2 font-serif text-2xl font-light transition-colors md:text-3xl">
-          {event.title}
-        </h3>
-      </div>
-    </Link>
-  );
 }
 
 export async function generateMetadata({
@@ -86,12 +47,12 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
   const services = t.raw("services.items") as Service[];
   const items = events.raw("items") as EventItem[];
   // The two royal weddings down the left, and on the right Pyeongchang
-  // (indoors, evening light, full resolution) above Saab.
+  // (indoors, evening light) above the Shanghai pavilion at night.
   const featured = [
     "carl-philip-sofia",
     "pyeongchang-2018",
     "victoria-daniel",
-    "saab-gripen",
+    "expo-2010-shanghai",
   ].map((slug) => items.find((e) => e.slug === slug)!);
 
   return (
@@ -103,11 +64,8 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       </div>
 
       {/* Who we are: photo to the edge, text beside it */}
-      <section
-        id="intro"
-        className="bg-ink-800 grid scroll-mt-[-6rem] lg:grid-cols-2"
-      >
-        <div className="relative aspect-4/5 lg:aspect-auto lg:min-h-[100svh]">
+      <section id="intro" className="bg-ink-800 grid lg:grid-cols-2">
+        <div className="relative aspect-4/5 lg:aspect-auto lg:min-h-[min(100svh,64vw)]">
           <Image
             src="/bengt.webp"
             alt="Bengt Roser"
@@ -157,28 +115,21 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Featured events: a left-aligned title over an edge-to-edge grid,
           its text on the same line as the captions beneath. */}
       <section aria-label={t("featured.title")} className="pt-10 md:pt-32">
-        <Reveal className="flex items-end justify-between gap-8 px-6 sm:px-12">
+        <Reveal className="flex items-end justify-between gap-8 px-6 md:px-[4vw]">
           <Heading>{t("featured.title")}</Heading>
           <ArrowLink
             href="/events"
-            className="mb-2 hidden shrink-0 lg:inline-block"
+            className="mb-2 hidden shrink-0 md:inline-block"
           >
             {t("featured.cta")}
           </ArrowLink>
         </Reveal>
 
-        <div className="mt-9 grid gap-y-10 md:mt-16 md:grid-cols-2 md:gap-y-16">
-          {featured.map((event) => (
-            <Project
-              key={event.slug}
-              event={event}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              imageClass="aspect-4/3 md:aspect-auto md:h-[min(42vw,68svh)]"
-            />
-          ))}
+        <div className="mt-9 md:mt-16">
+          <EventGallery items={featured} />
         </div>
 
-        <div className="mt-8 px-6 sm:px-12 lg:hidden">
+        <div className="mt-8 px-6 md:hidden">
           <ArrowLink href="/events">{t("featured.cta")}</ArrowLink>
         </div>
       </section>

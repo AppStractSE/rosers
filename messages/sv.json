@@ -48,7 +48,7 @@
           "key": "consulting",
           "eyebrow": "Senior köksbrigad",
           "title": "Rosers Konsultering",
-          "text": "En senior köksbrigad som hjälper hotell och restauranger med meny, kök och logistik.",
+          "text": "Våra kockar och logistiker hjälper hotell och restauranger med meny, kök och personal.",
           "image": "/rosers-consulting.webp"
         }
       ]
@@ -80,7 +80,8 @@
     "eyebrow": "Kontakt",
     "title": "Berätta om ert evenemang",
     "text": "Vi svarar personligen, oftast samma dag.",
-    "button": "Kontakta oss"
+    "button": "Kontakta oss",
+    "consulting": "Berätta om ert kök"
   },
   "Events": {
     "meta": {
@@ -88,14 +89,14 @@
       "description": "Ett urval av Rosers uppdrag: kungliga bröllop, Volvo Ocean Race, vinter-OS, sjösättningen av HMS Visby och världsutställningen i Shanghai."
     },
     "hero": {
-      "eyebrow": "Rosers Evenemang",
       "title": "Evenemang",
-      "image": "/hero-image-global-events.webp"
+      "image": "/hero-image-global-events.webp",
+      "action": "Se uppdragen"
     },
     "intro": {
       "eyebrow": "Från Skara till Shanghai",
       "title": "Upp till 40 000 gäster",
-      "text": "Vi tar hand om hela måltiden: meny, råvaror, kök, personal och servering. Ofta på platser som inte är byggda för mat, som hangarer, tält och historiska byggnader utan vatten och el."
+      "text": "Vi planerar menyn, bygger upp köket och sköter serveringen. Ibland i en festvåning, ibland i en hangar eller en historisk byggnad utan el och vatten."
     },
     "pillars": [
       {
@@ -105,12 +106,12 @@
       },
       {
         "title": "Hantverk",
-        "text": "Menyer som tas fram för varje tillfälle, från smörgåsar till iskonst.",
+        "text": "Vi tar fram menyn för varje uppdrag, från de första snittarna till desserten.",
         "image": "/food005.webp"
       },
       {
         "title": "Utomlands",
-        "text": "Uppdrag i Asien, Europa och på hamnstopp världen över.",
+        "text": "Från den svenska paviljongen i Shanghai till hamnstoppen under Volvo Ocean Race.",
         "image": "/event001.webp"
       }
     ],
@@ -179,32 +180,32 @@
       "description": "En senior köksbrigad som hjälper hotell, restauranger och kedjor med meny, kök och logistik."
     },
     "hero": {
-      "eyebrow": "Rosers Konsultering",
       "title": "Konsultering",
-      "image": "/hero-image-what-we-do.webp"
+      "image": "/hero-image-what-we-do.webp",
+      "action": "Kontakta oss"
     },
     "intro": {
-      "eyebrow": "En senior köksbrigad",
-      "title": "Erfarenhet från kök i alla storlekar",
-      "text": "Vi har samlat en senior brigad av kockar och logistiker med decennier i yrket, från små restauranger till storkök. I dag arbetar vi som konsulter för hotell, restauranger och kedjor som vill utveckla sin verksamhet."
+      "eyebrow": "Kök och logistik",
+      "title": "Erfarenhet från små kök och stora banketter",
+      "text": "Våra kockar och logistiker hjälper hotell och restauranger med allt från menyplanering till arbetsflödet i köket. Vi går igenom era arbetssätt och föreslår konkreta förändringar."
     },
     "items": [
       {
         "title": "Kök och meny",
         "subtitle": "Genomgång",
-        "text": "Vi går igenom kök, meny och arbetssätt tillsammans med er och föreslår förbättringar.",
+        "text": "Vi går igenom menyn tillsammans med er och ser hur rätterna kan förberedas och serveras med det kök ni har.",
         "image": "/event003.webp"
       },
       {
         "title": "Personal",
         "subtitle": "Utbildning",
-        "text": "Utbildning och handledning av kökspersonal, från rutiner till nya rätter.",
+        "text": "Våra kockar handleder kökspersonalen i det dagliga arbetet och när nya rätter kommer på menyn.",
         "image": "/staff001.webp"
       },
       {
         "title": "Logistik",
         "subtitle": "Inköp och lager",
-        "text": "Lager, inköp och leveranskedjor. Det som avgör om ett kök klarar en fullsatt fredagskväll.",
+        "text": "Vi ser över inköp, leveranser och lager utifrån menyn och antalet gäster.",
         "image": "/event005.webp"
       }
     ]
@@ -215,14 +216,14 @@
       "description": "Rosers har drivit hotell, restauranger, catering och evenemang sedan 1966. Från Skara Stadshotell till världsutställningen i Shanghai."
     },
     "hero": {
-      "eyebrow": "Om oss",
       "title": "Om oss",
-      "image": "/hero-image-who-we-are.webp"
+      "image": "/hero-image-who-we-are.webp",
+      "action": "Vår historia"
     },
     "intro": {
       "eyebrow": "Vilka vi är",
       "title": "En restaurangfamilj från Skara",
-      "text": "Familjen Roser har drivit hotell, restauranger, catering och evenemang i över femtio år. I dag är verksamheten samlad i Rosers Event & Gastronomi.\n\nVarje uppdrag bemannas med ett fast team och utvalda specialister, från en middag för sex till ett evenemang med tiotusentals gäster."
+      "text": "Familjen Roser tog över Skara Stadshotell 1966. Där började Bengt Roser laga mat för andra. I dag arbetar vi i hela Sverige och utomlands, från privata middagar till internationella evenemang."
     },
     "team": [
       {
@@ -233,14 +234,13 @@
       },
       {
         "title": "Arton minuter",
-        "subtitle": "Lika noga i stort som smått",
-        "text": "Det är lika viktigt för oss att tio smörgåsar blir fantastiska som att servera 600 portioner torskrygg, ångande och perfekt upplagda, på 18 minuter.",
+        "subtitle": "Servering",
+        "text": "På 18 minuter ska 600 gäster få sin torskrygg. När den sista tallriken lämnar köket ska fisken vara lika varm som på den första.",
         "image": "/food004.webp"
       }
     ],
     "history": {
-      "eyebrow": "Vår historia",
-      "title": "Historia",
+      "title": "Vår historia",
       "text": "Från Skara Stadshotell till världsutställningen i Shanghai.",
       "items": [
         {
@@ -259,7 +259,7 @@
           "year": "2000",
           "title": "HMS Visby",
           "text": "Sjösättningsmiddagen på Kockums varv blir början på ett långt samarbete med marinindustrin.",
-          "image": "/bengt002.webp"
+          "image": "/kockums-hms-visby.webp"
         },
         {
           "year": "2010",
@@ -270,7 +270,7 @@
         {
           "year": "I dag",
           "title": "Kunglig hovleverantör",
-          "text": "Catering och evenemang för sex till 40 000 gäster.",
+          "text": "Vi ordnar catering och evenemang för sällskap från sex personer till 40 000 gäster.",
           "image": "/event003.webp"
         }
       ],
@@ -289,7 +289,7 @@
     },
     "eyebrow": "Kontakt",
     "title": "Kontakt",
-    "text": "Berätta om ert evenemang. Vi svarar personligen, oftast samma dag.",
+    "text": "Hör av er om catering, evenemang eller konsultering. Vi svarar personligen, oftast samma dag.",
     "email": "E-post",
     "phone": "Telefon",
     "follow": "Följ oss"
@@ -344,7 +344,8 @@
     "contact": "Kontakt",
     "follow": "Följ oss",
     "rights": "Alla rättigheter förbehållna",
-    "webDesignBy": "Webbdesign av Appstract"
+    "webDesignBy": "Webbdesign av Appstract",
+    "top": "Till toppen"
   },
   "NotFound": {
     "title": "Sidan finns inte",

@@ -1,9 +1,12 @@
+import { linkClass } from "@/components/ui/ButtonLink";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
 import IntroSplit from "@/components/sections/IntroSplit";
 import PageHero from "@/components/sections/PageHero";
-import { Eyebrow, Heading } from "@/components/ui/Typography";
-import { Link } from "@/i18n/navigation";
+import { Heading } from "@/components/ui/Typography";
+import EventGallery, {
+  type EventItem,
+} from "@/components/sections/EventGallery";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
@@ -11,20 +14,11 @@ import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import { use } from "react";
-import { FULL_RES_EVENT_PHOTOS } from "@/lib/images";
 
 interface Pillar {
   title: string;
   text: string;
   image: string;
-}
-
-interface EventItem {
-  slug: string;
-  title: string;
-  subtitle: string;
-  image: string;
-  description: string;
 }
 
 export async function generateMetadata({
@@ -53,6 +47,11 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
       <PageHero
         title={t("hero.title")}
         image={t("hero.image")}
+        action={
+          <a className={linkClass} href="#projects">
+            {t("hero.action")}
+          </a>
+        }
       />
 
       <IntroSplit
@@ -65,7 +64,7 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
       <section className="grid md:grid-cols-3">
         {pillars.map((pillar) => (
           <div key={pillar.title}>
-            <div className="relative aspect-4/5 md:aspect-auto md:h-[80svh]">
+            <div className="relative aspect-5/4 md:aspect-auto md:h-[min(39vw,65svh)]">
               <Image
                 src={pillar.image}
                 alt=""
@@ -74,11 +73,11 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
                 className="object-cover"
               />
             </div>
-            <div className="px-6 pt-10 pb-16 text-center sm:px-10">
-              <h3 className="font-serif text-3xl font-extralight text-gold">
+            <div className="px-6 pt-7 pb-12 text-center md:px-5 md:pb-0 lg:px-10 lg:pt-10">
+              <h3 className="text-gold font-serif text-3xl font-extralight">
                 {pillar.title}
               </h3>
-              <p className="mx-auto mt-4 max-w-sm font-serif text-lg leading-relaxed text-ivory">
+              <p className="text-ivory mx-auto mt-4 max-w-sm font-serif text-lg leading-relaxed">
                 {pillar.text}
               </p>
             </div>
@@ -86,58 +85,12 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
         ))}
       </section>
 
-      {/* Showcase: each event as one photo, to the edges only when the
-          photo is sharp enough for it; the 900px press photos stay at a
-          width where they are still crisp. */}
-      <section className="pt-32 md:pt-52">
-        <Reveal className="container-luxe mb-16 text-center md:mb-24">
-          <Eyebrow>{t("showcase.eyebrow")}</Eyebrow>
-          <Heading className="mx-auto mt-6 max-w-3xl">{t("showcase.title")}</Heading>
+      <section id="projects" className="pt-12 pb-20 md:py-32">
+        <Reveal className="mb-9 px-6 md:mb-16 md:px-[4vw]">
+          <Heading>{t("showcase.title")}</Heading>
         </Reveal>
-
-        <div className="space-y-24 md:space-y-36">
-          {items.map((item) => (
-            <Link
-              key={item.slug}
-              href={{ pathname: "/events/[slug]", params: { slug: item.slug } }}
-              className="group block"
-            >
-              {FULL_RES_EVENT_PHOTOS.has(item.image) ? (
-                <div className="relative h-[70svh] w-full md:h-[90svh]">
-                  <Image
-                    src={item.image}
-                    alt=""
-                    fill
-                    sizes="100vw"
-                    className="object-cover"
-                  />
-                </div>
-              ) : (
-                <div className="container-luxe">
-                  <div className="relative mx-auto aspect-4/3 max-w-3xl">
-                    <Image
-                      src={item.image}
-                      alt=""
-                      fill
-                      sizes="(min-width: 768px) 48rem, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-              )}
-              <div className="container-luxe pt-8 text-center">
-                <p className="eyebrow">{item.subtitle}</p>
-                <h3 className="mt-3 font-serif text-3xl font-light text-gold transition-colors group-hover:text-brass md:text-4xl">
-                  {item.title}
-                </h3>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <EventGallery items={items} panorama="pyeongchang-2018" />
       </section>
-
-      <div className="h-32 md:h-52" />
-
       <CtaBand />
     </>
   );

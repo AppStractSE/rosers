@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { contact, socials } from "@/lib/site";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import LocaleSwitcher from "./LocaleSwitcher";
@@ -19,34 +19,39 @@ export default function Footer() {
   const nav = useTranslations("Nav");
 
   return (
-    <footer className="relative overflow-hidden border-t border-brass/15 bg-ink-950">
+    <footer className="border-brass/15 bg-ink-950 relative overflow-hidden border-t">
       <div className="container-luxe pt-14 pb-10 md:pt-28">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Image
-              src="/rosers_logo.svg"
-              alt=""
-              width={56}
-              height={56}
-              className="mb-8 size-14 opacity-90"
-            />
-            <p className="font-serif text-6xl font-extralight tracking-[0.055em] text-gold uppercase md:text-7xl">
-              Rosers
-            </p>
-            <p className="mt-5 max-w-sm font-serif text-xl leading-relaxed text-ivory">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Link
+              href="/"
+              className="text-gold hover:text-brass inline-flex items-center gap-4 transition-colors lg:flex-col lg:items-start lg:gap-6"
+            >
+              <Image
+                src="/rosers_logo.svg"
+                alt=""
+                width={56}
+                height={56}
+                className="size-12 lg:size-14"
+              />
+              <span className="pt-1 font-serif text-5xl leading-none font-light tracking-[0.055em] uppercase lg:text-6xl">
+                Rosers
+              </span>
+            </Link>
+            <p className="text-ivory mt-3 max-w-sm font-serif text-lg leading-relaxed">
               {t("tagline")}
             </p>
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-3 lg:col-span-7">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-8 lg:col-span-8">
             <div>
-              <p className="eyebrow mb-6">{t("explore")}</p>
-              <ul className="space-y-3">
+              <p className="eyebrow mb-4">{t("explore")}</p>
+              <ul className="space-y-2">
                 {links.map((l) => (
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="font-serif text-lg text-ivory transition-colors hover:text-gold"
+                      className="text-ivory hover:text-gold font-serif text-lg transition-colors"
                     >
                       {nav(l.key)}
                     </Link>
@@ -54,13 +59,13 @@ export default function Footer() {
                 ))}
               </ul>
             </div>
-            <div>
-              <p className="eyebrow mb-6">{t("contact")}</p>
-              <ul className="space-y-3 font-serif text-lg text-ivory">
+            <div className="col-span-2 row-start-2 sm:col-span-1 sm:row-auto">
+              <p className="eyebrow mb-4">{t("contact")}</p>
+              <ul className="text-ivory space-y-2 font-serif text-lg">
                 <li>
                   <a
                     href={`mailto:${contact.email}`}
-                    className="transition-colors hover:text-gold"
+                    className="hover:text-gold transition-colors"
                   >
                     {contact.email}
                   </a>
@@ -68,7 +73,7 @@ export default function Footer() {
                 <li>
                   <a
                     href={contact.phoneHref}
-                    className="transition-colors hover:text-gold"
+                    className="hover:text-gold transition-colors"
                   >
                     {contact.phone}
                   </a>
@@ -76,17 +81,17 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <p className="eyebrow mb-6">{t("follow")}</p>
-              <ul className="space-y-3">
+              <p className="eyebrow mb-4">{t("follow")}</p>
+              <ul className="space-y-2">
                 {socials.map((s) => (
                   <li key={s.name}>
                     <a
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-3 font-serif text-lg text-ivory transition-colors hover:text-gold"
+                      className="group text-ivory hover:text-gold inline-flex items-center gap-2 font-serif text-lg transition-colors"
                     >
-                      <SocialIcon name={s.name} className="size-4 text-brass" />
+                      <SocialIcon name={s.name} className="text-brass size-4" />
                       {s.name}
                       <ArrowUpRight
                         aria-hidden
@@ -101,17 +106,22 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col gap-4 border-t border-brass/15 pt-8 font-sans text-[0.625rem] tracking-[0.2em] text-brass uppercase sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} Rosers Event & Gastronomi · {t("rights")}
+        <div className="border-brass/15 text-brass mt-12 flex flex-wrap items-center justify-between gap-5 border-t pt-8 font-sans text-[0.625rem] tracking-[0.2em] uppercase lg:mt-20">
+          <p className="w-full leading-relaxed md:w-auto">
+            © {new Date().getFullYear()} Rosers Event & Gastronomi ·{" "}
+            {t("rights")}
           </p>
-          <div className="flex items-center gap-8">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <LocaleSwitcher />
+            <a href="#main" className="hover:text-gold flex items-center gap-2">
+              {t("top")}{" "}
+              <ArrowUp aria-hidden className="size-4" strokeWidth={1.4} />
+            </a>
             <a
               href="https://www.appstract.se"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-gold"
+              className="hover:text-gold transition-colors"
             >
               {t("webDesignBy")}
             </a>

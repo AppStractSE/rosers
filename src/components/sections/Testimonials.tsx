@@ -29,7 +29,7 @@ export default function Testimonials() {
   return (
     <section
       aria-label={t("Home.testimonials.title")}
-      className="bg-ink-800 grid lg:min-h-[100svh] lg:grid-cols-2"
+      className="bg-ink-800 grid lg:min-h-[min(100svh,64vw)] lg:grid-cols-2"
     >
       <div className="relative aspect-4/3 lg:aspect-auto">
         {reviews.map((review, i) => (
@@ -38,7 +38,7 @@ export default function Testimonials() {
             src={review.image}
             alt=""
             fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            sizes="(min-width: 1024px) max(50vw, 90svh), 100vw"
             className={cn(
               "ease-luxe object-cover transition-opacity duration-700",
               i === active ? "opacity-100" : "opacity-0",

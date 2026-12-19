@@ -9,6 +9,7 @@ interface Props {
   imageAlt?: string;
   imagePosition?: string;
   before?: ReactNode;
+  action?: ReactNode;
   /** Keep a photo too small for the full width at a width where it is crisp. */
   contained?: boolean;
   className?: string;
@@ -22,17 +23,33 @@ export default function PageHero({
   imageAlt = "",
   imagePosition = "center",
   before,
+  action,
   contained = false,
   className,
 }: Props) {
   return (
     <section className={cn(className)}>
-      <div className="container-luxe pt-28 pb-9 text-center md:pt-40 md:pb-16">
+      <div
+        className={cn(
+          "pt-28 pb-9 md:pt-40 md:pb-14",
+          action
+            ? "flex flex-wrap items-end justify-between gap-x-8 gap-y-3 px-6 md:px-[5vw]"
+            : "container-luxe text-center",
+        )}
+      >
         {before}
         {eyebrow && <p className="eyebrow mb-5">{eyebrow}</p>}
-        <h1 className="mx-auto max-w-3xl font-serif text-5xl leading-[1.04] font-extralight text-gold md:text-7xl">
+        <h1
+          className={cn(
+            "text-gold font-serif leading-[1.03] font-extralight tracking-[-0.016em]",
+            action
+              ? "text-5xl md:text-7xl"
+              : "mx-auto max-w-[18em] text-5xl md:text-7xl",
+          )}
+        >
           {title}
         </h1>
+        {action && <div className="md:pb-2">{action}</div>}
       </div>
       {contained ? (
         <div className="container-luxe">
@@ -49,7 +66,7 @@ export default function PageHero({
           </div>
         </div>
       ) : (
-        <div className="relative h-[min(100vw,58svh)] w-full md:h-[80svh]">
+        <div className="relative h-[min(93vw,58svh)] w-full md:h-[min(49vw,76svh)]">
           <Image
             src={image}
             alt={imageAlt}

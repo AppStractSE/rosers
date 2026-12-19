@@ -17,7 +17,7 @@ const menuItems = [
   {
     href: "/consulting",
     key: "consulting",
-    image: "/hero-rosers-consulting.webp",
+    image: "/hero-image-what-we-do.webp",
   },
   { href: "/about", key: "about", image: "/bengt.webp" },
   { href: "/contact", key: "contact", image: "/hero-image-concept.webp" },
@@ -113,7 +113,7 @@ export default function Header() {
               aria-label={t("menu")}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="group text-gold hover:text-brass -ml-2 flex items-center gap-3 justify-self-start p-2 font-sans text-[0.6875rem] font-bold tracking-[0.2em] uppercase transition-colors duration-300"
+              className="group text-gold hover:text-brass -ml-2 flex min-h-11 items-center gap-3 justify-self-start p-2 font-sans text-[0.6875rem] font-bold tracking-[0.2em] uppercase transition-colors duration-300"
             >
               <span aria-hidden className="flex w-6 flex-col gap-1.5">
                 <span className="h-px w-full bg-current" />
@@ -123,12 +123,12 @@ export default function Header() {
             </button>
 
             {scrolled && (
-              <nav className="text-gold hidden items-center gap-6 font-sans text-[0.65rem] tracking-[0.16em] uppercase xl:flex">
+              <nav className="text-gold hidden items-center gap-6 font-sans text-[0.6875rem] tracking-[0.14em] uppercase xl:flex">
                 {navItems.map(({ href, key }) => (
                   <Link
                     key={href}
                     href={href}
-                    className="hover:text-brass py-2"
+                    className="hover:text-brass aria-[current=page]:decoration-brass py-2 transition-colors aria-[current=page]:underline aria-[current=page]:underline-offset-8"
                     aria-current={pathname === href ? "page" : undefined}
                   >
                     {t(key)}
@@ -177,8 +177,8 @@ export default function Header() {
           </button>
         </div>
 
-        <div className="masthead grid flex-1 py-8 lg:w-1/2">
-          <nav className="flex flex-col justify-center gap-2">
+        <div className="masthead grid flex-1 py-5 lg:w-1/2">
+          <nav className="flex flex-col justify-center gap-1 md:gap-2">
             {menuItems.map((item, i) => (
               <Link
                 key={item.href}
@@ -189,7 +189,7 @@ export default function Header() {
                 aria-current={pathname === item.href ? "page" : undefined}
                 style={{ animationDelay: i * 55 + "ms" }}
                 className={cn(
-                  "animate-fade-up w-fit py-2 font-serif text-[clamp(2.6rem,min(6vw,9svh),5.75rem)] leading-none font-extralight transition-colors",
+                  "animate-fade-up w-fit py-2 font-serif text-[clamp(2.25rem,min(12vw,8svh),4.5rem)] leading-none font-extralight transition-colors lg:text-[clamp(2.6rem,min(6vw,9svh),5.75rem)]",
                   activeImage === item.href
                     ? "text-gold"
                     : "text-ivory hover:text-gold",
@@ -207,10 +207,10 @@ export default function Header() {
                   src={image}
                   alt=""
                   fill
-                  sizes="50vw"
+                  sizes="(min-width: 1024px) max(50vw, 130svh), 1px"
                   className={cn(
                     "ease-luxe object-cover transition-opacity duration-500",
-                    href === "/" && "object-[72%_center]",
+                    href === "/" && "object-[32%_center]",
                     activeImage === href ? "opacity-100" : "opacity-0",
                   )}
                 />
@@ -219,7 +219,7 @@ export default function Header() {
           )}
         </div>
         <div className="masthead border-brass/15 flex flex-wrap items-end justify-between gap-6 border-t py-6 lg:w-1/2">
-          <div className="text-ivory/70 space-y-1 font-sans text-xs tracking-wider">
+          <div className="text-ivory space-y-2 font-sans text-xs tracking-wider">
             <a
               href={`mailto:${contact.email}`}
               className="hover:text-gold block"
@@ -238,7 +238,7 @@ export default function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.name}
-                className="text-ivory/60 hover:text-gold transition-colors"
+                className="text-ivory hover:text-gold transition-colors"
               >
                 <SocialIcon name={s.name} className="size-4" />
               </a>

@@ -5,7 +5,6 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 interface Props {
-  index?: number;
   eyebrow?: string;
   title: string;
   text: string;
@@ -15,9 +14,8 @@ interface Props {
   children?: ReactNode;
 }
 
-/** Editorial image + text row; the image is sticky on large screens so long stories read well. */
+/** Alternating photo and copy on wide screens. */
 export default function FeatureRow({
-  index,
   eyebrow,
   title,
   text,
@@ -29,15 +27,12 @@ export default function FeatureRow({
   return (
     <article
       id={id}
-      className="grid scroll-mt-28 items-start gap-10 md:grid-cols-12 md:gap-12 lg:gap-20"
+      className="grid scroll-mt-28 items-center gap-7 md:grid-cols-12 md:gap-12 lg:gap-20"
     >
       <Reveal
-        className={cn(
-          "md:sticky md:top-28 md:col-span-6",
-          reverse && "md:order-2 md:col-start-7",
-        )}
+        className={cn("md:col-span-6", reverse && "md:order-2 md:col-start-7")}
       >
-        <div className="group relative aspect-4/5 overflow-hidden bg-ink-800">
+        <div className="bg-ink-800 relative aspect-5/4 overflow-hidden md:aspect-square">
           <Image
             src={image}
             alt={title}
@@ -54,19 +49,11 @@ export default function FeatureRow({
           reverse ? "md:order-1 lg:col-start-1" : "lg:col-start-8",
         )}
       >
-        <div className="flex items-center gap-4">
-          {index !== undefined && (
-            <span className="font-serif text-2xl font-extralight text-brass">
-              {String(index).padStart(2, "0")}
-            </span>
-          )}
-          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        </div>
-        <Heading as="h3" size="md" className="mt-5">
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+        <Heading as="h3" className="mt-4">
           {title}
         </Heading>
-        <div aria-hidden className="my-8 h-px w-16 bg-brass/50" />
-        <Prose text={text} className="text-lg md:text-xl" />
+        <Prose text={text} className="mt-5 md:mt-7" />
         {children && <div className="mt-10">{children}</div>}
       </Reveal>
     </article>

@@ -1,11 +1,14 @@
+import { linkClass } from "@/components/ui/ButtonLink";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
 import FeatureRow from "@/components/sections/FeatureRow";
-import HistoryDial, { type HistoryItem } from "@/components/sections/HistoryDial";
+import HistoryDial, {
+  type HistoryItem,
+} from "@/components/sections/HistoryDial";
 import IntroSplit from "@/components/sections/IntroSplit";
 import PageHero from "@/components/sections/PageHero";
 import Royalty from "@/components/sections/Royalty";
-import { Eyebrow, Heading } from "@/components/ui/Typography";
+import { Heading } from "@/components/ui/Typography";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
@@ -48,6 +51,11 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
       <PageHero
         title={t("hero.title")}
         image={t("hero.image")}
+        action={
+          <a className={linkClass} href="#history">
+            {t("hero.action")}
+          </a>
+        }
       />
 
       <IntroSplit
@@ -57,7 +65,7 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
       />
 
       {/* Team */}
-      <section className="container-luxe space-y-28 pb-24 md:space-y-40 md:pb-36">
+      <section className="container-luxe space-y-16 pb-20 md:space-y-28 md:pb-32">
         {team.map((item, i) => (
           <FeatureRow
             key={item.title}
@@ -73,18 +81,17 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
       {/* History timeline */}
       <section
         id="history"
-        className="scroll-mt-20 overflow-hidden border-t border-brass/15 bg-ink-850 py-32 md:py-52"
+        className="border-brass/15 bg-ink-850 overflow-hidden border-t py-16 md:py-28"
       >
         <div className="container-luxe">
           <Reveal className="max-w-3xl">
-            <Eyebrow>{t("history.eyebrow")}</Eyebrow>
-            <Heading className="mt-6">{t("history.title")}</Heading>
-            <p className="mt-8 font-serif text-xl leading-relaxed text-ivory/90">
+            <Heading>{t("history.title")}</Heading>
+            <p className="text-ivory mt-4 font-serif text-xl leading-relaxed">
               {t("history.text")}
             </p>
           </Reveal>
 
-          <div className="mt-16 text-ivory md:mt-20">
+          <div className="text-ivory mt-9 md:mt-14">
             <HistoryDial
               items={milestones}
               labels={{

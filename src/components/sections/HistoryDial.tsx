@@ -73,13 +73,13 @@ export default function HistoryDial({
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.4 },
+      { threshold: 0.2 },
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const running = playing && inView && !hovered;
+  const running = playing && inView && (!hovered || userPlaying === true);
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === "ArrowLeft") {
@@ -95,14 +95,14 @@ export default function HistoryDial({
     <div
       ref={rootRef}
       onKeyDown={onKeyDown}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="relative"
+      onPointerEnter={(e) => setHovered(e.pointerType === "mouse")}
+      onPointerLeave={() => setHovered(false)}
+      className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16"
     >
       {/* Photo for the active year, crossfading. The archive photos are
           900px, so they sit at a width where they stay crisp. */}
       {items.some((it) => it.image) && (
-        <div className="relative mx-auto mb-20 aspect-4/3 max-w-3xl md:mb-28">
+        <div className="relative mx-auto aspect-4/3 w-full max-w-3xl">
           {items.map((it, i) =>
             it.image ? (
               <Image
@@ -110,9 +110,9 @@ export default function HistoryDial({
                 src={it.image}
                 alt={i === index ? it.title : ""}
                 fill
-                sizes="(min-width: 768px) 48rem, 100vw"
+                sizes="(min-width: 1024px) 46vw, 100vw"
                 className={cn(
-                  "object-cover transition-opacity duration-1000 ease-luxe",
+                  "ease-luxe object-cover transition-opacity duration-1000",
                   i === index ? "opacity-100" : "opacity-0",
                 )}
               />
@@ -121,153 +121,156 @@ export default function HistoryDial({
         </div>
       )}
 
-      {/* Dial */}
-      <div
-        className="relative mx-auto max-w-6xl cursor-grab touch-pan-y select-none active:cursor-grabbing"
-        onPointerDown={(e) => {
-          dragStart.current = e.clientX;
-        }}
-        onPointerUp={(e) => {
-          if (dragStart.current === null) return;
-          const dx = e.clientX - dragStart.current;
-          dragStart.current = null;
-          if (Math.abs(dx) > 40) go(dx < 0 ? index + 1 : index - 1);
-        }}
-        onPointerCancel={() => {
-          dragStart.current = null;
-        }}
-      >
-        <svg
-          viewBox={`0 0 ${W} ${H}`}
-          className="relative left-1/2 block w-[240%] max-w-none -translate-x-1/2 overflow-visible md:w-full [mask-image:linear-gradient(to_bottom,black_45%,transparent_92%)]"
-          aria-hidden
+      <div className="min-w-0 overflow-hidden">
+        {/* Dial */}
+        <div
+          className="relative mx-auto max-w-6xl cursor-grab touch-pan-y [mask-image:linear-gradient(to_right,transparent,black_12%_88%,transparent)] select-none active:cursor-grabbing"
+          onPointerDown={(e) => {
+            dragStart.current = e.clientX;
+          }}
+          onPointerUp={(e) => {
+            if (dragStart.current === null) return;
+            const dx = e.clientX - dragStart.current;
+            dragStart.current = null;
+            if (Math.abs(dx) > 40) go(dx < 0 ? index + 1 : index - 1);
+          }}
+          onPointerCancel={() => {
+            dragStart.current = null;
+          }}
         >
-          <circle
-            cx={CX}
-            cy={CY}
-            r={R}
-            fill="none"
-            stroke="currentColor"
-            strokeOpacity={0.12}
-          />
-          <g
-            style={{
-              transform: `rotate(${-index * STEP}deg)`,
-              transformOrigin: `${CX}px ${CY}px`,
-              transition: "transform 1.1s cubic-bezier(0.22, 1, 0.36, 1)",
-            }}
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            className="relative left-1/2 block w-[190%] max-w-none -translate-x-1/2 overflow-visible [mask-image:linear-gradient(to_bottom,black_45%,transparent_92%)] sm:w-[145%]"
+            aria-hidden
           >
-            {ticks.map((deg) => (
-              <line
-                key={deg}
-                x1={CX}
-                x2={CX}
-                y1={CY - R}
-                y2={CY - R + (deg % 10 === 0 ? 14 : 8)}
-                stroke="currentColor"
-                strokeOpacity={deg % 10 === 0 ? 0.35 : 0.18}
-                transform={`rotate(${deg} ${CX} ${CY})`}
-              />
-            ))}
-            {items.map((it, i) => (
-              <g
-                key={it.year + i}
-                transform={`rotate(${i * STEP} ${CX} ${CY})`}
-                onClick={() => go(i)}
-                className="cursor-pointer"
-              >
+            <circle
+              cx={CX}
+              cy={CY}
+              r={R}
+              fill="none"
+              stroke="currentColor"
+              strokeOpacity={0.12}
+            />
+            <g
+              style={{
+                transform: `rotate(${-index * STEP}deg)`,
+                transformOrigin: `${CX}px ${CY}px`,
+                transition: "transform 1.1s cubic-bezier(0.22, 1, 0.36, 1)",
+              }}
+            >
+              {ticks.map((deg) => (
                 <line
+                  key={deg}
                   x1={CX}
                   x2={CX}
                   y1={CY - R}
-                  y2={CY - R + 26}
-                  stroke={i === index ? "var(--color-gold)" : "var(--color-brass)"}
-                  strokeOpacity={i === index ? 1 : 0.5}
-                  strokeWidth={1.5}
+                  y2={CY - R + (deg % 10 === 0 ? 14 : 8)}
+                  stroke="currentColor"
+                  strokeOpacity={deg % 10 === 0 ? 0.35 : 0.18}
+                  transform={`rotate(${deg} ${CX} ${CY})`}
                 />
-                <text
-                  x={CX}
-                  y={CY - R - 22}
-                  textAnchor="middle"
-                  className={cn(
-                    "font-serif text-[26px] transition-[fill,opacity] duration-700",
-                    i === index ? "fill-gold" : "fill-ivory/45 hover:fill-ivory/80",
-                  )}
+              ))}
+              {items.map((it, i) => (
+                <g
+                  key={it.year + i}
+                  transform={`rotate(${i * STEP} ${CX} ${CY})`}
+                  onClick={() => go(i)}
+                  className="cursor-pointer"
                 >
-                  {it.year}
-                </text>
-              </g>
-            ))}
-          </g>
-          {/* Fixed pointer */}
-          <circle cx={CX} cy={CY - R} r={7} fill="var(--color-gold)" />
-          <line
-            x1={CX}
-            x2={CX}
-            y1={CY - R}
-            y2={CY - R + 34}
-            stroke="var(--color-gold)"
-            strokeWidth={2}
-          />
-        </svg>
+                  <line
+                    x1={CX}
+                    x2={CX}
+                    y1={CY - R}
+                    y2={CY - R + 26}
+                    stroke={
+                      i === index ? "var(--color-gold)" : "var(--color-brass)"
+                    }
+                    strokeOpacity={i === index ? 1 : 0.5}
+                    strokeWidth={1.5}
+                  />
+                  <text
+                    x={CX}
+                    y={CY - R - 22}
+                    textAnchor="middle"
+                    className={cn(
+                      "font-serif text-[25px] transition-[fill,opacity] duration-700",
+                      i === index ? "fill-gold" : "fill-brass hover:fill-gold",
+                    )}
+                  >
+                    {it.year}
+                  </text>
+                </g>
+              ))}
+            </g>
+            {/* Fixed pointer */}
+            <circle cx={CX} cy={CY - R} r={7} fill="var(--color-gold)" />
+            <line
+              x1={CX}
+              x2={CX}
+              y1={CY - R}
+              y2={CY - R + 34}
+              stroke="var(--color-gold)"
+              strokeWidth={2}
+            />
+          </svg>
 
-        {/* Active chapter, inside the arc from md up */}
-        <div
-          key={index}
-          aria-live={running ? "off" : "polite"}
-          className="relative -mt-[38%] animate-fade-up px-2 text-center md:absolute md:inset-x-0 md:top-[30%] md:mt-0 md:px-6"
-        >
-          <p className="font-sans text-[0.6875rem] font-normal tracking-[0.24em] text-brass uppercase tabular-nums">
-            {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
-          </p>
-          <p className="mt-3 font-serif text-[5rem] leading-none font-extralight text-gold sm:text-[6.5rem] lg:text-[8rem]">
-            {item.year}
-          </p>
-          <h3 className="mt-5 font-serif text-2xl font-light text-gold md:text-3xl">
-            {item.title}
-          </h3>
-          <p className="mx-auto mt-4 max-w-xl font-serif text-xl leading-relaxed text-ivory">
-            {item.text}
-          </p>
-        </div>
-      </div>
-
-      {/* Controls */}
-      <div className="mx-auto mt-14 flex max-w-xl flex-col items-center gap-8 md:mt-6">
-        <div className="flex items-center gap-3">
-          <ControlButton label={labels.previous} onClick={() => go(index - 1)}>
-            <ChevronLeft className="size-4" strokeWidth={1.25} />
-          </ControlButton>
-          <ControlButton
-            label={playing ? labels.pause : labels.play}
-            onClick={() => setPlaying(!playing)}
-          >
-            {playing ? (
-              <Pause className="size-3.5" strokeWidth={1.25} />
-            ) : (
-              <Play className="size-3.5" strokeWidth={1.25} />
-            )}
-          </ControlButton>
-          <ControlButton label={labels.next} onClick={() => go(index + 1)}>
-            <ChevronRight className="size-4" strokeWidth={1.25} />
-          </ControlButton>
-        </div>
-        <div className="h-px w-40 bg-ivory/15">
+          {/* Keep the chapter in normal flow so longer translations fit. */}
           <div
-            key={`${index}-${playing}`}
-            onAnimationEnd={() => go(index + 1)}
-            className={cn(
-              "dial-progress h-full origin-left bg-gold",
-              playing ? "animate-[dial-progress_linear_both]" : "scale-x-0",
-            )}
-            style={{
-              animationDuration: `${AUTOPLAY_MS}ms`,
-              animationPlayState: running ? "running" : "paused",
-            }}
-          />
+            key={index}
+            aria-live={running ? "off" : "polite"}
+            className="animate-fade-up relative -mt-[56%] px-2 text-center sm:-mt-[43%]"
+          >
+            <p className="text-gold font-serif text-[clamp(4rem,7vw,6.5rem)] leading-none font-extralight">
+              {item.year}
+            </p>
+            <h3 className="text-gold mt-3 font-serif text-2xl font-light md:text-3xl">
+              {item.title}
+            </h3>
+            <p className="text-ivory mx-auto mt-3 min-h-[4.5em] max-w-[24em] font-serif text-lg leading-normal md:text-xl">
+              {item.text}
+            </p>
+          </div>
+        </div>
+
+        {/* Controls */}
+        <div className="mx-auto mt-4 flex max-w-xl flex-col items-center gap-4">
+          <div className="flex items-center gap-3">
+            <ControlButton
+              label={labels.previous}
+              onClick={() => go(index - 1)}
+            >
+              <ChevronLeft className="size-4" strokeWidth={1.25} />
+            </ControlButton>
+            <ControlButton
+              label={playing ? labels.pause : labels.play}
+              onClick={() => setPlaying(!playing)}
+            >
+              {playing ? (
+                <Pause className="size-3.5" strokeWidth={1.25} />
+              ) : (
+                <Play className="size-3.5" strokeWidth={1.25} />
+              )}
+            </ControlButton>
+            <ControlButton label={labels.next} onClick={() => go(index + 1)}>
+              <ChevronRight className="size-4" strokeWidth={1.25} />
+            </ControlButton>
+          </div>
+          <div className="bg-ivory/15 h-px w-40">
+            <div
+              key={`${index}-${playing}`}
+              onAnimationEnd={() => go(index + 1)}
+              className={cn(
+                "dial-progress bg-gold h-full origin-left",
+                playing ? "animate-[dial-progress_linear_both]" : "scale-x-0",
+              )}
+              style={{
+                animationDuration: `${AUTOPLAY_MS}ms`,
+                animationPlayState: running ? "running" : "paused",
+              }}
+            />
+          </div>
         </div>
       </div>
-
       {/* Full history for screen readers */}
       <ol className="sr-only">
         {items.map((it, i) => (
@@ -294,7 +297,7 @@ function ControlButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="grid size-11 place-items-center text-ivory/90 transition-colors hover:text-gold"
+      className="text-brass hover:text-gold grid size-11 place-items-center transition-colors"
     >
       {children}
     </button>

@@ -150,15 +150,16 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Featured events: a left-aligned title over an edge-to-edge grid,
           its text on the same line as the captions beneath. */}
       <section aria-label={t("featured.title")} className="pt-20 md:pt-32">
-        <Reveal className="flex flex-wrap items-end gap-x-8 gap-y-4 px-[max(1.25rem,5vw)]">
+        <Reveal className="px-[max(1.25rem,5vw)]">
           <Heading>{t("featured.title")}</Heading>
-          <ArrowLink href="/events" className="mb-2">
-            {t("featured.cta")}
-          </ArrowLink>
         </Reveal>
 
         <div className="mt-9 md:mt-16">
           <EventGallery items={featured} />
+        </div>
+
+        <div className="mt-14 flex justify-center md:mt-20">
+          <ArrowLink href="/events">{t("featured.cta")}</ArrowLink>
         </div>
 
       </section>

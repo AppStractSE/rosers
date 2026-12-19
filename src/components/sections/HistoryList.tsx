@@ -42,7 +42,7 @@ export default function HistoryList({
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className={cn(
-                "ease-luxe object-cover transition-opacity duration-700",
+                "ease-luxe object-cover object-[50%_25%] transition-opacity duration-700",
                 i === index ? "opacity-100" : "opacity-0",
               )}
             />

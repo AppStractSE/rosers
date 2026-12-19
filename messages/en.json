@@ -257,22 +257,40 @@
     "history": {
       "items": [
         {
+          "year": "1951",
+          "title": "Jean Roser comes to Sweden",
+          "text": "Jean Roser from Strasbourg takes his first job in Sweden as a cook at the Grand Hotel in Saltsjöbaden. There he meets Hilde from northern Germany. The same year they marry in Strängnäs Cathedral.",
+          "image": "/hilde-och-jean-roser-1952.webp"
+        },
+        {
           "year": "1966",
           "title": "The City Hotel of Skara",
-          "text": "Jean and Hilde Roser take over the running of Skara Stadshotell. In 1986 the brothers Stig and Bengt Roser buy the hotel from the municipality of Skara and extend the business with catering and events. The family runs the hotel until 2020.",
+          "text": "After years in kitchens in Strängnäs, Stockholm and Karlstad, Jean and Hilde Roser take over the running of Skara Stadshotell. The family, with the sons Heiko, Stig and Bengt, moves to Skara. Their daughter Claudine is born the same year.",
           "image": "/skara-stadshotell.webp"
         },
         {
-          "year": "1970s",
-          "title": "The first catering company",
-          "text": "Bengt Roser started out young in the restaurant trade and starts his first catering company. Commissions soon follow, from companies and private clients alike.",
+          "year": "1986",
+          "title": "The hotel becomes the family's",
+          "text": "On 17 March 1986 the Skara municipal council decides to sell the hotel, the old bathhouse and the former police station to the Roser family. Stig and Bengt take over the management and join the buildings together. The new wing, with some 70 rooms, opens on 6 June 1988, as Skara celebrates its 1,000th year.",
+          "image": "/hero-image-our-history.webp"
+        },
+        {
+          "year": "1993",
+          "title": "Rosers Salonger",
+          "text": "On 29 December 1993 the hotel's theatre, Rosers Salonger, opens. The salons become a centre of culture and entertainment in Skara.",
           "image": "/bengt001.webp"
         },
         {
-          "year": "2000",
-          "title": "HMS Visby",
-          "text": "On 8 June 2000 King Carl XVI Gustaf names HMS Visby at the Kockums shipyard in Karlskrona. We cook the launch dinner for 474 guests in the Repslagarbanan, a building without electricity or water, with the kitchen set up in a tent. It begins a collaboration with Kockums that goes on to more launches of corvettes and submarines.",
-          "image": "/kockums-hms-visby.webp"
+          "year": "1996",
+          "title": "The Gripen Centre",
+          "text": "On 9 June 1996 the Gripen Centre opens at the F 7 air wing in Såtenäs. We serve lunch for more than 400 guests in one of the wing's hangars. It begins a long collaboration with Saab and the Swedish Air Force, with air shows in Farnborough and Le Bourget and Gripen demonstrations abroad.",
+          "image": "/saab-gripen.webp"
+        },
+        {
+          "year": "2008",
+          "title": "Volvo Ocean Race",
+          "text": "In the Volvo Ocean Race 2008–09 we run the restaurant and bar in the Swedish pavilion, port by port from Alicante via Cape Town, India, China and Brazil to the United States and Ireland. Some twenty of our own staff travel with it. In the 2011–12 race we look after food and drink in both the Swedish and a French pavilion.",
+          "image": "/volvo-ocean-race-cape-town.webp"
         },
         {
           "year": "2010",
@@ -283,7 +301,7 @@
         {
           "year": "Today",
           "title": "From six to 40,000 guests",
-          "text": "We cater for gatherings from six people to events with 40,000 guests, in Sweden and abroad. Through Rosers Consulting, our senior kitchen and logistics brigade shares its experience with hotels and restaurants.",
+          "text": "The family runs Skara Stadshotell until 2020. Today we cater for gatherings from six people to events with 40,000 guests, in Sweden and abroad. Through Rosers Consulting, our senior kitchen and logistics brigade shares its experience with hotels and restaurants.",
           "image": "/royal-serving.webp"
         }
       ]

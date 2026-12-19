@@ -257,22 +257,40 @@
     "history": {
       "items": [
         {
+          "year": "1951",
+          "title": "Jean Roser kommer till Sverige",
+          "text": "Jean Roser från Strasbourg får sin första anställning i Sverige som kock på Grand Hotel i Saltsjöbaden. Där träffar han Hilde från norra Tyskland. Samma år gifter de sig i Strängnäs domkyrka.",
+          "image": "/hilde-och-jean-roser-1952.webp"
+        },
+        {
           "year": "1966",
           "title": "Skara Stadshotell",
-          "text": "Jean och Hilde Roser tar över driften av Skara Stadshotell. 1986 köper bröderna Stig och Bengt Roser hotellet av Skara kommun och bygger ut verksamheten med catering och evenemang. Familjen driver hotellet fram till 2020.",
+          "text": "Efter år i kök i Strängnäs, Stockholm och Karlstad tar Jean och Hilde Roser över driften av Skara Stadshotell. Familjen, med sönerna Heiko, Stig och Bengt, flyttar till Skara. Samma år föds dottern Claudine.",
           "image": "/skara-stadshotell.webp"
         },
         {
-          "year": "1970-tal",
-          "title": "Den första cateringen",
-          "text": "Bengt Roser började tidigt i restaurangbranschen och startar sitt första cateringföretag. Uppdragen kommer snabbt, från både företag och privatpersoner.",
+          "year": "1986",
+          "title": "Hotellet blir familjens",
+          "text": "Den 17 mars 1986 beslutar Skara kommunfullmäktige att sälja Stadshotellet, det gamla badhuset och det förra polishuset till familjen Roser. Stig och Bengt tar över ledningen och bygger samman husen. Den nya delen, med cirka 70 rum, invigs den 6 juni 1988, när Skara firar 1000 år.",
+          "image": "/hero-image-our-history.webp"
+        },
+        {
+          "year": "1993",
+          "title": "Rosers Salonger",
+          "text": "Den 29 december 1993 öppnar hotellets teater, Rosers Salonger. Salongerna blir en central plats för kultur och nöjesliv i Skara.",
           "image": "/bengt001.webp"
         },
         {
-          "year": "2000",
-          "title": "HMS Visby",
-          "text": "Den 8 juni 2000 döper kung Carl XVI Gustaf HMS Visby på Kockums varv i Karlskrona. Vi lagar sjösättningsmiddagen för 474 gäster i Repslagarbanan, en byggnad utan el och vatten, med köket uppbyggt i ett tält. Det blir början på ett samarbete med Kockums, med fler sjösättningar av korvetter och ubåtar.",
-          "image": "/kockums-hms-visby.webp"
+          "year": "1996",
+          "title": "Gripencentrum",
+          "text": "Den 9 juni 1996 invigs Gripencentrum på flygflottiljen F 7 i Såtenäs. Vi serverar lunch för över 400 gäster i en av flottiljens hangarer. Det blir början på ett långt samarbete med Saab och Flygvapnet, med flygutställningar i Farnborough och Le Bourget och visningar av Gripen utomlands.",
+          "image": "/saab-gripen.webp"
+        },
+        {
+          "year": "2008",
+          "title": "Volvo Ocean Race",
+          "text": "I Volvo Ocean Race 2008–09 driver vi restaurangen och baren i den svenska paviljongen, hamn för hamn från Alicante via Kapstaden, Indien, Kina och Brasilien till USA och Irland. Ett tjugotal av våra egna medarbetare följer med. I loppet 2011–12 har vi hand om mat och dryck i både den svenska och en fransk paviljong.",
+          "image": "/volvo-ocean-race-cape-town.webp"
         },
         {
           "year": "2010",
@@ -283,7 +301,7 @@
         {
           "year": "I dag",
           "title": "Från sex till 40 000 gäster",
-          "text": "Vi ordnar catering och evenemang för sällskap från sex personer till 40 000 gäster, i Sverige och utomlands. Genom Rosers Konsultering delar vår seniora köks- och logistikbrigad med sig av erfarenheten till hotell och restauranger.",
+          "text": "Familjen driver Skara Stadshotell fram till 2020. I dag ordnar vi catering och evenemang för sällskap från sex personer till 40 000 gäster, i Sverige och utomlands. Genom Rosers Konsultering delar vår seniora köks- och logistikbrigad med sig av erfarenheten till hotell och restauranger.",
           "image": "/royal-serving.webp"
         }
       ]

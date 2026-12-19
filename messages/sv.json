@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Event & Gastronomi",
-    "description": "Kunglig hovleverantör. Catering och evenemang för sex till 40 000 gäster, i Sverige och utomlands."
+    "description": "Kunglig hovleverantör. Catering och evenemang för små sällskap och upp till 40 000 gäster, i Sverige och utomlands."
   },
   "Nav": {
     "home": "Hem",
@@ -24,7 +24,7 @@
   "Home": {
     "hero": {
       "lead": "Event och gastronomi sedan 1966.",
-      "text": "Från små sällskap på sex personer till evenemang med 40 000 gäster.",
+      "text": "Från små middagar till evenemang med 40 000 gäster.",
       "cta": "Kontakta oss"
     },
     "intro": {
@@ -300,8 +300,8 @@
         },
         {
           "year": "I dag",
-          "title": "Från sex till 40 000 gäster",
-          "text": "Familjen driver Skara Stadshotell fram till 2020. I dag ordnar vi catering och evenemang för sällskap från sex personer till 40 000 gäster, i Sverige och utomlands. Genom Rosers Konsultering delar vår seniora köks- och logistikbrigad med sig av erfarenheten till hotell och restauranger.",
+          "title": "Från små middagar till 40 000 gäster",
+          "text": "Familjen driver Skara Stadshotell fram till 2020. I dag ordnar vi allt från små middagar till evenemang med 40 000 gäster, i Sverige och utomlands. Genom Rosers Konsultering delar vår seniora köks- och logistikbrigad med sig av erfarenheten till hotell och restauranger.",
           "image": "/royal-serving.webp"
         }
       ]

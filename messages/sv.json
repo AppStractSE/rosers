@@ -100,23 +100,6 @@
       "title": "Från festvåning till hangar",
       "text": "Vi planerar menyn, bygger upp köket och sköter serveringen. Ibland i en festvåning, ibland i en hangar eller en historisk byggnad utan el och vatten."
     },
-    "pillars": [
-      {
-        "title": "Stora evenemang",
-        "text": "Galamiddagar, mässor och paviljonger, planerade i detalj.",
-        "image": "/rosers-global-events.webp"
-      },
-      {
-        "title": "Hantverk",
-        "text": "Vi tar fram menyn för varje uppdrag, från de första snittarna till desserten.",
-        "image": "/food005.webp"
-      },
-      {
-        "title": "Utomlands",
-        "text": "Från den svenska paviljongen i Shanghai till hamnstoppen under Volvo Ocean Race.",
-        "image": "/event001.webp"
-      }
-    ],
     "showcase": {
       "eyebrow": "Uppdrag",
       "title": "Uppdragen",
@@ -173,8 +156,7 @@
         "description": "Under Expo 2010 drev vi restaurangen i den svenska paviljongen och serverade 29 500 gäster.\n\nMenyn byggde på svenska smaker som renskav och gravad lax."
       }
     ],
-    "back": "Alla evenemang",
-    "pillarsEyebrow": "Så arbetar vi"
+    "back": "Alla evenemang"
   },
   "Consulting": {
     "meta": {

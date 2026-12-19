@@ -3,7 +3,7 @@ import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
 import IntroSplit from "@/components/sections/IntroSplit";
 import PageHero from "@/components/sections/PageHero";
-import { Eyebrow, Heading } from "@/components/ui/Typography";
+import { Heading } from "@/components/ui/Typography";
 import EventGallery, {
   type EventItem,
 } from "@/components/sections/EventGallery";
@@ -13,12 +13,6 @@ import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { use } from "react";
-
-interface Pillar {
-  title: string;
-  text: string;
-  image: string;
-}
 
 export async function generateMetadata({
   params,
@@ -38,7 +32,6 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
   const { locale } = use(params);
   setRequestLocale(locale);
   const t = useTranslations("Events");
-  const pillars = t.raw("pillars") as Pillar[];
   const items = t.raw("items") as EventItem[];
 
   return (
@@ -64,30 +57,6 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
           <Heading>{t("showcase.title")}</Heading>
         </Reveal>
         <EventGallery items={items} panorama="pyeongchang-2018" />
-      </section>
-
-      {/* How we work: three short columns of text after the photographs,
-          each under a hairline, like the courses on a menu. */}
-      <section className="container-luxe pt-24 md:pt-36">
-        <Reveal>
-          <Eyebrow>{t("pillarsEyebrow")}</Eyebrow>
-        </Reveal>
-        <div className="mt-10 grid gap-12 md:mt-12 md:grid-cols-3 md:gap-10 lg:gap-16">
-          {pillars.map((pillar, i) => (
-            <Reveal
-              key={pillar.title}
-              delay={i * 120}
-              className="border-brass/30 border-t pt-8"
-            >
-              <h3 className="text-gold font-serif text-2xl font-extralight">
-                {pillar.title}
-              </h3>
-              <p className="text-ivory mt-4 max-w-sm font-serif text-lg leading-relaxed">
-                {pillar.text}
-              </p>
-            </Reveal>
-          ))}
-        </div>
       </section>
 
       <CtaBand />

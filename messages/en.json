@@ -100,23 +100,6 @@
       "title": "From banquet hall to hangar",
       "text": "We plan the menu, set up the kitchen and serve the meal. The setting might be a ballroom, an aircraft hangar or a historic building without electricity or running water."
     },
-    "pillars": [
-      {
-        "title": "Large events",
-        "text": "Gala dinners, trade fairs and pavilions, planned in detail.",
-        "image": "/rosers-global-events.webp"
-      },
-      {
-        "title": "Craft",
-        "text": "We design each menu for the occasion, from the first canapé to dessert.",
-        "image": "/food005.webp"
-      },
-      {
-        "title": "Abroad",
-        "text": "From the Swedish pavilion in Shanghai to ports of call in the Volvo Ocean Race.",
-        "image": "/event001.webp"
-      }
-    ],
     "showcase": {
       "eyebrow": "Assignments",
       "title": "The commissions",
@@ -173,8 +156,7 @@
         "description": "At Expo 2010 we ran the restaurant in the Swedish pavilion and served 29,500 guests.\n\nThe menu was built on Swedish flavours such as sautéed reindeer and cured salmon."
       }
     ],
-    "back": "All events",
-    "pillarsEyebrow": "How we work"
+    "back": "All events"
   },
   "Consulting": {
     "meta": {

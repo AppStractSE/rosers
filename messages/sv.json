@@ -36,6 +36,7 @@
     "services": {
       "eyebrow": "Det vi gör",
       "title": "Evenemang och konsultering",
+      "text": "Samma kök, två uppdrag. Vi lagar och serverar maten på era evenemang, och vi hjälper hotell och restauranger att utveckla sina kök.",
       "items": [
         {
           "key": "events",

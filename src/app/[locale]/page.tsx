@@ -75,7 +75,6 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           />
         </div>
         <Reveal className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-20 xl:px-28">
-          <Emblem className="mb-8" />
           <Heading>{t("intro.title")}</Heading>
           <Prose text={t("intro.text")} className="mt-6 md:mt-9" />
           <ArrowLink href="/about" className="mt-6 self-start md:mt-10">
@@ -83,6 +82,14 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           </ArrowLink>
         </Reveal>
       </section>
+
+      {/* The emblem and one line, introducing the two halves below. */}
+      <Reveal className="container-luxe flex flex-col items-center py-20 text-center md:py-28">
+        <Emblem />
+        <p className="text-ivory mt-8 max-w-2xl font-serif text-xl leading-relaxed text-balance md:mt-10 md:text-2xl">
+          {t("services.text")}
+        </p>
+      </Reveal>
 
       <section aria-label={t("services.title")} className="grid md:grid-cols-2">
         {services.map((service) => (

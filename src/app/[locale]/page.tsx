@@ -150,12 +150,9 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Featured events: a left-aligned title over an edge-to-edge grid,
           its text on the same line as the captions beneath. */}
       <section aria-label={t("featured.title")} className="pt-20 md:pt-32">
-        <Reveal className="flex items-end justify-between gap-8 px-[max(1.25rem,5vw)]">
+        <Reveal className="flex flex-wrap items-end gap-x-8 gap-y-4 px-[max(1.25rem,5vw)]">
           <Heading>{t("featured.title")}</Heading>
-          <ArrowLink
-            href="/events"
-            className="mb-2 hidden shrink-0 md:inline-block"
-          >
+          <ArrowLink href="/events" className="mb-2">
             {t("featured.cta")}
           </ArrowLink>
         </Reveal>
@@ -164,9 +161,6 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           <EventGallery items={featured} />
         </div>
 
-        <div className="mt-8 px-[max(1.25rem,5vw)] md:hidden">
-          <ArrowLink href="/events">{t("featured.cta")}</ArrowLink>
-        </div>
       </section>
 
       {/* Contact: the form right on the home page. */}

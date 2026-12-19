@@ -19,7 +19,7 @@ export default function Royalty({ flush = false }: { flush?: boolean }) {
 
   return (
     <section className={cn(!flush && "bg-ink-950 py-28 md:py-36")}>
-      <div className="container-luxe flex items-center justify-center gap-[clamp(1.125rem,6vw,2rem)] md:grid md:gap-16 lg:grid-cols-2 lg:gap-20 xl:gap-28">
+      <div className="container-luxe flex flex-wrap items-center justify-center gap-x-[clamp(1.125rem,6vw,2rem)] gap-y-8 md:grid md:gap-16 lg:grid-cols-2 lg:gap-20 xl:gap-28">
         <Reveal className="justify-self-center lg:order-2">
           <Image
             src="/riksvapnet.webp"
@@ -31,18 +31,20 @@ export default function Royalty({ flush = false }: { flush?: boolean }) {
           />
         </Reveal>
 
-        <h2 className="text-gold max-w-[7em] font-serif text-[clamp(1.5625rem,6.6vw,2.375rem)] leading-[1.08] font-extralight md:hidden">
+        <div className="text-gold max-w-[min(7em,58%)] font-serif text-[clamp(1.5625rem,6.6vw,2.375rem)] leading-[1.08] font-extralight md:hidden">
           {t("eyebrow")}
-        </h2>
-        <Reveal delay={150} className="hidden max-w-xl md:block lg:order-1">
-          <Eyebrow>{t("eyebrow")}</Eyebrow>
-          <h2 className="text-gold mt-6 font-serif text-4xl leading-[1.05] font-extralight md:text-6xl">
+        </div>
+        <Reveal delay={150} className="max-w-xl basis-full lg:order-1">
+          <div className="hidden md:block">
+            <Eyebrow>{t("eyebrow")}</Eyebrow>
+          </div>
+          <h2 className="text-gold font-serif text-4xl leading-[1.05] font-extralight md:mt-6 md:text-6xl">
             {t("title")}
           </h2>
           <p
             className={cn(
               paragraph,
-              "first-letter:text-gold mt-10 first-letter:float-left first-letter:mt-[0.32rem] first-letter:mr-1.5 first-letter:font-serif first-letter:text-[3.6rem] first-letter:leading-[0.74] first-letter:font-extralight md:first-letter:mt-[0.36rem] md:first-letter:text-[4.5rem]",
+              "first-letter:text-gold mt-6 first-letter:float-left first-letter:mt-[0.32rem] first-letter:mr-1.5 first-letter:font-serif first-letter:text-[3.6rem] first-letter:leading-[0.74] first-letter:font-extralight md:mt-10 md:first-letter:mt-[0.36rem] md:first-letter:text-[4.5rem]",
             )}
           >
             {first}

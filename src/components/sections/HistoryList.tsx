@@ -30,7 +30,6 @@ export default function HistoryList({
     setIndex(i);
     setSeen((s) => new Set(s).add(i));
   };
-  const item = items[index];
 
   return (
     <section
@@ -60,18 +59,30 @@ export default function HistoryList({
       {/* Below lg the years run as a row of tabs above the chapter; on wide
           screens the chapter sits centred above the years at its foot. */}
       <div className="flex flex-col gap-7 px-[max(1.25rem,5vw)] py-12 sm:justify-center sm:px-10 sm:py-12 md:px-12 lg:justify-start lg:gap-0 lg:px-20 lg:pt-16 lg:pb-8 xl:px-28">
+        {/* Every chapter shares one grid cell, so the block keeps the height
+            of the longest one and the years never move when a year is picked. */}
         <div
-          key={index}
           id="history-chapter"
           aria-live="polite"
-          className="animate-fade-up lg:my-auto"
+          className="grid lg:my-auto"
         >
-          <h3 className="text-gold font-serif text-2xl font-light md:text-3xl">
-            {item.title}
-          </h3>
-          <p className="text-ivory mt-3 font-serif text-lg leading-normal md:text-xl">
-            {item.text}
-          </p>
+          {items.map((it, i) => (
+            <div
+              key={it.year + i}
+              aria-hidden={i !== index}
+              className={cn(
+                "ease-luxe col-start-1 row-start-1 self-start transition-opacity duration-700",
+                i === index ? "opacity-100" : "pointer-events-none opacity-0",
+              )}
+            >
+              <h3 className="text-gold font-serif text-2xl font-light md:text-3xl">
+                {it.title}
+              </h3>
+              <p className="text-ivory mt-3 font-serif text-lg leading-normal md:text-xl">
+                {it.text}
+              </p>
+            </div>
+          ))}
         </div>
 
         <ul className="order-first flex flex-wrap gap-x-5 gap-y-1 lg:order-none lg:flex-col lg:items-start lg:gap-0">

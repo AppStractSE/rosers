@@ -50,14 +50,14 @@ export default function HistoryList({
         )}
       </div>
 
-      {/* On wide screens the chapter sits at the top of the panel and the
+      {/* On wide screens the chapter sits centred in the space above the
           years at its foot. */}
-      <div className="flex flex-col gap-10 px-[max(1.25rem,5vw)] py-16 sm:px-12 lg:px-20 lg:py-16 xl:px-28">
+      <div className="flex flex-col gap-10 px-[max(1.25rem,5vw)] py-16 sm:px-12 lg:gap-0 lg:px-20 lg:py-16 xl:px-28">
         <div
           key={index}
           id="history-chapter"
           aria-live="polite"
-          className="animate-fade-up"
+          className="animate-fade-up lg:my-auto"
         >
           <h3 className="text-gold font-serif text-2xl font-light md:text-3xl">
             {item.title}
@@ -67,7 +67,7 @@ export default function HistoryList({
           </p>
         </div>
 
-        <ul className="flex flex-col items-start lg:mt-auto">
+        <ul className="flex flex-col items-start">
           {items.map((it, i) => (
             <li key={it.year + i}>
               <button

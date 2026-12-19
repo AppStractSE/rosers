@@ -294,4 +294,31 @@
       max-width: 9em;
     }
   }
+
+  @media (width < 48rem) {
+    .hero-photo {
+      height: min(83vw, 52svh);
+      margin: 3.25rem min(-1.25rem, -5vw) -2rem;
+      mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black 22% 64%,
+        transparent
+      );
+    }
+
+    .hero-photo img {
+      object-position: 67% center;
+    }
+
+    .hero-copy {
+      padding: 0 0 clamp(2.625rem, 6svh, 4.25rem);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.125rem, 9vw, 2.875rem);
+      line-height: 1.04;
+      max-width: 10em;
+    }
+  }
 }

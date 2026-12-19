@@ -19,19 +19,22 @@ export default function Royalty({ flush = false }: { flush?: boolean }) {
 
   return (
     <section className={cn(!flush && "bg-ink-950 py-28 md:py-36")}>
-      <div className="container-luxe grid items-center gap-16 lg:grid-cols-2 lg:gap-20 xl:gap-28">
+      <div className="container-luxe flex items-center justify-center gap-[clamp(1.125rem,6vw,2rem)] md:grid md:gap-16 lg:grid-cols-2 lg:gap-20 xl:gap-28">
         <Reveal className="justify-self-center lg:order-2">
           <Image
             src="/riksvapnet.webp"
             alt={t("imageAlt")}
             width={640}
             height={640}
-            sizes="(min-width: 1024px) 24rem, 14rem"
-            className="ease-luxe h-auto w-56 transition-[filter,opacity,scale] duration-[1800ms] in-data-[reveal=hidden]:scale-95 in-data-[reveal=hidden]:opacity-0 in-data-[reveal=hidden]:blur-md lg:w-80 xl:w-96"
+            sizes="(min-width: 1024px) 24rem, (min-width: 768px) 14rem, 108px"
+            className="ease-luxe h-auto w-[clamp(5rem,21vw,6.75rem)] max-w-none md:w-56 transition-[filter,opacity,scale] duration-[1800ms] in-data-[reveal=hidden]:scale-95 in-data-[reveal=hidden]:opacity-0 in-data-[reveal=hidden]:blur-md lg:w-80 xl:w-96"
           />
         </Reveal>
 
-        <Reveal delay={150} className="max-w-xl lg:order-1">
+        <h2 className="text-gold max-w-[7em] font-serif text-[clamp(1.5625rem,6.6vw,2.375rem)] leading-[1.08] font-extralight md:hidden">
+          {t("eyebrow")}
+        </h2>
+        <Reveal delay={150} className="hidden max-w-xl md:block lg:order-1">
           <Eyebrow>{t("eyebrow")}</Eyebrow>
           <h2 className="text-gold mt-6 font-serif text-4xl leading-[1.05] font-extralight md:text-6xl">
             {t("title")}

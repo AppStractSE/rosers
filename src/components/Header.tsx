@@ -108,7 +108,7 @@ export default function Header() {
         <div
           className={cn(
             "masthead ease-luxe grid grid-cols-[1fr_auto_1fr] items-center transition-[height] duration-700",
-            scrolled ? "h-14 md:h-16" : "h-20 md:h-28",
+            scrolled ? "h-14 md:h-16" : "h-18 md:h-28",
           )}
         >
           <div className="flex items-center gap-8">

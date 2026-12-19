@@ -22,7 +22,7 @@ export default function HomeHero() {
         <h1 className="animate-fade-up font-extralight tracking-[-0.012em] text-balance">
           {t("lead")}
         </h1>
-        <p className="animate-fade-up text-ivory mt-4 max-w-[26em] text-lg leading-snug font-normal text-balance [animation-delay:120ms] md:text-xl">
+        <p className="animate-fade-up text-ivory mt-4 max-w-[16em] text-lg leading-[1.4] md:max-w-[26em] md:leading-snug font-normal text-balance [animation-delay:120ms] md:text-xl">
           {t("text")}
         </p>
         <Link

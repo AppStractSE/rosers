@@ -112,7 +112,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
             href={service.key === "events" ? "/events" : "/consulting"}
             className="group block focus-visible:-outline-offset-4"
           >
-            <div className="photo-sepia relative aspect-5/4 md:aspect-auto md:h-[min(56vw,80svh)]">
+            <div className={`relative aspect-5/4 md:aspect-auto md:h-[min(56vw,80svh)] ${service.key === "events" ? "photo-sepia" : ""}`}>
               <Image
                 src={service.image}
                 alt=""

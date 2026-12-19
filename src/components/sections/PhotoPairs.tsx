@@ -21,7 +21,7 @@ export default function PhotoPairs({
 }: {
   items: PhotoPairItem[];
   columns?: 2 | 3;
-  /** Rest the photos in sepia, in colour on hover, like the card photos. */
+  /** Apply sepia on hover, like the event cards. */
   sepia?: boolean;
 }) {
   return (

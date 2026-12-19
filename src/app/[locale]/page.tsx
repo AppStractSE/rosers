@@ -102,6 +102,11 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
+      {/* The voices, after the work they speak of. */}
+      <div className="pt-20 md:pt-32">
+        <Testimonials />
+      </div>
+
       {/* One line introducing the two halves below, signed with the
           emblem at the far right, as on a menu card. */}
       <Reveal className="container-luxe flex flex-col-reverse items-start gap-6 py-20 md:flex-row md:items-center md:justify-between md:gap-8 md:py-32">
@@ -154,11 +159,6 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           </Link>
         ))}
       </section>
-
-      {/* The voices, after the work they speak of. */}
-      <div className="pt-20 md:pt-32">
-        <Testimonials />
-      </div>
 
       {/* Contact: the form right on the home page. */}
       <section id="contact" className="bg-ink-800 mt-24 md:mt-36">

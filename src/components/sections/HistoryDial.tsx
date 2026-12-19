@@ -62,7 +62,17 @@ export default function HistoryDial({
   const [inView, setInView] = useState(false);
   const [hovered, setHovered] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const dragStart = useRef<number | null>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  // Rotary drag: the dial turns with the pointer around its centre and
+  // settles on the nearest year when let go.
+  const drag = useRef<{
+    id: number;
+    x: number;
+    startAngle: number;
+    startIndex: number;
+    captured: boolean;
+  } | null>(null);
+  const [dragRotation, setDragRotation] = useState<number | null>(null);
 
   const count = items.length;
   const go = (i: number) => setIndex(((i % count) + count) % count);
@@ -79,7 +89,55 @@ export default function HistoryDial({
     return () => observer.disconnect();
   }, []);
 
-  const running = playing && inView && (!hovered || userPlaying === true);
+  const running =
+    playing &&
+    inView &&
+    dragRotation === null &&
+    (!hovered || userPlaying === true);
+
+  const pointerAngle = (e: React.PointerEvent) => {
+    const r = svgRef.current!.getBoundingClientRect();
+    const cx = r.left + (CX / W) * r.width;
+    const cy = r.top + (CY / H) * r.height;
+    return (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI;
+  };
+
+  const onDialDown = (e: React.PointerEvent) => {
+    if (e.button !== 0 || !svgRef.current) return;
+    drag.current = {
+      id: e.pointerId,
+      x: e.clientX,
+      startAngle: pointerAngle(e),
+      startIndex: index,
+      captured: false,
+    };
+  };
+
+  const onDialMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    if (!d.captured) {
+      // Small movements stay clicks on a year.
+      if (Math.abs(e.clientX - d.x) < 6) return;
+      d.captured = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    let delta = pointerAngle(e) - d.startAngle;
+    delta = ((((delta + 180) % 360) + 360) % 360) - 180;
+    // Turned position in degrees, with resistance past the first and last year.
+    const max = (count - 1) * STEP;
+    let pos = d.startIndex * STEP - delta;
+    if (pos < 0) pos *= 0.3;
+    else if (pos > max) pos = max + (pos - max) * 0.3;
+    setDragRotation(-pos);
+    const nearest = Math.min(count - 1, Math.max(0, Math.round(pos / STEP)));
+    if (nearest !== index) setIndex(nearest);
+  };
+
+  const onDialUp = () => {
+    drag.current = null;
+    setDragRotation(null);
+  };
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === "ArrowLeft") {
@@ -125,20 +183,13 @@ export default function HistoryDial({
         {/* Dial */}
         <div
           className="relative mx-auto max-w-6xl cursor-grab touch-pan-y [mask-image:linear-gradient(to_right,transparent,black_12%_88%,transparent)] select-none active:cursor-grabbing"
-          onPointerDown={(e) => {
-            dragStart.current = e.clientX;
-          }}
-          onPointerUp={(e) => {
-            if (dragStart.current === null) return;
-            const dx = e.clientX - dragStart.current;
-            dragStart.current = null;
-            if (Math.abs(dx) > 40) go(dx < 0 ? index + 1 : index - 1);
-          }}
-          onPointerCancel={() => {
-            dragStart.current = null;
-          }}
+          onPointerDown={onDialDown}
+          onPointerMove={onDialMove}
+          onPointerUp={onDialUp}
+          onPointerCancel={onDialUp}
         >
           <svg
+            ref={svgRef}
             viewBox={`0 0 ${W} ${H}`}
             className="relative left-1/2 block w-[190%] max-w-none -translate-x-1/2 overflow-visible [mask-image:linear-gradient(to_bottom,black_45%,transparent_92%)] sm:w-[145%]"
             aria-hidden
@@ -153,9 +204,12 @@ export default function HistoryDial({
             />
             <g
               style={{
-                transform: `rotate(${-index * STEP}deg)`,
+                transform: `rotate(${dragRotation ?? -index * STEP}deg)`,
                 transformOrigin: `${CX}px ${CY}px`,
-                transition: "transform 1.1s cubic-bezier(0.22, 1, 0.36, 1)",
+                transition:
+                  dragRotation === null
+                    ? "transform 1.1s cubic-bezier(0.22, 1, 0.36, 1)"
+                    : "none",
               }}
             >
               {ticks.map((deg) => (

@@ -98,7 +98,9 @@
     "intro": {
       "eyebrow": "Från Skara till Shanghai",
       "title": "Från festvåning till hangar",
-      "text": "Vi planerar menyn, bygger upp köket och sköter serveringen. Ibland i en festvåning, ibland i en hangar eller en historisk byggnad utan el och vatten."
+      "text": "Vi planerar menyn, bygger upp köket och sköter serveringen. Ibland i en festvåning, ibland i en hangar eller en historisk byggnad utan el och vatten.",
+      "image": "/event001.webp",
+      "imageAlt": "Långbord under takbjälkarna i en hangar"
     },
     "showcase": {
       "eyebrow": "Uppdrag",
@@ -171,14 +173,16 @@
     "intro": {
       "eyebrow": "Kök och logistik",
       "title": "Erfarenhet från små kök och stora banketter",
-      "text": "Våra kockar och logistiker hjälper hotell och restauranger med allt från menyplanering till arbetsflödet i köket. Vi går igenom era arbetssätt och föreslår konkreta förändringar."
+      "text": "Våra kockar och logistiker hjälper hotell och restauranger med allt från menyplanering till arbetsflödet i köket. Vi går igenom era arbetssätt och föreslår konkreta förändringar.",
+      "image": "/photos/chef-plating.webp",
+      "imageAlt": "Kock med tre tallrikar"
     },
     "items": [
       {
         "title": "Kök och meny",
         "subtitle": "Genomgång",
         "text": "Vi går igenom menyn tillsammans med er och ser hur rätterna kan förberedas och serveras med det kök ni har.",
-        "image": "/event003.webp"
+        "image": "/photos/menu-planning.webp"
       },
       {
         "title": "Personal",
@@ -207,7 +211,34 @@
     "intro": {
       "eyebrow": "Vilka vi är",
       "title": "En restaurangfamilj från Skara",
-      "text": "Familjen Roser tog över Skara Stadshotell 1966. Där började Bengt Roser laga mat för andra. I dag arbetar vi i hela Sverige och utomlands, från privata middagar till internationella evenemang."
+      "text": "Familjen Roser tog över Skara Stadshotell 1966. Där började Bengt Roser laga mat för andra. I dag arbetar vi i hela Sverige och utomlands, från privata middagar till internationella evenemang.",
+      "image": "/bengt002.webp",
+      "imageAlt": "Bengt Roser som ung"
+    },
+    "whatWeDo": {
+      "title": "Vad vi gör",
+      "items": [
+        {
+          "title": "Stora evenemang",
+          "text": "Från middagar för några få till evenemang med tusentals gäster, på mässor, galor och företagsevenemang.",
+          "image": "/event007.webp"
+        },
+        {
+          "title": "Sverige och utomlands",
+          "text": "Vi har lagat mat i den svenska paviljongen på Expo 2010 i Shanghai och i hamnarna under Volvo Ocean Race.",
+          "image": "/event008.webp"
+        },
+        {
+          "title": "Efter tillfället",
+          "text": "Utställningar, bröllop och kungliga banketter. Menyn och serveringen planeras för varje uppdrag.",
+          "image": "/event002.webp"
+        },
+        {
+          "title": "Våra uppdragsgivare",
+          "text": "Vi har arbetat för kungafamiljen, Saab, Volvo och försvaret.",
+          "image": "/food006.webp"
+        }
+      ]
     },
     "team": [
       {
@@ -220,7 +251,7 @@
         "title": "Arton minuter",
         "subtitle": "Servering",
         "text": "På 18 minuter ska 600 gäster få sin torskrygg. När den sista tallriken lämnar köket ska fisken vara lika varm som på den första.",
-        "image": "/food004.webp"
+        "image": "/photos/dish-fish.webp"
       }
     ],
     "history": {

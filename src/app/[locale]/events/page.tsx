@@ -50,6 +50,7 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
         eyebrow={t("intro.eyebrow")}
         title={t("intro.title")}
         text={t("intro.text")}
+        image={{ src: t("intro.image"), alt: t("intro.imageAlt") }}
       />
 
       <section id="projects" className="pt-12 md:pt-24">

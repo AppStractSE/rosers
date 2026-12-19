@@ -51,6 +51,7 @@ export default function ConsultingPage({
         eyebrow={t("intro.eyebrow")}
         title={t("intro.title")}
         text={t("intro.text")}
+        image={{ src: t("intro.image"), alt: t("intro.imageAlt") }}
       />
 
       <section className="bg-ink-850 py-16 md:py-28">

@@ -6,21 +6,18 @@ import HistoryDial, {
 } from "@/components/sections/HistoryDial";
 import IntroSplit from "@/components/sections/IntroSplit";
 import PageHero from "@/components/sections/PageHero";
-import { Heading, Prose } from "@/components/ui/Typography";
+import PhotoPairs, {
+  type PhotoPairItem,
+} from "@/components/sections/PhotoPairs";
+import { Heading } from "@/components/ui/Typography";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { use } from "react";
 
-interface TeamItem {
-  title: string;
-  subtitle: string;
-  text: string;
-  image: string;
-}
+type TeamItem = PhotoPairItem;
 
 type Milestone = HistoryItem;
 
@@ -44,6 +41,7 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
   const t = useTranslations("About");
   const team = t.raw("team") as TeamItem[];
   const milestones = t.raw("history.items") as Milestone[];
+  const whatWeDo = t.raw("whatWeDo.items") as PhotoPairItem[];
 
   return (
     <>
@@ -61,7 +59,18 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
         eyebrow={t("intro.eyebrow")}
         title={t("intro.title")}
         text={t("intro.text")}
+        image={{ src: t("intro.image"), alt: t("intro.imageAlt") }}
       />
+
+      {/* What we do */}
+      <section className="container-luxe pb-20 md:pb-32">
+        <Reveal>
+          <Heading>{t("whatWeDo.title")}</Heading>
+        </Reveal>
+        <div className="mt-12 md:mt-20">
+          <PhotoPairs items={whatWeDo} />
+        </div>
+      </section>
 
       {/* History timeline */}
       <section
@@ -91,27 +100,8 @@ export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
       </section>
 
       {/* Team */}
-      <section className="container-luxe grid gap-16 py-20 md:grid-cols-2 md:gap-x-12 md:py-32 lg:gap-x-20">
-        {team.map((item, i) => (
-          <Reveal key={item.title} delay={i * 120}>
-            <article>
-              <div className="bg-ink-800 relative aspect-4/3 overflow-hidden">
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  sizes="(min-width: 768px) 45vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <p className="eyebrow mt-8 md:mt-10">{item.subtitle}</p>
-              <Heading as="h3" size="md" className="mt-4">
-                {item.title}
-              </Heading>
-              <Prose text={item.text} className="mt-5 max-w-[34em]" />
-            </article>
-          </Reveal>
-        ))}
+      <section className="container-luxe py-20 md:py-32">
+        <PhotoPairs items={team} />
       </section>
 
       <CtaBand />

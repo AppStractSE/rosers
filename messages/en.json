@@ -98,7 +98,9 @@
     "intro": {
       "eyebrow": "From Skara to Shanghai",
       "title": "From banquet hall to hangar",
-      "text": "We plan the menu, set up the kitchen and serve the meal. The setting might be a ballroom, an aircraft hangar or a historic building without electricity or running water."
+      "text": "We plan the menu, set up the kitchen and serve the meal. The setting might be a ballroom, an aircraft hangar or a historic building without electricity or running water.",
+      "image": "/event001.webp",
+      "imageAlt": "Long tables under the beams of a hangar"
     },
     "showcase": {
       "eyebrow": "Assignments",
@@ -171,14 +173,16 @@
     "intro": {
       "eyebrow": "Kitchens and logistics",
       "title": "From small kitchens to large banquets",
-      "text": "Our chefs and logistics specialists advise hotels and restaurants on menu planning and kitchen workflow. We review your working methods and suggest practical changes."
+      "text": "Our chefs and logistics specialists advise hotels and restaurants on menu planning and kitchen workflow. We review your working methods and suggest practical changes.",
+      "image": "/photos/chef-plating.webp",
+      "imageAlt": "Chef with three plates"
     },
     "items": [
       {
         "title": "Kitchen and menu",
         "subtitle": "Review",
         "text": "We review your menu with you and look at how to prepare and serve each dish in your kitchen.",
-        "image": "/event003.webp"
+        "image": "/photos/menu-planning.webp"
       },
       {
         "title": "Staff",
@@ -207,7 +211,34 @@
     "intro": {
       "eyebrow": "Who we are",
       "title": "A restaurant family from Skara",
-      "text": "The Roser family took over Skara Stadshotell in 1966. That was where Bengt Roser started cooking for guests. Today we cater for private dinners and international events across Sweden and abroad."
+      "text": "The Roser family took over Skara Stadshotell in 1966. That was where Bengt Roser started cooking for guests. Today we cater for private dinners and international events across Sweden and abroad.",
+      "image": "/bengt002.webp",
+      "imageAlt": "A young Bengt Roser"
+    },
+    "whatWeDo": {
+      "title": "What we do",
+      "items": [
+        {
+          "title": "Large events",
+          "text": "From dinners for a few to events with thousands of guests, at fairs, galas and corporate events.",
+          "image": "/event007.webp"
+        },
+        {
+          "title": "Sweden and abroad",
+          "text": "We have cooked in the Swedish pavilion at Expo 2010 in Shanghai and in the ports of the Volvo Ocean Race.",
+          "image": "/event008.webp"
+        },
+        {
+          "title": "Made for the occasion",
+          "text": "Exhibitions, weddings and royal banquets. The menu and service are planned for each commission.",
+          "image": "/event002.webp"
+        },
+        {
+          "title": "Our clients",
+          "text": "We have worked for the Royal Family, Saab, Volvo and the Swedish defence sector.",
+          "image": "/food006.webp"
+        }
+      ]
     },
     "team": [
       {
@@ -220,7 +251,7 @@
         "title": "Eighteen minutes",
         "subtitle": "Service",
         "text": "We have 18 minutes to serve cod loin to 600 guests. The last plate to leave the kitchen needs to be just as hot as the first.",
-        "image": "/food004.webp"
+        "image": "/photos/dish-fish.webp"
       }
     ],
     "history": {

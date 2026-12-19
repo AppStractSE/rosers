@@ -5,12 +5,11 @@ import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { eventSlugs } from "@/lib/events";
 import { pageMetadata } from "@/lib/metadata";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import PageHero from "@/components/sections/PageHero";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { use } from "react";
 import { FULL_RES_EVENT_PHOTOS } from "@/lib/images";
@@ -51,7 +50,6 @@ export default function EventPage({
   const index = items.findIndex((e) => e.slug === slug);
   if (index === -1) notFound();
   const item = items[index];
-  const next = items[(index + 1) % items.length];
 
   return (
     <>
@@ -85,38 +83,6 @@ export default function EventPage({
             className="mx-auto max-w-[31em] text-xl leading-relaxed"
           />
         </Reveal>
-      </section>
-
-      {/* Next event */}
-      <section className="bg-ink-850">
-        <Link
-          href={{ pathname: "/events/[slug]", params: { slug: next.slug } }}
-          className="group container-luxe grid items-center gap-7 py-14 md:grid-cols-12 md:gap-12 md:py-20"
-        >
-          <div className="bg-ink-800 relative aspect-4/3 overflow-hidden md:col-span-6">
-            <Image
-              src={next.image}
-              alt=""
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="md:col-span-6 lg:col-span-5 lg:col-start-8">
-            <p className="eyebrow">{t("nextEvent")}</p>
-            <p className="text-gold group-hover:text-brass mt-4 font-serif text-3xl leading-[1.05] font-extralight transition-colors md:text-4xl xl:text-5xl">
-              {next.title}
-            </p>
-            <p className="text-brass mt-4 font-serif text-xl">
-              {next.subtitle}
-            </p>
-            <ArrowRight
-              aria-hidden
-              strokeWidth={1}
-              className="text-gold ease-luxe mt-5 size-6 transition-transform duration-500 group-hover:translate-x-2"
-            />
-          </div>
-        </Link>
       </section>
 
       <CtaBand />

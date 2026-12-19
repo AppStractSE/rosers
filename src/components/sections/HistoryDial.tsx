@@ -102,7 +102,7 @@ export default function HistoryDial({
       {/* Photo for the active year, crossfading. The archive photos are
           900px, so they sit at a width where they stay crisp. */}
       {items.some((it) => it.image) && (
-        <div className="relative mx-auto aspect-4/3 w-full max-w-3xl">
+        <div className="relative aspect-4/3 w-full max-w-3xl">
           {items.map((it, i) =>
             it.image ? (
               <Image

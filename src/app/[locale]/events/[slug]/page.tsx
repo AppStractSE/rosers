@@ -81,7 +81,7 @@ export default function EventPage({
           </div>
           <div className="lg:col-span-4 lg:col-start-9 lg:self-center">
             {item.subtitle && <p className="eyebrow mb-5">{item.subtitle}</p>}
-            <h1 className="text-gold font-serif text-5xl leading-[1.03] font-extralight tracking-[-0.016em] text-balance md:text-6xl">
+            <h1 className="text-gold font-serif text-[clamp(2.25rem,12vw,3rem)] leading-[1.03] font-extralight tracking-[-0.016em] text-balance md:text-6xl">
               {item.title}
             </h1>
             <Reveal delay={120}>

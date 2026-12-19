@@ -19,37 +19,34 @@ export default function Royalty({ flush = false }: { flush?: boolean }) {
 
   return (
     <section className={cn(!flush && "bg-ink-950 py-28 md:py-36")}>
-      <div className="container-luxe flex flex-wrap items-center justify-center gap-x-[clamp(1.125rem,6vw,2rem)] gap-y-8 md:grid md:gap-16 lg:grid-cols-2 lg:gap-20 xl:gap-28">
+      <div className="container-luxe grid items-center justify-items-center gap-5 md:gap-8 lg:justify-items-stretch lg:grid-cols-2 lg:gap-20 xl:gap-28">
         <Reveal className="justify-self-center lg:order-2">
           <Image
             src="/riksvapnet.webp"
             alt={t("imageAlt")}
             width={640}
             height={640}
-            sizes="(min-width: 1024px) 24rem, (min-width: 768px) 14rem, 108px"
-            className="ease-luxe h-auto w-[clamp(5rem,21vw,6.75rem)] max-w-none md:w-56 transition-[filter,opacity,scale] duration-[1800ms] in-data-[reveal=hidden]:scale-95 in-data-[reveal=hidden]:opacity-0 in-data-[reveal=hidden]:blur-md lg:w-80 xl:w-96"
+            sizes="(min-width: 1280px) 24rem, (min-width: 1024px) 20rem, clamp(4rem, 18.5vw, 10.5rem)"
+            className="ease-luxe h-auto w-[clamp(4rem,18.5vw,10.5rem)] max-w-none transition-[filter,opacity,scale] duration-[1800ms] in-data-[reveal=hidden]:scale-95 in-data-[reveal=hidden]:opacity-0 in-data-[reveal=hidden]:blur-md lg:w-80 xl:w-96"
           />
         </Reveal>
 
-        <div className="text-gold max-w-[min(7em,58%)] font-serif text-[clamp(1.5625rem,6.6vw,2.375rem)] leading-[1.08] font-extralight md:hidden">
-          {t("eyebrow")}
-        </div>
-        <Reveal delay={150} className="max-w-xl basis-full lg:order-1">
-          <div className="hidden md:block">
+        <Reveal delay={150} className="max-w-xl lg:order-1">
+          <div className="text-center lg:text-left">
             <Eyebrow>{t("eyebrow")}</Eyebrow>
           </div>
-          <h2 className="text-gold font-serif text-4xl leading-[1.05] font-extralight md:mt-6 md:text-6xl">
+          <h2 className="text-gold mt-4 text-center font-serif text-[clamp(1.875rem,9vw,2.25rem)] leading-[1.05] font-extralight text-balance md:mt-6 md:text-6xl lg:text-left">
             {t("title")}
           </h2>
           <p
             className={cn(
               paragraph,
-              "first-letter:text-gold mt-6 first-letter:float-left first-letter:mt-[0.32rem] first-letter:mr-1.5 first-letter:font-serif first-letter:text-[3.6rem] first-letter:leading-[0.74] first-letter:font-extralight md:mt-10 md:first-letter:mt-[0.36rem] md:first-letter:text-[4.5rem]",
+              "mt-5 md:mt-8 lg:mt-10 lg:first-letter:float-left lg:first-letter:mt-[0.36rem] lg:first-letter:mr-1.5 lg:first-letter:font-serif lg:first-letter:text-[4.5rem] lg:first-letter:leading-[0.74] lg:first-letter:font-extralight lg:first-letter:text-gold",
             )}
           >
             {first}
           </p>
-          <p className={cn(paragraph, "mt-6")}>{second}</p>
+          <p className={cn(paragraph, "mt-4 md:mt-6")}>{second}</p>
         </Reveal>
       </div>
     </section>

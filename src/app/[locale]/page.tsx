@@ -59,28 +59,28 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
     <>
       <HomeHero />
 
-      <div className="bg-[#1b1815] py-[2.375rem] md:bg-transparent md:py-32">
+      <div className="bg-[#1b1815] py-10 md:bg-transparent md:py-20 lg:py-32">
         <Royalty flush />
       </div>
 
       {/* Who we are: photo to the edge, text beside it */}
       <section
         id="intro"
-        className="bg-ink-800 grid lg:grid-cols-[clamp(40vw,75svh,50vw)_1fr]"
+        className="bg-ink-800 grid sm:grid-cols-[46%_1fr] lg:grid-cols-[clamp(40vw,75svh,50vw)_1fr]"
       >
-        <div className="relative aspect-square w-full lg:aspect-4/5">
+        <div className="relative aspect-4/5 w-full max-h-[min(30rem,56svh)] sm:max-h-none sm:self-stretch">
           <Image
             src="/bengt-portrait-color-v2.webp"
             alt="Bengt Roser"
             fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-[46%_40%] lg:object-[46%_49%]"
+            sizes="(min-width: 640px) 50vw, 100vw"
+            className="object-cover object-[46%_max(49%,-14vw)] sm:object-[46%_49%]"
           />
         </div>
-        <Reveal className="flex flex-col justify-center px-[max(1.25rem,5vw)] py-16 sm:px-12 lg:px-20 xl:px-28">
+        <Reveal className="flex flex-col justify-center px-[max(1.25rem,5vw)] py-10 sm:px-[5vw] sm:py-8 lg:px-20 lg:py-16 xl:px-28">
           <Heading>{t("intro.title")}</Heading>
-          <Prose text={t("intro.text")} className="mt-6 md:mt-9" />
-          <ArrowLink href="/about" className="mt-6 self-start md:mt-10">
+          <Prose text={t("intro.text")} className="mt-5 lg:mt-9" />
+          <ArrowLink href="/about" className="mt-5 self-start lg:mt-10">
             {t("intro.cta")}
           </ArrowLink>
         </Reveal>

@@ -47,7 +47,7 @@ function Wordmark({ onClick }: { onClick?: () => void }) {
       <span className="sr-only">{t("tagline")}</span>
       <span
         aria-hidden
-        className="text-brass flex justify-between font-sans text-[0.5rem] whitespace-pre"
+        className="text-brass -mt-0.5 flex justify-between font-sans text-[0.5rem] whitespace-pre md:-mt-1.5"
       >
         {Array.from(t("tagline")).map((ch, i) => (
           <span key={i}>{ch}</span>

@@ -1,5 +1,6 @@
 import Reveal from "@/components/Reveal";
 import HomeHero from "@/components/sections/HomeHero";
+import CtaBand from "@/components/sections/CtaBand";
 import Royalty from "@/components/sections/Royalty";
 import Testimonials from "@/components/sections/Testimonials";
 import { ArrowLink } from "@/components/ui/ButtonLink";
@@ -13,7 +14,6 @@ import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { contact } from "@/lib/site";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { use } from "react";
@@ -42,8 +42,6 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = use(params);
   setRequestLocale(locale);
   const t = useTranslations("Home");
-  const cta = useTranslations("Cta");
-  const contactT = useTranslations("Contact");
   const events = useTranslations("Events");
 
   const services = t.raw("services.items") as Service[];
@@ -61,7 +59,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
     <>
       <HomeHero />
 
-      <div className="py-16 md:py-28">
+      <div className="py-16 md:py-32">
         <Royalty flush />
       </div>
 
@@ -87,7 +85,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* One line introducing the two halves below, signed with the
           emblem at the far right, as on a menu card. */}
-      <Reveal className="container-luxe flex items-center justify-between gap-8 py-16 md:py-24">
+      <Reveal className="container-luxe flex flex-col-reverse items-start gap-6 py-16 md:flex-row md:items-center md:justify-between md:gap-8 md:py-28">
         <div className="max-w-xl">
           <Eyebrow>{t("services.eyebrow")}</Eyebrow>
           <p className="text-ivory mt-4 font-serif text-lg leading-relaxed md:text-xl">
@@ -100,11 +98,14 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           aria-hidden
           width={80}
           height={80}
-          className="size-12 shrink-0 md:size-20"
+          className="size-10 shrink-0 md:size-20"
         />
       </Reveal>
 
-      <section aria-label={t("services.title")} className="grid md:grid-cols-2 md:gap-px">
+      <section
+        aria-label={t("services.title")}
+        className="grid md:grid-cols-2 md:gap-px"
+      >
         {services.map((service) => (
           <Link
             key={service.key}
@@ -120,7 +121,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
                 className="object-cover"
               />
             </div>
-            <div className="flex items-start justify-between gap-6 px-6 pt-6 pb-12 md:px-[5vw] md:pt-9 md:pb-0">
+            <div className="flex items-start justify-between gap-6 px-[max(1.25rem,5vw)] pt-6 pb-12 md:pt-9 md:pb-0">
               <div>
                 <p className="eyebrow">{service.eyebrow}</p>
                 <h2 className="text-gold group-hover:text-brass mt-3 font-serif text-[clamp(1.9rem,3vw,3.25rem)] leading-[1.05] font-extralight transition-colors">
@@ -148,7 +149,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Featured events: a left-aligned title over an edge-to-edge grid,
           its text on the same line as the captions beneath. */}
       <section aria-label={t("featured.title")} className="pt-20 md:pt-32">
-        <Reveal className="flex items-end justify-between gap-8 px-6 md:px-[5vw]">
+        <Reveal className="flex items-end justify-between gap-8 px-[max(1.25rem,5vw)]">
           <Heading>{t("featured.title")}</Heading>
           <ArrowLink
             href="/events"
@@ -162,52 +163,14 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           <EventGallery items={featured} />
         </div>
 
-        <div className="mt-8 px-6 md:hidden">
+        <div className="mt-8 px-[max(1.25rem,5vw)] md:hidden">
           <ArrowLink href="/events">{t("featured.cta")}</ArrowLink>
         </div>
       </section>
 
-
-      {/* Contact: an invitation rather than a form, as on a card. */}
-      <section
-        id="contact"
-        className="border-brass/15 mt-20 border-t md:mt-32"
-      >
-        <Reveal className="container-luxe grid gap-12 py-20 md:py-32 lg:grid-cols-12 lg:items-end lg:gap-16">
-          <div className="lg:col-span-6">
-            <Eyebrow>{cta("eyebrow")}</Eyebrow>
-            <Heading className="mt-6">{cta("title")}</Heading>
-            <p className="text-ivory mt-6 font-serif text-xl">{cta("text")}</p>
-          </div>
-          <dl className="space-y-7 lg:col-span-5 lg:col-start-8">
-            <div>
-              <dt className="eyebrow">{contactT("email")}</dt>
-              <dd className="mt-2">
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="text-gold hover:text-brass font-serif text-2xl transition-colors md:text-3xl"
-                >
-                  {contact.email}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="eyebrow">{contactT("phone")}</dt>
-              <dd className="mt-2">
-                <a
-                  href={contact.phoneHref}
-                  className="text-gold hover:text-brass font-serif text-2xl transition-colors md:text-3xl"
-                >
-                  {contact.phone}
-                </a>
-              </dd>
-            </div>
-            <div className="pt-3">
-              <ArrowLink href="/contact">{cta("button")}</ArrowLink>
-            </div>
-          </dl>
-        </Reveal>
-      </section>
+      <div className="pt-8 md:pt-4">
+        <CtaBand />
+      </div>
     </>
   );
 }

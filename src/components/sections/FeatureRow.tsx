@@ -50,7 +50,7 @@ export default function FeatureRow({
         )}
       >
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <Heading as="h3" className="mt-4">
+        <Heading as="h3" size="md" className="mt-4">
           {title}
         </Heading>
         <Prose text={text} className="mt-5 md:mt-7" />

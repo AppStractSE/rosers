@@ -53,7 +53,7 @@ export default function ConsultingPage({
         text={t("intro.text")}
       />
 
-      <section className="border-brass/15 bg-ink-850 border-t py-16 md:py-28">
+      <section className="bg-ink-850 py-16 md:py-28">
         <div className="container-luxe space-y-16 md:space-y-28">
           {items.map((item, i) => (
             <FeatureRow

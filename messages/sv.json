@@ -42,7 +42,7 @@
           "key": "events",
           "eyebrow": "Event & catering",
           "title": "Rosers Evenemang",
-          "text": "Catering och evenemang för upp till 40 000 gäster, i Sverige och utomlands.",
+          "text": "Bröllop, galamiddagar och paviljonger, från Skara till Shanghai.",
           "image": "/rosers-global-events.webp"
         },
         {
@@ -97,7 +97,7 @@
     },
     "intro": {
       "eyebrow": "Från Skara till Shanghai",
-      "title": "Upp till 40 000 gäster",
+      "title": "Från festvåning till hangar",
       "text": "Vi planerar menyn, bygger upp köket och sköter serveringen. Ibland i en festvåning, ibland i en hangar eller en historisk byggnad utan el och vatten."
     },
     "pillars": [
@@ -119,7 +119,7 @@
     ],
     "showcase": {
       "eyebrow": "Uppdrag",
-      "title": "Evenemang i urval",
+      "title": "Uppdragen",
       "text": "Några av de evenemang vi har haft ansvar för."
     },
     "items": [
@@ -174,7 +174,8 @@
       }
     ],
     "back": "Alla evenemang",
-    "nextEvent": "Nästa evenemang"
+    "nextEvent": "Nästa evenemang",
+    "pillarsEyebrow": "Så arbetar vi"
   },
   "Consulting": {
     "meta": {
@@ -347,7 +348,8 @@
     "follow": "Följ oss",
     "rights": "Alla rättigheter förbehållna",
     "webDesignBy": "Webbdesign av Appstract",
-    "top": "Till toppen"
+    "top": "Till toppen",
+    "warrant": "Kunglig hovleverantör"
   },
   "NotFound": {
     "title": "Sidan finns inte",

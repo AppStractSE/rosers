@@ -33,7 +33,7 @@ export default function PageHero({
         className={cn(
           "pt-28 pb-9 md:pt-40 md:pb-14",
           action
-            ? "flex flex-wrap items-end justify-between gap-x-8 gap-y-3 px-6 md:px-[5vw]"
+            ? "flex flex-wrap items-end justify-between gap-x-8 gap-y-3 px-[max(1.25rem,5vw)]"
             : "container-luxe text-center",
         )}
       >

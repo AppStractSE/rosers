@@ -42,7 +42,7 @@
           "key": "events",
           "eyebrow": "Events & catering",
           "title": "Rosers Events",
-          "text": "Catering and events for up to 40,000 guests, in Sweden and abroad.",
+          "text": "Weddings, gala dinners and pavilions, from Skara to Shanghai.",
           "image": "/rosers-global-events.webp"
         },
         {
@@ -97,7 +97,7 @@
     },
     "intro": {
       "eyebrow": "From Skara to Shanghai",
-      "title": "Up to 40,000 guests",
+      "title": "From banquet hall to hangar",
       "text": "We plan the menu, set up the kitchen and serve the meal. The setting might be a ballroom, an aircraft hangar or a historic building without electricity or running water."
     },
     "pillars": [
@@ -119,7 +119,7 @@
     ],
     "showcase": {
       "eyebrow": "Assignments",
-      "title": "Selected events",
+      "title": "The commissions",
       "text": "Some of the events we have been responsible for."
     },
     "items": [
@@ -174,7 +174,8 @@
       }
     ],
     "back": "All events",
-    "nextEvent": "Next event"
+    "nextEvent": "Next event",
+    "pillarsEyebrow": "How we work"
   },
   "Consulting": {
     "meta": {
@@ -347,7 +348,8 @@
     "follow": "Follow us",
     "rights": "All rights reserved",
     "webDesignBy": "Web design by Appstract",
-    "top": "Back to top"
+    "top": "Back to top",
+    "warrant": "Purveyor to the Royal Court of Sweden"
   },
   "NotFound": {
     "title": "Page not found",

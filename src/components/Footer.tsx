@@ -19,7 +19,7 @@ export default function Footer() {
   const nav = useTranslations("Nav");
 
   return (
-    <footer className="border-brass/15 bg-ink-950 relative overflow-hidden border-t">
+    <footer className="bg-ink-950 relative overflow-hidden">
       <div className="container-luxe pt-14 pb-10 md:pt-28">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -41,6 +41,16 @@ export default function Footer() {
             <p className="text-ivory mt-3 max-w-sm font-serif text-lg leading-relaxed">
               {t("tagline")}
             </p>
+            <div className="mt-8 flex items-center gap-4">
+              <Image
+                src="/riksvapnet.webp"
+                alt=""
+                width={48}
+                height={48}
+                className="size-11"
+              />
+              <p className="eyebrow">{t("warrant")}</p>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-8 lg:col-span-8">

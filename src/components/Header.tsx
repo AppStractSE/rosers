@@ -42,7 +42,7 @@ function Wordmark({ onClick }: { onClick?: () => void }) {
       <span className="font-serif text-[1.65rem] font-light tracking-[0.055em] md:text-[2.6rem]">
         Rosers
       </span>
-      <span className="text-brass font-sans text-[0.4rem] tracking-[0.21em] whitespace-nowrap md:text-[0.5rem] md:tracking-[0.45em]">
+      <span className="text-brass font-sans text-[0.5rem] tracking-[0.18em] whitespace-nowrap md:text-[0.5rem] md:tracking-[0.45em]">
         {t("tagline")}
       </span>
     </Link>
@@ -129,7 +129,11 @@ export default function Header() {
                     key={href}
                     href={href}
                     className="hover:text-brass aria-[current=page]:decoration-brass py-2 transition-colors aria-[current=page]:underline aria-[current=page]:underline-offset-8"
-                    aria-current={pathname === href ? "page" : undefined}
+                    aria-current={
+                      pathname === href || pathname.startsWith(href + "/")
+                        ? "page"
+                        : undefined
+                    }
                   >
                     {t(key)}
                   </Link>

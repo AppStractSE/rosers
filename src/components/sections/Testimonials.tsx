@@ -31,7 +31,7 @@ export default function Testimonials() {
   return (
     <section
       aria-label={t("Home.testimonials.title")}
-      className="bg-ink-800 grid lg:min-h-[min(100svh,64vw)] lg:grid-cols-2"
+      className="bg-ink-850 grid lg:min-h-[min(85svh,54vw)] lg:grid-cols-2"
     >
       <div className="relative aspect-4/3 lg:order-2 lg:aspect-auto">
         {reviews.map((review, i) => (
@@ -49,7 +49,7 @@ export default function Testimonials() {
         ))}
       </div>
 
-      <div className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-20 lg:py-20 xl:px-28">
+      <div className="flex flex-col justify-center px-[max(1.25rem,5vw)] py-12 lg:py-20 lg:pr-20 xl:pr-28">
         {/* Every quote shares one grid cell, so the block keeps the height of
             the longest quote and nothing below it moves when they change. */}
         <div className="relative">

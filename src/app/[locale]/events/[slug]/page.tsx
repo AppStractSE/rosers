@@ -65,7 +65,7 @@ export default function EventPage({
         before={
           <Link
             href="/events"
-            className="group text-gold hover:text-brass mb-9 inline-flex items-center gap-3 font-sans text-[0.6875rem] tracking-[0.18em] uppercase transition-colors"
+            className="group text-gold hover:text-brass mb-6 inline-flex items-center gap-3 py-3 font-sans text-[0.6875rem] tracking-[0.18em] uppercase transition-colors"
           >
             <ArrowLeft
               aria-hidden
@@ -82,13 +82,13 @@ export default function EventPage({
         <Reveal className="mx-auto max-w-3xl">
           <Prose
             text={item.description}
-            className="[&>p:first-child]:text-ivory mx-auto max-w-[31em] text-xl leading-[1.55] md:text-2xl"
+            className="mx-auto max-w-[31em] text-xl leading-relaxed"
           />
         </Reveal>
       </section>
 
       {/* Next event */}
-      <section className="border-brass/15 bg-ink-850 border-t">
+      <section className="bg-ink-850">
         <Link
           href={{ pathname: "/events/[slug]", params: { slug: next.slug } }}
           className="group container-luxe grid items-center gap-7 py-14 md:grid-cols-12 md:gap-12 md:py-20"

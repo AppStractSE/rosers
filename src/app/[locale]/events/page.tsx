@@ -3,7 +3,7 @@ import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/sections/CtaBand";
 import IntroSplit from "@/components/sections/IntroSplit";
 import PageHero from "@/components/sections/PageHero";
-import { Heading } from "@/components/ui/Typography";
+import { Eyebrow, Heading } from "@/components/ui/Typography";
 import EventGallery, {
   type EventItem,
 } from "@/components/sections/EventGallery";
@@ -60,7 +60,7 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
       />
 
       <section id="projects" className="pt-12 md:pt-24">
-        <Reveal className="mb-9 px-6 md:mb-16 md:px-[5vw]">
+        <Reveal className="mb-9 px-[max(1.25rem,5vw)] md:mb-16">
           <Heading>{t("showcase.title")}</Heading>
         </Reveal>
         <EventGallery items={items} panorama="pyeongchang-2018" />
@@ -68,21 +68,26 @@ export default function EventsPage({ params }: PageProps<"/[locale]/events">) {
 
       {/* How we work: three short columns of text after the photographs,
           each under a hairline, like the courses on a menu. */}
-      <section className="container-luxe grid gap-12 py-24 md:grid-cols-3 md:gap-10 md:py-36 lg:gap-16">
-        {pillars.map((pillar, i) => (
-          <Reveal
-            key={pillar.title}
-            delay={i * 120}
-            className="border-brass/30 border-t pt-8"
-          >
-            <h3 className="text-gold font-serif text-3xl font-extralight">
-              {pillar.title}
-            </h3>
-            <p className="text-ivory mt-4 max-w-sm font-serif text-lg leading-relaxed">
-              {pillar.text}
-            </p>
-          </Reveal>
-        ))}
+      <section className="container-luxe pt-24 md:pt-36">
+        <Reveal>
+          <Eyebrow>{t("pillarsEyebrow")}</Eyebrow>
+        </Reveal>
+        <div className="mt-10 grid gap-12 md:mt-12 md:grid-cols-3 md:gap-10 lg:gap-16">
+          {pillars.map((pillar, i) => (
+            <Reveal
+              key={pillar.title}
+              delay={i * 120}
+              className="border-brass/30 border-t pt-8"
+            >
+              <h3 className="text-gold font-serif text-2xl font-extralight">
+                {pillar.title}
+              </h3>
+              <p className="text-ivory mt-4 max-w-sm font-serif text-lg leading-relaxed">
+                {pillar.text}
+              </p>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       <CtaBand />

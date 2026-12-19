@@ -74,7 +74,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
             className="object-cover object-[46%_top]"
           />
         </div>
-        <Reveal className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-20 xl:px-28">
+        <Reveal className="flex flex-col justify-center px-[max(1.25rem,5vw)] py-16 sm:px-12 lg:px-20 xl:px-28">
           <Heading>{t("intro.title")}</Heading>
           <Prose text={t("intro.text")} className="mt-6 md:mt-9" />
           <ArrowLink href="/about" className="mt-6 self-start md:mt-10">

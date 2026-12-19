@@ -50,6 +50,25 @@ export default function Testimonials() {
       </div>
 
       <div className="flex flex-col justify-center px-[max(1.25rem,5vw)] py-12 lg:py-20 lg:pr-20 xl:pr-28">
+        {/* The names first, like the courses heading a menu. */}
+        <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-1 md:mb-12">
+          {reviews.map((review, i) => (
+            <button
+              key={review.name}
+              type="button"
+              onClick={() => setActive(i)}
+              aria-current={i === active}
+              className={cn(
+                "after:ease-luxe after:bg-gold relative py-3 font-sans text-[0.6875rem] tracking-[0.14em] uppercase transition-colors duration-700 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:transition-transform after:duration-500",
+                i === active
+                  ? "text-gold after:scale-x-100"
+                  : "text-brass hover:text-gold after:scale-x-0",
+              )}
+            >
+              {review.name}
+            </button>
+          ))}
+        </div>
         {/* Every quote shares one grid cell, so the block keeps the height of
             the longest quote and nothing below it moves when they change. */}
         <div className="relative">
@@ -59,14 +78,16 @@ export default function Testimonials() {
                 key={review.name}
                 aria-hidden={i !== active}
                 className={cn(
-                  "ease-luxe col-start-1 row-start-1 self-end transition-opacity duration-700",
+                  "ease-luxe col-start-1 row-start-1 self-start transition-opacity duration-700",
                   i === active
                     ? "opacity-100"
                     : "pointer-events-none opacity-0",
                 )}
               >
                 <blockquote className="text-gold font-serif text-[clamp(1.75rem,2.9vw,3.25rem)] leading-[1.14] font-extralight tracking-[-0.012em] text-pretty">
-                  {open}{review.quote}{close}
+                  {open}
+                  {review.quote}
+                  {close}
                 </blockquote>
                 <figcaption className="mt-7 pr-20 md:mt-10">
                   <span className="eyebrow block">{review.name}</span>
@@ -101,24 +122,6 @@ export default function Testimonials() {
               </button>
             </div>
           </nav>
-        </div>
-        <div className="mt-10 hidden flex-wrap items-center gap-x-6 gap-y-2 sm:max-lg:flex min-[1400px]:flex">
-          {reviews.map((review, i) => (
-            <button
-              key={review.name}
-              type="button"
-              onClick={() => setActive(i)}
-              aria-current={i === active}
-              className={cn(
-                "after:ease-luxe after:bg-gold relative py-3 font-sans text-[0.6875rem] tracking-[0.14em] uppercase transition-colors duration-700 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:transition-transform after:duration-500",
-                i === active
-                  ? "text-gold after:scale-x-100"
-                  : "text-brass hover:text-gold after:scale-x-0",
-              )}
-            >
-              {review.name}
-            </button>
-          ))}
         </div>
       </div>
     </section>

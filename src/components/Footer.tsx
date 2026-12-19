@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { contact, socials } from "@/lib/site";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import LocaleSwitcher from "./LocaleSwitcher";
@@ -41,16 +41,6 @@ export default function Footer() {
             <p className="text-ivory mt-3 max-w-sm font-serif text-lg leading-relaxed">
               {t("tagline")}
             </p>
-            <div className="mt-8 flex items-center gap-4">
-              <Image
-                src="/riksvapnet.webp"
-                alt=""
-                width={48}
-                height={48}
-                className="size-11"
-              />
-              <p className="eyebrow">{t("warrant")}</p>
-            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-8 lg:col-span-8">
@@ -117,16 +107,24 @@ export default function Footer() {
         </div>
 
         <div className="border-brass/15 text-brass mt-12 flex flex-wrap items-center justify-between gap-5 border-t pt-8 font-sans text-[0.625rem] tracking-[0.2em] uppercase lg:mt-20">
-          <p className="w-full leading-relaxed md:w-auto">
-            © {new Date().getFullYear()} Rosers Event & Gastronomi ·{" "}
-            {t("rights")}
-          </p>
+          <div className="flex w-full flex-wrap items-center gap-x-6 gap-y-3 md:w-auto">
+            <p className="flex items-center gap-3">
+              <Image
+                src="/riksvapnet.webp"
+                alt=""
+                width={40}
+                height={40}
+                className="size-8"
+              />
+              {t("warrant")}
+            </p>
+            <p className="leading-relaxed">
+              © {new Date().getFullYear()} Rosers Event & Gastronomi ·{" "}
+              {t("rights")}
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <LocaleSwitcher />
-            <a href="#main" className="hover:text-gold flex items-center gap-2">
-              {t("top")}{" "}
-              <ArrowUp aria-hidden className="size-4" strokeWidth={1.4} />
-            </a>
             <a
               href="https://www.appstract.se"
               target="_blank"

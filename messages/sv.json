@@ -182,7 +182,7 @@
         "title": "Kök och meny",
         "subtitle": "Genomgång",
         "text": "Vi går igenom menyn tillsammans med er och ser hur rätterna kan förberedas och serveras med det kök ni har.",
-        "image": "/photos/menu-planning.webp"
+        "image": "/photos/menu-planning-color.webp"
       },
       {
         "title": "Personal",
@@ -212,7 +212,7 @@
       "eyebrow": "Vilka vi är",
       "title": "En restaurangfamilj från Skara",
       "text": "Familjen Roser tog över Skara Stadshotell 1966. Där började Bengt Roser laga mat för andra. I dag arbetar vi i hela Sverige och utomlands, från privata middagar till internationella evenemang.",
-      "image": "/bengt002.webp",
+      "image": "/bengt002-color.webp",
       "imageAlt": "Bengt Roser som ung"
     },
     "whatWeDo": {
@@ -266,7 +266,7 @@
           "year": "1970-tal",
           "title": "Den första cateringen",
           "text": "Bengt Roser började tidigt i restaurangbranschen och startar sitt första cateringföretag. Uppdragen kommer snabbt, från både företag och privatpersoner.",
-          "image": "/bengt001.webp"
+          "image": "/bengt001-color.webp"
         },
         {
           "year": "2000",
@@ -382,7 +382,7 @@
       "quote": "Genom åren har jag fått den största tillit till bröderna Stig och Bengt från den lilla staden Skara, där de står med båda fötterna på jorden.",
       "name": "Lasse Kronér",
       "role": "Programledare & entreprenör",
-      "image": "/hero-image-our-history.webp"
+      "image": "/hero-image-our-history-color.webp"
     }
   ]
 }

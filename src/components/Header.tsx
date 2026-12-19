@@ -19,7 +19,7 @@ const menuItems = [
     key: "consulting",
     image: "/hero-image-what-we-do.webp",
   },
-  { href: "/about", key: "about", image: "/bengt.webp" },
+  { href: "/about", key: "about", image: "/bengt-color.webp" },
   { href: "/contact", key: "contact", image: "/hero-image-concept.webp" },
 ] as const satisfies ReadonlyArray<{
   href: Pathname;

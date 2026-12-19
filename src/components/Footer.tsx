@@ -107,7 +107,7 @@ export default function Footer() {
         </div>
 
         <div className="border-brass/15 text-brass mt-12 flex flex-wrap items-center justify-between gap-5 border-t pt-8 font-sans text-[0.625rem] tracking-[0.2em] uppercase lg:mt-20">
-          <div className="flex w-full flex-wrap items-center gap-x-6 gap-y-3 md:w-auto">
+          <div className="flex w-full flex-wrap items-center gap-x-2 gap-y-3 md:w-auto">
             <p className="flex items-center gap-3">
               <Image
                 src="/riksvapnet.webp"
@@ -118,7 +118,10 @@ export default function Footer() {
               />
               {t("warrant")}
             </p>
-            <p className="leading-relaxed">
+            <span aria-hidden className="hidden md:inline">
+              ·
+            </span>
+            <p className="w-full leading-relaxed md:w-auto">
               © {new Date().getFullYear()} Rosers Event & Gastronomi ·{" "}
               {t("rights")}
             </p>

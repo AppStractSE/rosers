@@ -15,7 +15,7 @@ export default function Royalty({ flush = false }: { flush?: boolean }) {
   const [first, second] = t.raw("paragraphs") as string[];
 
   const paragraph =
-    "text-ivory font-serif text-lg leading-relaxed text-pretty md:text-xl";
+    "text-ivory font-serif text-lg leading-relaxed text-pretty text-center md:text-xl lg:text-left";
 
   return (
     <section className={cn(!flush && "bg-ink-950 py-28 md:py-36")}>
